@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PpSpecViewer.App</RootNamespace>
+    <AssemblyName>PpSpecViewer</AssemblyName>
+    <Version>1.0.0</Version>
+    <Product>Power Platform 調査結果ビューア</Product>
+    <AssemblyTitle>Power Platform 調査結果ビューア</AssemblyTitle>
+    <Company></Company>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>ja;en</SatelliteResourceLanguages>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- WebView2 パッケージ同梱の WPF 用アセンブリが WindowsBase の版数競合を報告するが、
+         WinForms 版しか使っていないため情報扱いにする。 -->
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PpSpecViewer.Core\PpSpecViewer.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4258.31" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="PpSpecViewer.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 調査結果データ。build/export_data.py が HTML 版から生成する。 -->
+    <EmbeddedResource Include="Resources\spec-data.json"
+                      LogicalName="PpSpecViewer.App.Resources.spec-data.json" />
+    <!-- ウィンドウ・タスクバー用（build/make_icon.py が生成する）。 -->
+    <EmbeddedResource Include="Resources\app.ico"
+                      LogicalName="PpSpecViewer.App.Resources.app.ico" />
+  </ItemGroup>
+
+</Project>

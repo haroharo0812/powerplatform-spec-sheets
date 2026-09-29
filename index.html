@@ -58,6 +58,20 @@
 </table>
 <div class="note"><p>Word 文書の目次は<strong>フィールド</strong>で作成しており、Word で開いたときに自動更新される（手動更新は <code>Ctrl</code>+<code>A</code> → <code>F9</code>）。Excel の「02_凡例・記入要領」シートの区分別件数は <code>COUNTIF</code> による自動集計。</p></div>
 
+<h2>閲覧アプリ（Windows Forms）</h2>
+<p>同じ内容を 1 つの画面で確認・検索・絞り込みするデスクトップアプリを <code>viewer/</code> に同梱している。起動はデスクトップのショートカット「Power Platform 調査結果ビューア」または <code>viewer\start.cmd</code>（配布用の実行ファイル作成は <code>viewer\publish.cmd</code>、ショートカットの再作成は <code>viewer\create_shortcut.cmd</code>）。</p>
+<table class="tbl">
+  <thead><tr><th style="width:190px">タブ</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td>① ダッシュボード</td><td>収録件数、区分別パラメータ件数の棒グラフ（クリックで一覧を絞り込み）、重点確認事項 6 件（クリックで該当パラメータへ）、HTML／Word／Excel 版を開くボタン</td></tr>
+    <tr><td>② 技術仕様書</td><td>左に章立て（16 章・67 節）、右に本文。表・注記も HTML 版と同じ体裁。語句の強調表示つき</td></tr>
+    <tr><td>③ パラメータ一覧</td><td>337 件を区分・キーワード（AND）・出典・「非サポート／変更不可のみ」で絞り込み。詳細表示と CSV 出力</td></tr>
+    <tr><td>④ 出典一覧</td><td>39 件。URL を既定ブラウザで開く。<strong>出典 → 根拠とするパラメータの逆引き</strong></td></tr>
+    <tr><td>⑤ 横断検索</td><td>技術仕様書・パラメータ・出典を横断検索。結果から該当タブへ移動し、章本文では検索語を強調</td></tr>
+  </tbody>
+</table>
+<p>表示データは HTML 版を解析して生成しているため、アプリ・HTML・Word・Excel の内容は常に一致する（xUnit テスト 70 件で件数と整合性を検証）。</p>
+
 <h2>パラメータ区分一覧</h2>
 <table class="tbl">
   <thead><tr><th style="width:90px">区分</th><th style="width:230px">対象</th><th style="width:70px">件数</th><th>主な収録内容</th></tr></thead>
@@ -109,7 +123,8 @@
     <tr><td><code>01_Power_Platform技術仕様書.docx</code></td><td>Word 版 技術仕様書（納品用）</td></tr>
     <tr><td><code>02_Power_Platformパラメータシート.xlsx</code></td><td>Excel 版 パラメータシート（納品用・記入欄つき）</td></tr>
     <tr><td><code>03_Power_Platform出典一覧表.docx</code></td><td>Word 版 別冊 出典一覧表（納品用）</td></tr>
-    <tr><td><code>build/</code></td><td>Office 版の生成スクリプト（再生成用）</td></tr>
+    <tr><td><code>build/</code></td><td>Office 版・閲覧アプリ用データの生成スクリプト（再生成用）</td></tr>
+    <tr><td><code>viewer/</code></td><td>閲覧アプリ（Windows Forms）。起動は <code>viewer\start.cmd</code></td></tr>
   </tbody>
 </table>
 <p>各ファイルはブラウザの印刷機能で PDF 化できるよう、印刷用スタイル（ヘッダー固定の解除、行分割の抑制）を適用している。</p>
