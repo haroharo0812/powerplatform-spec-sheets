@@ -68,8 +68,10 @@
     <tr><td>③ パラメータ一覧</td><td>337 件を区分・キーワード（AND）・出典・「非サポート／変更不可のみ」で絞り込み。詳細表示と CSV 出力</td></tr>
     <tr><td>④ 出典一覧</td><td>39 件。URL を既定ブラウザで開く。<strong>出典 → 根拠とするパラメータの逆引き</strong></td></tr>
     <tr><td>⑤ 横断検索</td><td>技術仕様書・パラメータ・出典を横断検索。結果から該当タブへ移動し、章本文では検索語を強調</td></tr>
+    <tr><td>⑥ 最新情報の取得</td><td><strong>Microsoft Learn から出典 39 件の最新ページを取得</strong>し、調査時点の記録と突き合わせる。更新の有無・本文の差分行数・記録値の照合結果を表示</td></tr>
   </tbody>
 </table>
+<div class="note"><p><strong>最新情報の取得について：</strong>各出典ページの <code>ms.date</code>（内容更新日）・<code>updated_at</code>（公開反映日）・本文テキストを取得し、調査時点より新しい版になっている出典と、記録した数値が最新本文に見当たらないパラメータを示す。<strong>値そのものは自動で書き換えない</strong>（数値の確定には文脈の判断が要るため、確定は人が行う前提）。取得結果は <code>%LOCALAPPDATA%\PpSpecViewer\learn\</code> に JSON とテキストで保存され、次回起動時に復元される。画面を開かずに確認だけ行う <code>PpSpecViewer.exe --check-updates</code> も用意している。</p></div>
 <p>表示データは HTML 版を解析して生成しているため、アプリ・HTML・Word・Excel の内容は常に一致する（xUnit テスト 70 件で件数と整合性を検証）。</p>
 
 <h2>パラメータ区分一覧</h2>

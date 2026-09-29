@@ -121,6 +121,14 @@ public sealed class SpecSource
     /// <summary>この出典を根拠にしているパラメータ ID。</summary>
     public List<string> UsedBy { get; set; } = [];
 
+    /// <summary>最新情報の取得で分かった更新日（表示用。保存データには含めない）。</summary>
+    [JsonIgnore]
+    public string LatestUpdatedLabel { get; set; } = "";
+
+    /// <summary>最新情報の取得結果（表示用）。</summary>
+    [JsonIgnore]
+    public string UpdateStatusLabel { get; set; } = "";
+
     [JsonIgnore]
     public string SearchText =>
         _searchText ??= string.Join(" ", Id, Title, Description, Publisher, Updated, Url, References);

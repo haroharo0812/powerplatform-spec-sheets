@@ -1,4 +1,5 @@
 using PpSpecViewer.App;
+using PpSpecViewer.Core.Learn;
 
 namespace PpSpecViewer.Tests;
 
@@ -10,11 +11,12 @@ public class UiSmokeTests
     {
         RunOnStaThread(() =>
         {
-            using var form = new MainForm(TestData.Data);
+            using var form = NewForm(out var temp);
+            using var _ = temp;
             form.Show();
             Application.DoEvents();
 
-            Assert.Equal(5, form.GetTabCount());
+            Assert.Equal(6, form.GetTabCount());
             for (var i = 0; i < form.GetTabCount(); i++)
             {
                 form.SelectTab(i);
@@ -30,7 +32,8 @@ public class UiSmokeTests
     {
         RunOnStaThread(() =>
         {
-            using var form = new MainForm(TestData.Data);
+            using var form = NewForm(out var temp);
+            using var _ = temp;
             form.Show();
             Application.DoEvents();
 
@@ -50,7 +53,8 @@ public class UiSmokeTests
     {
         RunOnStaThread(() =>
         {
-            using var form = new MainForm(TestData.Data);
+            using var form = NewForm(out var temp);
+            using var _ = temp;
             form.Show();
             Application.DoEvents();
 
@@ -61,6 +65,21 @@ public class UiSmokeTests
 
             form.Close();
         });
+    }
+
+    /// <summary>ネットワークへ出ないよう、取得役を差し替えた画面を作る。</summary>
+    private static MainForm NewForm(out TempFolder temp)
+    {
+        temp = new TempFolder();
+        var service = new UpdateService(
+            TestData.Data, new OfflineLearnClient(), new UpdateStore(temp.Path));
+        return new MainForm(TestData.Data, service);
+    }
+
+    private sealed class OfflineLearnClient : ILearnClient
+    {
+        public Task<LearnFetchResult> GetAsync(string url, CancellationToken cancellationToken) =>
+            Task.FromResult(LearnFetchResult.Fail(0, "テストでは取得しません。"));
     }
 
     /// <summary>WinForms は STA スレッドでしか動かないため、専用スレッドで実行する。</summary>

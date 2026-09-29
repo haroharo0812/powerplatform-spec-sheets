@@ -1,6 +1,7 @@
 using PpSpecViewer.App.Controls;
 using PpSpecViewer.App.Infrastructure;
 using PpSpecViewer.Core;
+using PpSpecViewer.Core.Learn;
 
 namespace PpSpecViewer.App.Views;
 
@@ -9,6 +10,8 @@ internal sealed class DashboardView : UserControl
 {
     private readonly SpecData _data;
     private readonly GroupBarChart _chart = new() { Dock = DockStyle.Top };
+    private Label? _updateValue;
+    private Label? _updateNote;
 
     internal DashboardView(SpecData data)
     {
@@ -25,6 +28,9 @@ internal sealed class DashboardView : UserControl
 
     /// <summary>パラメータ ID が選ばれたとき。</summary>
     internal event Action<string>? ParameterSelected;
+
+    /// <summary>「出典の更新」カードが押されたとき。</summary>
+    internal event Action? UpdateCheckRequested;
 
     private void BuildLayout()
     {
@@ -101,7 +107,42 @@ internal sealed class DashboardView : UserControl
         flow.Controls.Add(UiFactory.Card("パラメータ", meta.ParameterCount.ToString(), meta.GroupCount + " 区分"));
         flow.Controls.Add(UiFactory.Card("出典", meta.SourceCount.ToString(), "すべて一次情報"));
         flow.Controls.Add(UiFactory.Card("重点確認事項", _data.KeyPoints.Count.ToString(), "設計前に要確認"));
+
+        var card = UiFactory.Card("出典の更新", "－", "未取得", out _updateValue, out _updateNote);
+        card.Cursor = Cursors.Hand;
+        card.Click += (_, _) => UpdateCheckRequested?.Invoke();
+        foreach (Control child in card.Controls)
+        {
+            child.Cursor = Cursors.Hand;
+            child.Click += (_, _) => UpdateCheckRequested?.Invoke();
+        }
+
+        flow.Controls.Add(card);
         return flow;
+    }
+
+    /// <summary>最新情報の取得結果をカードへ反映する。</summary>
+    internal void ShowUpdateSummary(IReadOnlyList<SourceUpdateResult> results, DateTimeOffset? lastRunAt)
+    {
+        if (_updateValue is null || _updateNote is null)
+        {
+            return;
+        }
+
+        var checkedCount = results.Count(r => r.Status != SourceCheckStatus.NotChecked);
+        if (checkedCount == 0)
+        {
+            _updateValue.Text = "－";
+            _updateNote.Text = "未取得（クリックで確認）";
+            return;
+        }
+
+        var updated = results.Count(r => r.Status == SourceCheckStatus.Updated);
+        _updateValue.Text = updated.ToString();
+        _updateNote.Text = lastRunAt is null
+            ? $"更新あり ／ {checkedCount} 件確認"
+            : $"更新あり　{lastRunAt:MM/dd HH:mm} 確認";
+        _updateValue.ForeColor = updated > 0 ? Color.FromArgb(0x8F, 0x2B, 0x2B) : Theme.Accent;
     }
 
     private Control BuildMiddle()

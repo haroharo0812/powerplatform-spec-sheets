@@ -17,6 +17,16 @@ internal static class UiFactory
         };
     }
 
+    /// <summary>値と補足をあとから書き換えられるカード。</summary>
+    internal static Panel Card(string caption, string value, string note,
+        out Label valueLabel, out Label noteLabel)
+    {
+        var panel = Card(caption, value, note);
+        valueLabel = (Label)panel.Controls[1];
+        noteLabel = (Label)panel.Controls[2];
+        return panel;
+    }
+
     internal static Panel Card(string caption, string value, string note)
     {
         var panel = new Panel

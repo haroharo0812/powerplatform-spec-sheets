@@ -70,7 +70,9 @@ internal sealed class SourceView : UserControl
             UiFactory.Column("文書タイトル（原題）", nameof(SpecSource.Title), 330),
             UiFactory.Column("発行者・サイト", nameof(SpecSource.Publisher), 150),
             UiFactory.Column("文書更新日", nameof(SpecSource.Updated), 150),
-            UiFactory.Column("主な参照箇所", nameof(SpecSource.References), 320, fill: true));
+            UiFactory.Column("最新の更新日", nameof(SpecSource.LatestUpdatedLabel), 150),
+            UiFactory.Column("取得状態", nameof(SpecSource.UpdateStatusLabel), 80),
+            UiFactory.Column("主な参照箇所", nameof(SpecSource.References), 300, fill: true));
         _grid.SelectionChanged += (_, _) => ShowDetail(_grid.CurrentRow?.DataBoundItem as SpecSource);
         _grid.CellDoubleClick += (_, e) =>
         {
@@ -279,6 +281,13 @@ internal sealed class SourceView : UserControl
             MessageBox.Show(this, "出力に失敗しました。" + Environment.NewLine + ex.Message,
                 "CSV 出力", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
+    }
+
+    /// <summary>最新情報の取得結果を一覧へ反映する。</summary>
+    internal void ApplyUpdateResults()
+    {
+        _grid.Refresh();
+        ShowDetail(_current);
     }
 
     /// <summary>指定した出典を選択して表示する。</summary>

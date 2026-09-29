@@ -1,6 +1,7 @@
 using PpSpecViewer.App.Infrastructure;
 using PpSpecViewer.App.Views;
 using PpSpecViewer.Core;
+using PpSpecViewer.Core.Learn;
 
 namespace PpSpecViewer.App;
 
@@ -14,18 +15,23 @@ internal sealed class MainForm : Form
     private readonly ParameterView _parameters;
     private readonly SourceView _sources;
     private readonly SearchView _search;
+    private readonly UpdateView _update;
+    private readonly UpdateService _updateService;
     private readonly StatusStrip _status = new();
     private readonly ToolStripStatusLabel _statusLeft = new() { Spring = true, TextAlign = ContentAlignment.MiddleLeft };
     private readonly ToolStripStatusLabel _statusRight = new() { TextAlign = ContentAlignment.MiddleRight };
 
-    internal MainForm(SpecData data)
+    internal MainForm(SpecData data, UpdateService? updateService = null)
     {
         _data = data ?? throw new ArgumentNullException(nameof(data));
+        _updateService = updateService
+            ?? new UpdateService(data, new LearnFetcher(), UpdateStore.CreateDefault());
         _dashboard = new DashboardView(data);
         _spec = new SpecView(data);
         _parameters = new ParameterView(data);
         _sources = new SourceView(data);
         _search = new SearchView(data);
+        _update = new UpdateView(data, _updateService);
 
         Text = "Power Platform 調査結果ビューア　-　" + data.Meta.Title;
         var icon = SpecStore.LoadAppIcon();
@@ -91,6 +97,7 @@ internal sealed class MainForm : Form
         AddTab("③ パラメータ一覧", _parameters);
         AddTab("④ 出典一覧", _sources);
         AddTab("⑤ 横断検索", _search);
+        AddTab("⑥ 最新情報の取得", _update);
 
         _status.Items.Add(_statusLeft);
         _status.Items.Add(_statusRight);
@@ -204,6 +211,15 @@ internal sealed class MainForm : Form
             _tabs.SelectedIndex = 3;
         };
 
+        _dashboard.UpdateCheckRequested += () => _tabs.SelectedIndex = 5;
+        _update.ParameterSelected += id =>
+        {
+            _parameters.FocusParameter(id);
+            _tabs.SelectedIndex = 2;
+        };
+        _update.ResultsChanged += ApplyUpdateResults;
+        ApplyUpdateResults(_update.CurrentResults);
+
         _tabs.SelectedIndexChanged += (_, _) =>
             _statusLeft.Text = _tabs.SelectedIndex switch
             {
@@ -212,6 +228,7 @@ internal sealed class MainForm : Form
                 2 => "区分・キーワード・出典で絞り込めます。表示中の内容は CSV 出力できます。",
                 3 => "出典から、その出典を根拠とするパラメータを逆引きできます。",
                 4 => "技術仕様書・パラメータ・出典をまとめて検索します。",
+                5 => "Microsoft Learn から出典ページの最新版を取得し、調査時点との差を確認します。",
                 _ => "",
             };
 
@@ -223,6 +240,29 @@ internal sealed class MainForm : Form
                 e.Handled = true;
             }
         };
+    }
+
+    /// <summary>取得結果を出典一覧とダッシュボードへ反映する。</summary>
+    private void ApplyUpdateResults(IReadOnlyList<SourceUpdateResult> results)
+    {
+        var map = results.ToDictionary(r => r.SourceId, StringComparer.OrdinalIgnoreCase);
+        foreach (var source in _data.Sources)
+        {
+            if (!map.TryGetValue(source.Id, out var result))
+            {
+                continue;
+            }
+
+            source.LatestUpdatedLabel = result.Status == SourceCheckStatus.NotChecked ? "" : result.LatestLabel;
+            source.UpdateStatusLabel = result.Status == SourceCheckStatus.NotChecked ? "" : result.StatusLabel;
+        }
+
+        _sources.ApplyUpdateResults();
+        _dashboard.ShowUpdateSummary(results, _updateService.LastRunAt);
+        var updated = results.Count(r => r.Status == SourceCheckStatus.Updated);
+        _statusRight.Text = updated > 0
+            ? $"{_data.Meta.SpecDocNo} v{_data.Meta.Version}　更新あり {updated} 件"
+            : $"{_data.Meta.SpecDocNo} v{_data.Meta.Version}　参照日 {_data.Meta.ReferencedOn}";
     }
 
     private void ShowAbout()

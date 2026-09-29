@@ -77,7 +77,9 @@ for ($i = 0; $i -lt $tabs.Count; $i++) {
 }
 
 # --- 横断検索を実際に実行する ---
-$tabs[$tabs.Count - 1].GetCurrentPattern(
+$searchTab = $tabs | Where-Object { $_.Current.Name -like "*横断検索*" } | Select-Object -First 1
+if ($null -eq $searchTab) { $searchTab = $tabs[$tabs.Count - 1] }
+$searchTab.GetCurrentPattern(
   [System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
 Start-Sleep -Milliseconds 800
 
