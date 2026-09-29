@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Power Platform 技術仕様書 別冊 出典一覧表</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html" class="current">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">APPENDIX / SOURCE LIST</p>
+  <h1>別冊 出典一覧表</h1>
+  <table>
+    <tr><th>文書番号</th><td>PP-SRC-2026-01</td><th>版</th><td>1.0</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td><th>収録出典</th><td>39 件（すべて一次情報：Microsoft 公式ドキュメント）</td></tr>
+    <tr><th>参照日</th><td colspan="3">2026-09-19（全件共通。ページ内容は参照日時点のもの）</td></tr>
+    <tr><th>「文書更新日」欄</th><td colspan="3">Microsoft Learn の各記事が保持する <code>ms.date</code>（記事の内容更新日）を記載し、括弧内にプラットフォーム上の <code>updated_at</code>（公開反映日時）を併記する。取得できなかった場合は「—」とする。</td></tr>
+    <tr><th>留意事項</th><td colspan="3">Microsoft Learn の記載は予告なく変更される。設計・実装に適用する前に、本表の URL で最新の記載を再確認すること。</td></tr>
+  </table>
+</div>
+
+<h2 id="main">1. 出典一覧</h2>
+
+<div class="tbl-wrap">
+<table class="tbl">
+<thead>
+<tr>
+  <th style="width:56px">ID</th>
+  <th style="width:300px">文書タイトル（原題）／内容</th>
+  <th style="width:120px">発行者・サイト</th>
+  <th style="width:130px">文書更新日</th>
+  <th style="width:300px">URL</th>
+  <th>主な参照箇所</th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+  <td class="id">S-01</td>
+  <td><strong>Requests limits and allocations - Power Platform</strong><br>Power Platform 要求（PPR）の定義、ライセンス別 24 時間上限、非ライセンスプール、容量アドオン、Power Automate の移行期間</td>
+  <td>Microsoft Learn</td>
+  <td>2026-09-08<br>(2026-09-09)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/api-request-limits-allocations</a></td>
+  <td>第I編 1.3／6.6／14.1〜14.2／15.2、<code>FLW-027〜030, 052</code>／<code>LIC-001〜011</code>／<code>PGS-017</code>／<code>CPS-030</code>／<code>RPA-001</code>／<code>OPS-011〜014</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-02</td>
+  <td><strong>Limits of automated, scheduled, and instant flows - Power Automate</strong><br>クラウドフローのパフォーマンスプロファイル、定義上限、実行時間・保持、同時実行、スループット、タイムアウト、リトライ、カスタムコネクタ</td>
+  <td>Microsoft Learn</td>
+  <td>2026-07-17<br>(2026-07-18)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-automate/limits-and-config" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-automate/limits-and-config</a></td>
+  <td>第I編 6.1〜6.8／7.1、<code>FLW-001〜051, 053</code>／<code>RPA-007</code>／<code>CON-*</code>（注記）</td>
+</tr>
+
+<tr>
+  <td class="id">S-03</td>
+  <td><strong>Service protection API limits (Microsoft Dataverse) - Power Apps</strong><br>サービス保護制限の 3 測度、エラーコード、Retry-After、バッチ戦略、Dataverse 検索のスロットル</td>
+  <td>Microsoft Learn</td>
+  <td>2026-01-09<br>(2026-01-10)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-apps/developer/data-platform/api-limits</a></td>
+  <td>第I編 4.4／4.4.1／16.1、<code>DV-018〜026</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-04</td>
+  <td><strong>Power Apps system requirements and limits - Power Apps</strong><br>対応プラットフォーム・ブラウザ・OS、要求タイムアウトと再試行、必要サービス（ドメイン）、埋め込み制限、プロキシ非対応</td>
+  <td>Microsoft Learn</td>
+  <td>2026-01-12<br>(2026-01-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-apps/limits-and-config" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-apps/limits-and-config</a></td>
+  <td>第I編 5.1〜5.3／5.6／16.2、<code>APP-001〜002, 007〜013, 020〜022</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-05</td>
+  <td><strong>Data types - Power Platform (Power Fx)</strong><br>Power Fx のデータ型、テキスト／画像／メディアのサイズ制限（設定なし・メモリ依存）、Decimal／Float の範囲と精度、日時の内部表現</td>
+  <td>Microsoft Learn</td>
+  <td>2025-06-18<br>(2025-06-19)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/power-fx/data-types" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/power-fx/data-types</a></td>
+  <td>第I編 5.5、<code>APP-014〜019</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-06</td>
+  <td><strong>Understand delegation in a canvas app - Power Apps</strong><br>委任の仕組み、非委任時のデータ行制限（既定 500／1〜2,000）、委任可能／不可能な関数、ルックアップ階層と結合数</td>
+  <td>Microsoft Learn</td>
+  <td>2026-01-13<br>(2026-01-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/delegation-overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-apps/maker/canvas-apps/delegation-overview</a></td>
+  <td>第I編 5.4、<code>APP-003〜006</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-07</td>
+  <td><strong>Dataverse capacity-based storage details - Power Platform</strong><br>データベース／ファイル／ログの 3 容量、既定環境の含有容量、クロス容量借用、通知しきい値、ライフサイクル操作の容量要件、Dataverse 検索の計上</td>
+  <td>Microsoft Learn</td>
+  <td>2026-08-17<br>(2026-08-18)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/capacity-storage" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/capacity-storage</a></td>
+  <td>第I編 3.2／3.4／4.1／15.3／16.2、<code>ENV-004〜011, 022〜025, 029〜030</code>／<code>DV-045〜046</code>／<code>LIC-017</code>／<code>OPS-002, 015〜018</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-08</td>
+  <td><strong>API limits overview (Microsoft Dataverse) - Power Apps</strong><br>エンタイトルメント制限とサービス保護制限の対比（評価窓・超過時挙動・責任分界）</td>
+  <td>Microsoft Learn</td>
+  <td>2023-01-30<br>(2025-05-07)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/api-limits-overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-apps/maker/data-platform/api-limits-overview</a></td>
+  <td>第I編 4.4</td>
+</tr>
+
+<tr>
+  <td class="id">S-09</td>
+  <td><strong>Column data types in Microsoft Dataverse - Power Apps</strong><br>列データ型の一覧、テキスト系の既定値／最大値、File・Image 列の上限、通貨精度、数値型の扱い、検索・並べ替えの可否</td>
+  <td>Microsoft Learn</td>
+  <td>2026-09-14<br>(2026-09-15)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-apps/maker/data-platform/types-of-fields" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-apps/maker/data-platform/types-of-fields</a></td>
+  <td>第I編 4.3、<code>DV-004〜017</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-10</td>
+  <td><strong>Power Platform environments overview - Power Platform</strong><br>環境の種別・スコープ・ロール、既定環境の仕様（1 TB、含有容量）、試用環境の期限、リージョン設定</td>
+  <td>Microsoft Learn</td>
+  <td>2026-05-28<br>(2026-09-01)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/environments-overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/environments-overview</a></td>
+  <td>第I編 2.2／3.1〜3.2、<code>ENV-001〜011, 027〜028</code>／<code>LIC-026</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-11</td>
+  <td><strong>Back up and restore environments - Power Platform</strong><br>システム／手動バックアップの保持期間、拡張保持（7/14/21/28 日）、復元の可否マトリクス、復元後のフロー・接続参照の扱い</td>
+  <td>Microsoft Learn</td>
+  <td>2026-06-23<br>(2026-08-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/backup-restore-environments" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/backup-restore-environments</a></td>
+  <td>第I編 3.3／13.2、<code>ENV-012〜021</code>／<code>GOV-016〜017</code>／<code>ALM-005〜006</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-12</td>
+  <td><strong>Quotas and limits - Microsoft Copilot Studio</strong><br>RPM／RPH クォータ、ナレッジソース・トピック・トリガーフレーズの上限、SharePoint／OneDrive／Dataverse ナレッジの制限、サブスクリプション別 PPR</td>
+  <td>Microsoft Learn</td>
+  <td>2026-06-18<br>(2026-08-04)</td>
+  <td><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas" target="_blank" rel="noopener">learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas</a></td>
+  <td>第I編 9.1〜9.4／13.2、<code>CPS-001〜033</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-13</td>
+  <td><strong>Power Pages system requirements and limits</strong><br>対応ブラウザ・OS、デザインスタジオ要件、必要サービス（ドメイン）、プロキシ非対応</td>
+  <td>Microsoft Learn</td>
+  <td>2026-04-28<br>(2026-04-28)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-pages/system-requirements" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-pages/system-requirements</a></td>
+  <td>第I編 8.2、<code>PGS-001〜004</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-14</td>
+  <td><strong>Data policies - Power Platform</strong><br>コネクタ種別（認定／カスタム／仮想／MCP）、接続の概念、設計時と実行時の作用、ポリシー変更の処理手順と反映レイテンシ（最大 24 時間）</td>
+  <td>Microsoft Learn</td>
+  <td>2026-04-07<br>(2026-08-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/wp-data-loss-prevention</a></td>
+  <td>第I編 11.1〜11.2／12.1、<code>GOV-005〜008, 018</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-15</td>
+  <td><strong>Manage data policies - Power Platform</strong><br>ポリシー作成手順、3 グループの定義、既定グループ設定、スコープ（テナント／環境）、優先関係、コネクタ組み合わせマトリクス</td>
+  <td>Microsoft Learn</td>
+  <td>2026-04-07<br>(2026-08-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/prevent-data-loss" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/prevent-data-loss</a></td>
+  <td>第I編 12.1、<code>GOV-001〜004, 007, 015, 018</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-16</td>
+  <td><strong>Run desktop flows concurrently - Power Automate</strong><br>Windows Server での並列実行条件、同一ユーザー並列の非サポート、RDS 要件、マシン実行キューの方式、ゲートウェイの非推奨化</td>
+  <td>Microsoft Learn</td>
+  <td>2023-10-09<br>(2025-05-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/run-desktop-flows-concurrently" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-automate/desktop-flows/run-desktop-flows-concurrently</a></td>
+  <td>第I編 7.1／16.2、<code>RPA-002〜006</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-17</td>
+  <td><strong>Managed environments overview - Power Platform</strong><br>マネージド環境に含まれる機能一覧、ライセンス上のエンタイトルメント、Developer Plan の扱い</td>
+  <td>Microsoft Learn</td>
+  <td>2026-02-23<br>(2026-08-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/managed-environment-overview</a></td>
+  <td>第I編 12.2、<code>GOV-013〜014</code>／<code>ALM-003</code>／<code>LIC-026</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-18</td>
+  <td><strong>Power Platform licensing FAQs - Power Platform</strong><br>Power Apps／Power Automate／Copilot Studio／Power Pages／Dataverse／AI Builder のライセンス FAQ。容量パック、価格、Dataverse 容量アクルーアル、Dataverse for Teams</td>
+  <td>Microsoft Learn</td>
+  <td>2026-08-14<br>(2026-08-19)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq</a></td>
+  <td>第I編 8.3〜8.4／14.3〜14.5、<code>PGS-005〜016, 018</code>／<code>LIC-012〜021</code>／<code>DV-048</code>／<code>RPA-013</code>／<code>CPS-032</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-19</td>
+  <td><strong>Licensing overview for Microsoft Power Platform - Power Platform</strong><br>ライセンス体系の全体像、スタンドアロン／シード／容量アドオン／従量課金、Power Apps per app の販売終了、レポート権限</td>
+  <td>Microsoft Learn</td>
+  <td>2026-08-25<br>(2026-09-08)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/pricing-billing-skus" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/pricing-billing-skus</a></td>
+  <td>第I編 14.4／16.3、<code>LIC-022, 027</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-20</td>
+  <td><strong>About the Microsoft Dataverse for Teams environment - Power Platform</strong><br>Teams 環境のライフサイクル、ロール自動割当、容量上限（2 GB／環境、5 + 20 ライセンスごとに 1、上限 19.5 TB）、強制しきい値、アップグレード</td>
+  <td>Microsoft Learn</td>
+  <td>2026-05-15<br>(2026-08-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/about-teams-environment" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/about-teams-environment</a></td>
+  <td>第I編 14.5、<code>DV-047, 049〜050</code>／<code>LIC-023〜025</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-21</td>
+  <td><strong>Licensing and AI Builder credits</strong><br>ライセンス別クレジット数、2026-11-01 の同梱クレジット削除と購入期限、割当／未割当の挙動、超過時のエラー、無償操作</td>
+  <td>Microsoft Learn</td>
+  <td>2026-01-14<br>(2026-01-15)</td>
+  <td><a href="https://learn.microsoft.com/en-us/ai-builder/credit-management" target="_blank" rel="noopener">learn.microsoft.com/en-us/ai-builder/credit-management</a></td>
+  <td>第I編 10.1〜10.2／16.3、<code>AIB-001〜013</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-22</td>
+  <td><strong>Use OData to query data - Power Apps (Dataverse Web API)</strong><br>$top 未指定時の返却件数、URL 長制限、未サポートのクエリオプション、OData バージョン、FetchXml との差異</td>
+  <td>Microsoft Learn</td>
+  <td>2026-01-09<br>(2026-01-10)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/query/overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/query/overview</a></td>
+  <td>第I編 4.5、<code>DV-027〜031</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-23</td>
+  <td><strong>Use Plug-ins to Extend Business Processes - Power Apps</strong><br>プラグインの実行モデル、同期／非同期、代替手段との比較、実行時間のハード制限に関する記述</td>
+  <td>Microsoft Learn</td>
+  <td>2026-03-30<br>(2026-04-01)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-apps/developer/data-platform/plug-ins" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-apps/developer/data-platform/plug-ins</a></td>
+  <td>第I編 4.7／16.2</td>
+</tr>
+
+<tr>
+  <td class="id">S-24</td>
+  <td><strong>SharePoint - Connectors</strong><br>スロットリング制限（600 / 60 秒）、一般制限（帯域 1,000 MB / 60,000 ms）、委任可否、委任不可システム列</td>
+  <td>Microsoft Learn（Connectors リファレンス）</td>
+  <td>2024-03-01<br>(2026-08-01)</td>
+  <td><a href="https://learn.microsoft.com/en-us/connectors/sharepointonline/" target="_blank" rel="noopener">learn.microsoft.com/en-us/connectors/sharepointonline/</a></td>
+  <td>第I編 5.4／11.3、<code>CON-001〜002, 014〜016</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-25</td>
+  <td><strong>Application lifecycle management (ALM) with Microsoft Power Platform</strong><br>ALM の定義、ソリューション／Dataverse／ソース管理／CI-CD の関係、パイプライン</td>
+  <td>Microsoft Learn</td>
+  <td>2025-01-29<br>(2025-05-07)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/alm/overview-alm" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/alm/overview-alm</a></td>
+  <td>第I編 4.1／13.1、<code>ALM-001〜003</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-26</td>
+  <td><strong>Office 365 Outlook - Connectors</strong><br>一般制限（メール 49 MB、送信 500 MB / 5 分、全アクション 2,000 MB / 5 分、同時 300 MB・70 要求、選択肢 100）、スロットリング（300 / 60 秒）</td>
+  <td>Microsoft Learn（Connectors リファレンス）</td>
+  <td>—</td>
+  <td><a href="https://learn.microsoft.com/en-us/connectors/office365/" target="_blank" rel="noopener">learn.microsoft.com/en-us/connectors/office365/</a></td>
+  <td>第I編 11.3、<code>CON-003〜008</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-27</td>
+  <td><strong>SQL Server - Connectors</strong><br>スロットリング制限（100 / 10 秒）</td>
+  <td>Microsoft Learn（Connectors リファレンス）</td>
+  <td>2024-03-01<br>(2026-07-11)</td>
+  <td><a href="https://learn.microsoft.com/en-us/connectors/sql/" target="_blank" rel="noopener">learn.microsoft.com/en-us/connectors/sql/</a></td>
+  <td>第I編 11.3、<code>CON-009</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-28</td>
+  <td><strong>Microsoft Dataverse - Connectors</strong><br>スロットリング制限（6,000 / 300 秒）、認証方式、List rows／Search rows の既定件数</td>
+  <td>Microsoft Learn（Connectors リファレンス）</td>
+  <td>2024-03-01<br>(2026-07-11)</td>
+  <td><a href="https://learn.microsoft.com/en-us/connectors/commondataserviceforapps/" target="_blank" rel="noopener">learn.microsoft.com/en-us/connectors/commondataserviceforapps/</a></td>
+  <td>第I編 11.3、<code>CON-010〜013</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-29</td>
+  <td><strong>Security concepts in Microsoft Dataverse - Power Platform</strong><br>ビジネスユニット、モダン BU（マトリクス型）、セキュリティロールとアクセスレベル、チーム、レコード共有、列レベルセキュリティ</td>
+  <td>Microsoft Learn</td>
+  <td>2025-06-03<br>(2026-08-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/wp-security-cds" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/wp-security-cds</a></td>
+  <td>第I編 4.6、<code>DV-032〜040</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-30</td>
+  <td><strong>Manage Copilot Credits and capacity for Copilot Studio - Power Platform</strong><br>容量管理画面の構成、環境への割当、超過管理、エージェント単位の月次上限、消費データの保持期間</td>
+  <td>Microsoft Learn</td>
+  <td>2026-08-14<br>(2026-08-19)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/manage-copilot-studio-copilot-credits-capacity" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/manage-copilot-studio-copilot-credits-capacity</a></td>
+  <td>第I編 9.5、<code>CPS-044〜045</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-31</td>
+  <td><strong>Maximum row size exceeds the allowed maximum - Microsoft Dataverse</strong><br>行サイズ上限 8,060 バイト、列型ごとの推定消費バイト、ソリューションインポート失敗時の回避策</td>
+  <td>Microsoft Learn（トラブルシューティング）</td>
+  <td>2025-04-17<br>(2025-04-17)</td>
+  <td><a href="https://learn.microsoft.com/en-us/troubleshoot/power-platform/dataverse/working-with-solutions/maximum-row-size-exceeds" target="_blank" rel="noopener">learn.microsoft.com/en-us/troubleshoot/power-platform/dataverse/working-with-solutions/maximum-row-size-exceeds</a></td>
+  <td>第I編 4.2／13.2、<code>DV-001, 003</code>／<code>ALM-007</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-32</td>
+  <td><strong>Billing rates and management - Microsoft Copilot Studio</strong><br>Copilot Credits の機能別課金レート、推論モデルの合算課金、超過強制（125 %）、エージェントフローの強制動作</td>
+  <td>Microsoft Learn</td>
+  <td>2026-08-03<br>(2026-09-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management" target="_blank" rel="noopener">learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management</a></td>
+  <td>第I編 9.5、<code>CPS-034〜043</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-33</td>
+  <td><strong>Types of Power Automate licenses - Power Platform</strong><br>ユーザーライセンスと容量ライセンス、Premium／Process／Hosted Process の比較表、Bot の対応、AI Builder クレジット、Dataverse 容量、Process のスタック上限</td>
+  <td>Microsoft Learn</td>
+  <td>2026-07-20<br>(2026-08-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types</a></td>
+  <td>第I編 7.2、<code>RPA-008〜012, 014</code>／<code>FLW-052〜053</code>／<code>AIB-004</code>／<code>LIC-014〜015</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-34</td>
+  <td><strong>Choose the region when setting up an environment - Power Platform</strong><br>リージョン選択の考え方、インド／オーストラリアの制約、リージョン固有機能（ゲートウェイの提供地域）</td>
+  <td>Microsoft Learn</td>
+  <td>2026-05-28<br>(2026-08-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/regions-overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/regions-overview</a></td>
+  <td>第I編 2.2／11.4、<code>ENV-026〜027</code>／<code>CON-017</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-35</td>
+  <td><strong>Business process flows overview - Power Automate</strong><br>BPF の構造、同時実行プロセス、テーブルあたり 10 プロセス／30 ステージ／5 テーブルの上限、オフライン実行、ソリューション同梱の注意</td>
+  <td>Microsoft Learn</td>
+  <td>2026-08-15<br>(2026-08-16)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-automate/business-process-flows-overview" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-automate/business-process-flows-overview</a></td>
+  <td>第I編 4.8／13.2、<code>DV-041〜044</code>／<code>ALM-004</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-36</td>
+  <td><strong>Environment groups - Power Platform</strong><br>環境グループの制約（マネージド環境限定、入れ子不可）、ルールの発行とロック、既定環境ルーティングとの併用、既知の制限（設定の上書き）</td>
+  <td>Microsoft Learn</td>
+  <td>2025-07-28<br>(2026-08-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/environment-groups" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/environment-groups</a></td>
+  <td>第I編 12.3、<code>GOV-009〜012</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-37</td>
+  <td><strong>Manage Dataverse auditing - Power Platform</strong><br>監査の 3 階層設定、保持期間（既定 Forever／最大 24,855 日）、監査対象外の操作とテーブル、属性値の切り詰め、削除ジョブの処理レート</td>
+  <td>Microsoft Learn</td>
+  <td>2026-04-08<br>(2026-08-14)</td>
+  <td><a href="https://learn.microsoft.com/en-us/power-platform/admin/manage-dataverse-auditing" target="_blank" rel="noopener">learn.microsoft.com/en-us/power-platform/admin/manage-dataverse-auditing</a></td>
+  <td>第I編 12.4／15.1、<code>OPS-001〜010</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-38</td>
+  <td><strong>Table limits are extended</strong>（2022 年リリース ウェーブ 2 リリース計画）<br>カスタムテーブル上限の 1,500 → 3,000 への拡張、仮想テーブルの除外。GA 2023-02-24<br><span class="tag dt">アーカイブ済み文書</span></td>
+  <td>Microsoft Learn（リリース計画・アーカイブ）</td>
+  <td>2023-03-06<br>(2023-04-28)</td>
+  <td><a href="https://learn.microsoft.com/en-us/previous-versions/power-platform-release-plan/2022wave2/data-platform/table-limits-are-extended" target="_blank" rel="noopener">learn.microsoft.com/en-us/previous-versions/power-platform-release-plan/2022wave2/data-platform/table-limits-are-extended</a></td>
+  <td>第I編 4.2／16.2、<code>DV-002</code></td>
+</tr>
+
+<tr>
+  <td class="id">S-39</td>
+  <td><strong>Large semantic models in Power BI Premium - Microsoft Fabric</strong><br>セマンティックモデルの既定 1 GB 制限、大規模ストレージ形式、Desktop アップロード上限 10 GB、既定セグメントサイズ</td>
+  <td>Microsoft Learn（Fabric）</td>
+  <td>2025-06-17<br>(2026-02-17)</td>
+  <td><a href="https://learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models" target="_blank" rel="noopener">learn.microsoft.com/en-us/fabric/enterprise/powerbi/service-premium-large-models</a></td>
+  <td>第I編 14.6、<code>LIC-BI-01〜05</code></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<!-- ======================================================= -->
+<h2 id="policy">2. 出典の採用方針と検証手順</h2>
+
+<h3>2.1 採用方針</h3>
+<ol>
+  <li><strong>一次情報に限定</strong>：本仕様書の数値は Microsoft 公式ドキュメント（Microsoft Learn）のみを採用した。ブログ、コミュニティ投稿、第三者サイトの数値は採用していない。</li>
+  <li><strong>英語版を参照</strong>：日本語版は翻訳反映に遅延が生じる場合があるため、en-us 版を参照した。日本語版を参照する場合は URL の <code>/en-us/</code> を <code>/ja-jp/</code> に置換する。</li>
+  <li><strong>記事更新日を併記</strong>：数値の鮮度を判断できるよう、各記事が保持する <code>ms.date</code> を「文書更新日」として記載した。</li>
+  <li><strong>推測値を排除</strong>：公式に記載のない事項は、一般に流布している値であっても記載せず、第I編 16.2 に「公式値が確認できなかった事項」として明示した。</li>
+  <li><strong>アーカイブ文書の明示</strong>：S-38 はアーカイブ済みのリリース計画であり、現行ドキュメントでの再掲を確認できていない。該当パラメータ（<code>DV-002</code>）を利用する際は再確認を要する。</li>
+</ol>
+
+<h3>2.2 更新時の確認手順</h3>
+<ol>
+  <li>本表の URL を開き、記事冒頭の日付表示または記事末尾の更新情報で <code>ms.date</code> の変化を確認する。</li>
+  <li>変化があった場合、第II編 パラメータシートの「出典」列から該当行を逆引きし、値を照合する。</li>
+  <li>差分があれば第II編の値と第I編の本文を更新し、本表の「文書更新日」と版数を改訂する。</li>
+  <li>とくに次の 4 出典は数値変更の頻度が高いため、四半期ごとの確認を推奨する：<code>S-01</code>（要求数）、<code>S-02</code>（フロー制限）、<code>S-12</code>／<code>S-32</code>（Copilot Studio のクォータと課金レート）。</li>
+</ol>
+
+<h3>2.3 本書で扱わなかった領域</h3>
+<ul>
+  <li>Power BI／Microsoft Fabric の詳細仕様（容量 SKU、DAX、ゲートウェイ等）。S-39 による境界情報のみ記載。</li>
+  <li>Dynamics 365 の各業務アプリ固有の仕様。</li>
+  <li>Power Platform CLI、Power Platform API、PowerShell モジュールのコマンドリファレンス。</li>
+  <li>米国政府クラウド（GCC／GCC High／DoD）および中国（21Vianet）における差異。該当環境では別途の制限・エンドポイントが適用される（S-04／S-13）。</li>
+  <li>日本円建ての価格。</li>
+</ul>
+
+<footer>
+  <p>別冊 出典一覧表（PP-SRC-2026-01 v1.0）／作成日 2026-09-19／参照日 2026-09-19。<br>
+  本表は<a href="01_technical_spec.html">第I編 技術仕様書</a>および<a href="02_parameter_sheet.html">第II編 パラメータシート</a>と一体で運用する。</p>
+</footer>
+
+</div>
+</body>
+</html>

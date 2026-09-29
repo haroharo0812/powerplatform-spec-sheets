@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Power Platform パラメータシート</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html" class="current">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT II / PARAMETER SHEET</p>
+  <h1>Microsoft Power Platform パラメータシート</h1>
+  <table>
+    <tr><th>文書番号</th><td>PP-PARAM-2026-01</td><th>版</th><td>1.0</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td><th>収録件数</th><td>13 区分／337 パラメータ</td></tr>
+    <tr><th>凡例</th><td colspan="3">
+      <span class="tag">既定値</span>初期状態の値。「—」は既定という概念がないもの。<br>
+      <span class="tag">設定可能範囲・上限</span>変更できる範囲、または変更不可の固定上限。<br>
+      <span class="tag">適用スコープ</span>その値が評価される単位（テナント／環境／ユーザー／接続／フロー等）。<br>
+      <span class="tag dt">変更不可</span>製品仕様として固定。<span class="tag na">非サポート</span>機能として提供されない。
+    </td></tr>
+    <tr><th>出典</th><td colspan="3">各行の「出典」列の ID は<a href="03_source_list.html">別冊 出典一覧表</a>に対応する。</td></tr>
+  </table>
+</div>
+
+<div class="filter">
+  <input type="text" id="q" placeholder="パラメータ名・値・ID でフィルタ（例：タイムアウト、8,060、FLW-）">
+  <select id="grp">
+    <option value="">全区分</option>
+    <option value="ENV-">ENV 環境・テナント</option>
+    <option value="DV-">DV Dataverse</option>
+    <option value="APP-">APP Power Apps</option>
+    <option value="FLW-">FLW Power Automate（クラウド）</option>
+    <option value="RPA-">RPA Power Automate（デスクトップ）</option>
+    <option value="PGS-">PGS Power Pages</option>
+    <option value="CPS-">CPS Copilot Studio</option>
+    <option value="AIB-">AIB AI Builder</option>
+    <option value="CON-">CON コネクタ</option>
+    <option value="GOV-">GOV ガバナンス</option>
+    <option value="ALM-">ALM ALM</option>
+    <option value="LIC-">LIC ライセンス・容量</option>
+    <option value="OPS-">OPS 監査・運用</option>
+  </select>
+  <span class="count" id="count"></span>
+</div>
+
+<div class="tbl-wrap">
+<table class="tbl" id="ps">
+<thead>
+<tr>
+  <th style="width:82px">ID</th>
+  <th style="width:250px">パラメータ</th>
+  <th style="width:190px">既定値</th>
+  <th style="width:250px">設定可能範囲・上限</th>
+  <th style="width:90px">単位</th>
+  <th style="width:120px">適用スコープ</th>
+  <th style="width:66px">出典</th>
+</tr>
+</thead>
+<tbody>
+
+<!-- ===== ENV ===== -->
+<tr class="grp"><td colspan="7">ENV — 環境・テナント</td></tr>
+<tr><td class="id">ENV-001</td><td>環境種別</td><td>—</td><td>運用／サンドボックス／試用／開発者／既定／Microsoft Teams</td><td>種別</td><td>環境</td><td class="src">S-10</td></tr>
+<tr><td class="id">ENV-002</td><td>テナントあたりの既定環境数</td><td>1</td><td>1（自動作成・削除不可）<span class="tag dt">変更不可</span></td><td>個</td><td>テナント</td><td class="src">S-10</td></tr>
+<tr><td class="id">ENV-003</td><td>既定環境のストレージ上限</td><td>1</td><td>1（超過分は運用環境を作成）</td><td>TB</td><td>環境</td><td class="src">S-10</td></tr>
+<tr><td class="id">ENV-004</td><td>既定環境の含有 Dataverse データベース容量</td><td>3</td><td>固定（新規環境作成の容量判定から除外）</td><td>GB</td><td>環境</td><td class="src">S-07, S-10</td></tr>
+<tr><td class="id">ENV-005</td><td>既定環境の含有ファイル容量</td><td>3</td><td>固定</td><td>GB</td><td>環境</td><td class="src">S-07, S-10</td></tr>
+<tr><td class="id">ENV-006</td><td>既定環境の含有ログ容量</td><td>1</td><td>固定</td><td>GB</td><td>環境</td><td class="src">S-07, S-10</td></tr>
+<tr><td class="id">ENV-007</td><td>試用環境の有効期限</td><td>30</td><td>30（自動クリーンアップ）</td><td>日</td><td>環境</td><td class="src">S-10</td></tr>
+<tr><td class="id">ENV-008</td><td>試用環境の保有数</td><td>1</td><td>1 / ユーザー</td><td>個</td><td>ユーザー</td><td class="src">S-10</td></tr>
+<tr><td class="id">ENV-009</td><td>環境作成に必要な空きデータベース容量</td><td>1</td><td>1 以上</td><td>GB</td><td>テナント</td><td class="src">S-07, S-10</td></tr>
+<tr><td class="id">ENV-010</td><td>環境 1 個あたりの最小容量消費</td><td>1</td><td>データベース有無にかかわらず消費</td><td>GB</td><td>環境</td><td class="src">S-07</td></tr>
+<tr><td class="id">ENV-011</td><td>容量カウント対象外の環境種別</td><td>—</td><td>Teams／試用／プレビュー／サポート／開発者</td><td>—</td><td>テナント</td><td class="src">S-07</td></tr>
+<tr><td class="id">ENV-012</td><td>システムバックアップ保持期間</td><td>7</td><td>運用マネージド環境のみ 7／14／21／28。その他は 7 固定</td><td>日</td><td>環境</td><td class="src">S-11</td></tr>
+<tr><td class="id">ENV-013</td><td>手動バックアップ保持期間</td><td>7</td><td>運用マネージド環境は最大 28。既定環境は<span class="tag na">非サポート</span></td><td>日</td><td>環境</td><td class="src">S-11</td></tr>
+<tr><td class="id">ENV-014</td><td>手動バックアップの作成可能数</td><td>—</td><td>上限なし</td><td>個</td><td>環境</td><td class="src">S-11</td></tr>
+<tr><td class="id">ENV-015</td><td>手動バックアップの利用可能待ち時間</td><td>—</td><td>作成後 10〜15 分待機を推奨</td><td>分</td><td>環境</td><td class="src">S-11</td></tr>
+<tr><td class="id">ENV-016</td><td>バックアップ保持期間変更の反映時間</td><td>—</td><td>最大 24</td><td>時間</td><td>環境</td><td class="src">S-11</td></tr>
+<tr><td class="id">ENV-017</td><td>復元の可否（ソース→ターゲット）</td><td>—</td><td>運用→サンドボックス／サンドボックス→サンドボックス／開発者→サンドボックス・開発者／Teams→Teams（自己復元）／既定→開発者</td><td>—</td><td>環境</td><td class="src">S-11</td></tr>
+<tr><td class="id">ENV-018</td><td>運用環境への直接復元</td><td>—</td><td><span class="tag na">非サポート</span>（一旦サンドボックスへ種別変更）</td><td>—</td><td>環境</td><td class="src">S-11</td></tr>
+<tr><td class="id">ENV-019</td><td>復元操作に必要な空き容量</td><td>1</td><td>1 以上</td><td>GB</td><td>テナント</td><td class="src">S-11</td></tr>
+<tr><td class="id">ENV-020</td><td>復元失敗時の再試行待機時間</td><td>—</td><td>30</td><td>分</td><td>環境</td><td class="src">S-11</td></tr>
+<tr><td class="id">ENV-021</td><td>削除済み環境の復旧可能期間</td><td>7</td><td>Dynamics 365 アプリを含む運用環境は最大 28</td><td>日</td><td>環境</td><td class="src">S-11</td></tr>
+<tr><td class="id">ENV-022</td><td>容量残量の通知しきい値</td><td>—</td><td>15 %／5 %／超過の 3 段階（週次通知）</td><td>%</td><td>テナント</td><td class="src">S-07</td></tr>
+<tr><td class="id">ENV-023</td><td>環境割当容量の通知しきい値</td><td>85</td><td>ソフト強制（メール通知のみ）</td><td>%</td><td>環境</td><td class="src">S-07</td></tr>
+<tr><td class="id">ENV-024</td><td>クロス容量借用の方向</td><td>—</td><td>データベース → ログ → ファイル（逆方向不可）<span class="tag dt">変更不可</span></td><td>—</td><td>テナント</td><td class="src">S-07</td></tr>
+<tr><td class="id">ENV-025</td><td>容量バナー再表示間隔</td><td>7</td><td>閉じても条件継続なら再表示（モデル駆動アプリは画面更新ごと）</td><td>日</td><td>テナント</td><td class="src">S-07</td></tr>
+<tr><td class="id">ENV-026</td><td>環境データベース作成可能リージョン</td><td>—</td><td>テナント本拠地がインド／オーストラリア以外の場合、両リージョンは作成不可（オーストラリアは例外申請可）</td><td>—</td><td>テナント</td><td class="src">S-34</td></tr>
+<tr><td class="id">ENV-027</td><td>環境リージョンの事後変更</td><td>—</td><td><span class="tag na">非サポート</span>（作成時に確定）</td><td>—</td><td>環境</td><td class="src">S-10, S-34</td></tr>
+<tr><td class="id">ENV-028</td><td>環境の組み込みロール</td><td>—</td><td>Environment Admin／Environment Maker（データベースアクセスは別途付与）</td><td>—</td><td>環境</td><td class="src">S-10</td></tr>
+<tr><td class="id">ENV-029</td><td>アドオン利用状況レポートの有効期限</td><td>30</td><td>30（再生成が必要）</td><td>日</td><td>テナント</td><td class="src">S-07</td></tr>
+<tr><td class="id">ENV-030</td><td>テナントあたりの環境数上限</td><td>—</td><td>個数の公式上限なし（利用可能容量で規定）</td><td>個</td><td>テナント</td><td class="src">S-07</td></tr>
+
+<!-- ===== DV ===== -->
+<tr class="grp"><td colspan="7">DV — Microsoft Dataverse</td></tr>
+<tr><td class="id">DV-001</td><td>テーブル行サイズの上限</td><td>—</td><td>8,060（内部オーバーヘッド込み・拡張不可）<span class="tag dt">変更不可</span></td><td>バイト</td><td>テーブル</td><td class="src">S-31</td></tr>
+<tr><td class="id">DV-002</td><td>カスタムテーブル数の上限</td><td>—</td><td>3,000（仮想テーブルは対象外。旧 1,500）</td><td>個</td><td>環境</td><td class="src">S-38</td></tr>
+<tr><td class="id">DV-003</td><td>列型ごとの消費バイト（目安）</td><td>—</td><td>選択肢 4／日時 8／ID 20 以上／ルックアップ 16 以上（2〜3 列）／複数行テキスト 最大 24</td><td>バイト</td><td>列</td><td class="src">S-31</td></tr>
+<tr><td class="id">DV-004</td><td>Text 列の長さ</td><td>100</td><td>最大 4,000</td><td>文字</td><td>列</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-005</td><td>Text Area 列の長さ</td><td>100</td><td>最大 4,000</td><td>文字</td><td>列</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-006</td><td>Multiline Text 列の長さ</td><td>150</td><td>最大 1,048,576</td><td>文字</td><td>列</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-007</td><td>File 列の最大ファイルサイズ</td><td>32 MB</td><td>最大 131,072 KB（131 MB）。<strong>保存後に変更不可</strong></td><td>KB</td><td>列</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-008</td><td>Image 列の最大サイズ</td><td>10,240</td><td>1 〜 30,720</td><td>KB</td><td>列</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-009</td><td>アップロード可能な画像サイズ</td><td>—</td><td>30 MB 未満（jpg／jpeg／gif／bmp／png、保存時に jpg 変換）</td><td>MB</td><td>レコード</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-010</td><td>画像サムネイルの最大寸法</td><td>144 × 144</td><td>固定（正方形クロップ）<span class="tag dt">変更不可</span></td><td>px</td><td>レコード</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-011</td><td>テーブルあたりの主要画像列</td><td>1</td><td>1</td><td>列</td><td>テーブル</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-012</td><td>Big（BigInt）の最大値</td><td>—</td><td>9,223,372,036,854,775,807（キャンバス／モデル駆動アプリでは<span class="tag na">非サポート</span>）</td><td>—</td><td>列</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-013</td><td>通貨列の精度</td><td>—</td><td>0 〜 4（価格小数精度／通貨精度／固定精度から選択）</td><td>桁</td><td>列</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-014</td><td>アプリでの数値の正確な扱い桁数</td><td>—</td><td>15（16 桁以上は丸められる）</td><td>桁</td><td>アプリ</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-015</td><td>File／Image 列の非対応機能</td><td>—</td><td>BPF／ビジネスルール／グラフ／ロールアップ列／計算列。File は必須検証も非対応</td><td>—</td><td>列</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-016</td><td>検索不可の列型</td><td>—</td><td>数式列／Image／複数値ルックアップ（PartyList）</td><td>—</td><td>列</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-017</td><td>並べ替え不可の列型</td><td>—</td><td>Choices／Customer／File／数式列／Image／PartyList</td><td>—</td><td>列</td><td class="src">S-09</td></tr>
+<tr><td class="id">DV-018</td><td>サービス保護：要求数</td><td>—</td><td>6,000 / 300 秒（Web サーバあたり・ユーザー単位）</td><td>件</td><td>ユーザー×サーバ</td><td class="src">S-03</td></tr>
+<tr><td class="id">DV-019</td><td>サービス保護：合計実行時間</td><td>—</td><td>1,200 秒（20 分）/ 300 秒</td><td>秒</td><td>ユーザー×サーバ</td><td class="src">S-03</td></tr>
+<tr><td class="id">DV-020</td><td>サービス保護：同時要求数</td><td>—</td><td>52（環境により上回る場合あり）</td><td>件</td><td>ユーザー×サーバ</td><td class="src">S-03</td></tr>
+<tr><td class="id">DV-021</td><td>サービス保護エラーコード</td><td>—</td><td>-2147015902／0x80072322（要求数）、-2147015903／0x80072321（実行時間）、-2147015898／0x80072326（同時実行）</td><td>—</td><td>API</td><td class="src">S-03</td></tr>
+<tr><td class="id">DV-022</td><td>試用環境の Web サーバ数</td><td>1</td><td>1（本番環境は複数）</td><td>台</td><td>環境</td><td class="src">S-03</td></tr>
+<tr><td class="id">DV-023</td><td>ExecuteMultiple の最大操作数</td><td>—</td><td>通常 1,000</td><td>操作</td><td>要求</td><td class="src">S-03</td></tr>
+<tr><td class="id">DV-024</td><td>推奨初期バッチサイズ</td><td>—</td><td>10 から開始し並列度を上げる（ガイダンス）</td><td>操作</td><td>要求</td><td class="src">S-03</td></tr>
+<tr><td class="id">DV-025</td><td>Dataverse 検索のスロットル</td><td>—</td><td>1 要求/秒/ユーザー（<code>api/search</code>）</td><td>req/s</td><td>ユーザー</td><td class="src">S-03</td></tr>
+<tr><td class="id">DV-026</td><td>プラグインへのサービス保護制限の適用</td><td>—</td><td>適用されない（内部呼び出し）。ただし計算時間は起点要求に加算</td><td>—</td><td>プラグイン</td><td class="src">S-03</td></tr>
+<tr><td class="id">DV-027</td><td>Web API：$top 未指定時の返却行数</td><td>5,000</td><td>標準テーブル 5,000／エラスティックテーブル 500</td><td>行</td><td>要求</td><td class="src">S-22</td></tr>
+<tr><td class="id">DV-028</td><td>Web API：GET の URL 長</td><td>—</td><td>32 KB（32,768 文字）</td><td>文字</td><td>要求</td><td class="src">S-22</td></tr>
+<tr><td class="id">DV-029</td><td>Web API：$batch 内 GET の URL 長</td><td>—</td><td>64 KB（65,536 文字）</td><td>文字</td><td>要求</td><td class="src">S-22</td></tr>
+<tr><td class="id">DV-030</td><td>Web API：未サポートのクエリオプション</td><td>—</td><td><code>$skip</code>／<code>$search</code>／<code>$format</code></td><td>—</td><td>API</td><td class="src">S-22</td></tr>
+<tr><td class="id">DV-031</td><td>Web API：OData バージョン</td><td>4.0</td><td>4.01 は<span class="tag na">非サポート</span></td><td>—</td><td>API</td><td class="src">S-22</td></tr>
+<tr><td class="id">DV-032</td><td>アクセスレベル（ユーザー・チーム所有）</td><td>—</td><td>組織／BU と子 BU／BU／ユーザー／なし</td><td>—</td><td>セキュリティロール</td><td class="src">S-29</td></tr>
+<tr><td class="id">DV-033</td><td>アクセスレベル（組織所有）</td><td>—</td><td>可／不可の 2 値のみ</td><td>—</td><td>セキュリティロール</td><td class="src">S-29</td></tr>
+<tr><td class="id">DV-034</td><td>テーブル特権の種類</td><td>—</td><td>作成／読取／書込／削除／追加／追加先／割当／共有（8 種）</td><td>—</td><td>セキュリティロール</td><td class="src">S-29</td></tr>
+<tr><td class="id">DV-035</td><td>ルートビジネスユニット数</td><td>1</td><td>1（変更不可）<span class="tag dt">変更不可</span></td><td>個</td><td>環境</td><td class="src">S-29</td></tr>
+<tr><td class="id">DV-036</td><td>権限の合成規則</td><td>—</td><td>加算（最も緩い権限が有効）<span class="tag dt">変更不可</span></td><td>—</td><td>環境</td><td class="src">S-29</td></tr>
+<tr><td class="id">DV-037</td><td>モダン BU 再計算時のシステムロック</td><td>—</td><td>最大 5</td><td>分</td><td>環境</td><td class="src">S-29</td></tr>
+<tr><td class="id">DV-038</td><td>チームの種類</td><td>—</td><td>所有チーム／アクセスチーム／グループチーム（Entra 連携）</td><td>—</td><td>環境</td><td class="src">S-29</td></tr>
+<tr><td class="id">DV-039</td><td>列レベルセキュリティ</td><td>無効</td><td>全カスタム列・大半のシステム列で有効化可（列セキュリティプロファイルで制御）</td><td>—</td><td>列</td><td class="src">S-29</td></tr>
+<tr><td class="id">DV-040</td><td>ソリューションで移送できるセキュリティ要素</td><td>—</td><td>セキュリティロール／列セキュリティプロファイル（BU・チーム・ユーザー割当は環境ごとに手動）</td><td>—</td><td>環境</td><td class="src">S-29</td></tr>
+<tr><td class="id">DV-041</td><td>BPF：テーブルあたりアクティブプロセス数</td><td>—</td><td>10</td><td>個</td><td>テーブル</td><td class="src">S-35</td></tr>
+<tr><td class="id">DV-042</td><td>BPF：プロセスあたりステージ数</td><td>—</td><td>30</td><td>個</td><td>プロセス</td><td class="src">S-35</td></tr>
+<tr><td class="id">DV-043</td><td>BPF：複数テーブルプロセスのテーブル数</td><td>—</td><td>5</td><td>個</td><td>プロセス</td><td class="src">S-35</td></tr>
+<tr><td class="id">DV-044</td><td>BPF：オフライン実行</td><td>—</td><td>単一テーブルの BPF のみ（次／前／アクティブステージ設定の 3 コマンド）</td><td>—</td><td>アプリ</td><td class="src">S-35</td></tr>
+<tr><td class="id">DV-045</td><td>Dataverse 検索の既定状態</td><td>オン</td><td>新規の運用／サンドボックス／既定環境はオン、その他は「既定」</td><td>—</td><td>環境</td><td class="src">S-07</td></tr>
+<tr><td class="id">DV-046</td><td>Dataverse 検索オフ後のインデックス保持</td><td>12</td><td>12 時間以内に再オンでインデックス維持。以降は完全削除</td><td>時間</td><td>環境</td><td class="src">S-07</td></tr>
+<tr><td class="id">DV-047</td><td>Dataverse for Teams：環境あたり容量</td><td>2</td><td>2（データベース＋ファイル合算、拡張不可）<span class="tag dt">変更不可</span></td><td>GB</td><td>環境</td><td class="src">S-20</td></tr>
+<tr><td class="id">DV-048</td><td>Dataverse for Teams：格納行数の目安</td><td>—</td><td>約 1,000,000</td><td>行</td><td>環境</td><td class="src">S-18</td></tr>
+<tr><td class="id">DV-049</td><td>Dataverse for Teams：API 直接アクセス</td><td>—</td><td><span class="tag na">非サポート</span>（Teams クライアント内の資産のみアクセス可）</td><td>—</td><td>環境</td><td class="src">S-20</td></tr>
+<tr><td class="id">DV-050</td><td>Dataverse for Teams：レコード共有</td><td>—</td><td><span class="tag na">非サポート</span></td><td>—</td><td>環境</td><td class="src">S-20</td></tr>
+
+<!-- ===== APP ===== -->
+<tr class="grp"><td colspan="7">APP — Power Apps</td></tr>
+<tr><td class="id">APP-001</td><td>送信要求のタイムアウト</td><td>180</td><td>180<span class="tag dt">変更不可</span></td><td>秒</td><td>要求</td><td class="src">S-04</td></tr>
+<tr><td class="id">APP-002</td><td>送信要求の再試行回数</td><td>4</td><td>エラー条件により変動</td><td>回</td><td>要求</td><td class="src">S-04</td></tr>
+<tr><td class="id">APP-003</td><td>非委任クエリのデータ行制限</td><td>500</td><td>1 〜 2,000（アプリ設定「データ行の制限」）</td><td>行</td><td>アプリ</td><td class="src">S-06</td></tr>
+<tr><td class="id">APP-004</td><td>ルックアップ展開の階層数</td><td>—</td><td>2（オフラインは 1）</td><td>階層</td><td>クエリ</td><td class="src">S-06</td></tr>
+<tr><td class="id">APP-005</td><td>単一クエリで結合できるエンティティ数</td><td>—</td><td>20</td><td>個</td><td>クエリ</td><td class="src">S-06</td></tr>
+<tr><td class="id">APP-006</td><td>委任警告の表示条件</td><td>—</td><td>委任可能データソース使用時のみ（コレクション等は警告なし）</td><td>—</td><td>アプリ</td><td class="src">S-06</td></tr>
+<tr><td class="id">APP-007</td><td>対応ブラウザ</td><td>—</td><td>Chrome／Edge／Firefox：最新 3 メジャー、Safari：13 以降</td><td>—</td><td>クライアント</td><td class="src">S-04</td></tr>
+<tr><td class="id">APP-008</td><td>デザイナー対応ブラウザ</td><td>—</td><td>Chrome／Edge のみ（Firefox・Safari は<span class="tag na">非サポート</span>）</td><td>—</td><td>クライアント</td><td class="src">S-04</td></tr>
+<tr><td class="id">APP-009</td><td>対応 OS（ブラウザ実行）</td><td>—</td><td>Windows 10 以降／macOS 10.13 以降／iOS 13 以降／Android 10 以降</td><td>—</td><td>クライアント</td><td class="src">S-04</td></tr>
+<tr><td class="id">APP-010</td><td>モバイルアプリ対応 OS</td><td>—</td><td>iOS：最新の 1 つ前まで／Android：最新の 3 つ前まで／Windows 10 build 17763.0 以降</td><td>—</td><td>クライアント</td><td class="src">S-04</td></tr>
+<tr><td class="id">APP-011</td><td>新 OS リリース後の更新猶予</td><td>60</td><td>60</td><td>日</td><td>クライアント</td><td class="src">S-04</td></tr>
+<tr><td class="id">APP-012</td><td>スマートフォンブラウザでのモデル駆動アプリ実行</td><td>—</td><td><span class="tag na">非サポート</span>（モバイルアプリを使用）</td><td>—</td><td>クライアント</td><td class="src">S-04</td></tr>
+<tr><td class="id">APP-013</td><td>プロキシ配下での実行</td><td>—</td><td><span class="tag na">非サポート</span></td><td>—</td><td>クライアント</td><td class="src">S-04</td></tr>
+<tr><td class="id">APP-014</td><td>アプリが扱えるデータ量（端末メモリ目安）</td><td>—</td><td>デスクトップブラウザ：100 MB 超／スマートフォン：概ね 30〜70 MB</td><td>MB</td><td>クライアント</td><td class="src">S-05</td></tr>
+<tr><td class="id">APP-015</td><td>テキスト／画像／メディア型の長さ上限</td><td>—</td><td>既定の上限設定なし（メモリ依存）</td><td>—</td><td>アプリ</td><td class="src">S-05</td></tr>
+<tr><td class="id">APP-016</td><td>Float の範囲</td><td>—</td><td>±1.79769×10^308（最小 5×10^-324）、有効桁 15</td><td>—</td><td>Power Fx</td><td class="src">S-05</td></tr>
+<tr><td class="id">APP-017</td><td>Float で正確に表せる整数</td><td>—</td><td>±9,007,199,254,740,991（2^53−1）</td><td>—</td><td>Power Fx</td><td class="src">S-05</td></tr>
+<tr><td class="id">APP-018</td><td>Decimal の範囲と精度</td><td>—</td><td>±79,228,162,514,264,337,593,543,950,335／28 桁（<strong>現状 Power Apps は Float のみ対応</strong>）</td><td>—</td><td>Power Fx</td><td class="src">S-05</td></tr>
+<tr><td class="id">APP-019</td><td>日時の内部表現</td><td>—</td><td>1970-01-01 00:00:00 UTC からのミリ秒</td><td>ms</td><td>Power Fx</td><td class="src">S-05</td></tr>
+<tr><td class="id">APP-020</td><td>キャンバスアプリの入れ子埋め込み</td><td>—</td><td>ネイティブクライアント（Teams デスクトップ／モバイル等）は<span class="tag na">非サポート</span></td><td>—</td><td>アプリ</td><td class="src">S-04</td></tr>
+<tr><td class="id">APP-021</td><td>モデル駆動アプリの IFrame 埋め込み</td><td>—</td><td><span class="tag na">非サポート</span></td><td>—</td><td>アプリ</td><td class="src">S-04</td></tr>
+<tr><td class="id">APP-022</td><td>Windows 版キャンバスアプリの Dataverse 接続</td><td>—</td><td>レガシ Dataverse コネクタの使用が必要（警告が表示されるがサポート対象）</td><td>—</td><td>アプリ</td><td class="src">S-04</td></tr>
+
+<!-- ===== FLW ===== -->
+<tr class="grp"><td colspan="7">FLW — Power Automate（クラウドフロー）</td></tr>
+<tr><td class="id">FLW-001</td><td>パフォーマンスプロファイル</td><td>—</td><td>Low／Medium／High／Unlimited Extended（所有者ライセンスで決定）</td><td>—</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-002</td><td>所有者退職時のプロファイル</td><td>—</td><td>Low に戻る</td><td>—</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-003</td><td>ワークフローあたりアクション数</td><td>—</td><td>500</td><td>個</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-004</td><td>アクションの入れ子深さ</td><td>—</td><td>8</td><td>階層</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-005</td><td>Switch スコープのケース数</td><td>—</td><td>25</td><td>個</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-006</td><td>ワークフローあたり変数数</td><td>—</td><td>250</td><td>個</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-007</td><td>アクション／トリガー名の長さ</td><td>—</td><td>80</td><td>文字</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-008</td><td>式あたりの文字数</td><td>—</td><td>8,192</td><td>文字</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-009</td><td>description の長さ</td><td>—</td><td>256</td><td>文字</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-010</td><td>trackedProperties の最大サイズ</td><td>—</td><td>16,000</td><td>文字</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-011</td><td>1 ユーザーが所有するフロー数</td><td>—</td><td>600（ソリューション配下は対象外）</td><td>個</td><td>ユーザー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-012</td><td>1 回の実行時間</td><td>—</td><td>30（保留ステップ含む。超過でタイムアウト）</td><td>日</td><td>実行</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-013</td><td>実行履歴の保持期間</td><td>—</td><td>30</td><td>日</td><td>実行</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-014</td><td>最小の繰り返し間隔</td><td>—</td><td>60</td><td>秒</td><td>トリガー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-015</td><td>最大の繰り返し間隔</td><td>—</td><td>500</td><td>日</td><td>トリガー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-016</td><td>最小の postpone 間隔</td><td>—</td><td>Low：5 秒／その他：1 秒</td><td>秒</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-017</td><td>エラー継続による自動オフ</td><td>—</td><td>14</td><td>日</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-018</td><td>トリガー無活動による自動オフ</td><td>—</td><td>90（プレミアム／容量ライセンス所有は対象外。30 日前に通知）</td><td>日</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-019</td><td>恒常スロットルによる自動オフ</td><td>—</td><td>14</td><td>日</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-020</td><td>同時実行数（同時実行制御 ON 時）</td><td>25</td><td>1 〜 100。<strong>一度 ON にすると OFF に戻せない</strong></td><td>件</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-021</td><td>待機中の実行数</td><td>—</td><td>制御 OFF：該当なし／ON：10 + 並列度</td><td>件</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-022</td><td>Apply to each の配列項目数</td><td>—</td><td>Low：5,000／その他：100,000</td><td>件</td><td>実行</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-023</td><td>Apply to each の並列度</td><td>1</td><td>1 〜 50</td><td>並列</td><td>アクション</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-024</td><td>Split On の項目数</td><td>—</td><td>Low：5,000／その他：100,000／トリガー同時実行 ON：100</td><td>件</td><td>トリガー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-025</td><td>Until の反復回数</td><td>60</td><td>最大 5,000</td><td>回</td><td>アクション</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-026</td><td>ページ分割（Paginated）項目数</td><td>—</td><td>Low：5,000／その他：100,000</td><td>件</td><td>アクション</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-027</td><td>PPR / 5 分</td><td>—</td><td>100,000（ライセンス非依存）</td><td>件</td><td>フロー</td><td class="src">S-01, S-02</td></tr>
+<tr><td class="id">FLW-028</td><td>PPR / 24 時間（移行期間）</td><td>—</td><td>Low 10,000／Medium 200,000／High 500,000／Unlimited Extended 10,000,000</td><td>件</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-029</td><td>移行期間のユーザー単位アクション上限</td><td>—</td><td>1,000,000 / ユーザー / 日</td><td>件</td><td>ユーザー</td><td class="src">S-01</td></tr>
+<tr><td class="id">FLW-030</td><td>移行期間の手動フローの扱い</td><td>—</td><td>一律 Medium（100,000 要求 / フロー / 24 時間）</td><td>件</td><td>フロー</td><td class="src">S-01</td></tr>
+<tr><td class="id">FLW-031</td><td>同時アウトバウンド呼び出し</td><td>—</td><td>Low 500／その他 2,500</td><td>件</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-032</td><td>同時インバウンド呼び出し</td><td>—</td><td>約 1,000</td><td>件</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-033</td><td>Read 呼び出し / 5 分</td><td>—</td><td>Low 6,000／その他 60,000</td><td>件</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-034</td><td>Invoke 呼び出し / 5 分</td><td>—</td><td>Low 4,500／その他 45,000</td><td>件</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-035</td><td>コンテンツスループット / 5 分</td><td>—</td><td>Low 120 MB／その他 1.2 GB（移行期間でも同値）</td><td>MB</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-036</td><td>コンテンツスループット / 24 時間（公式）</td><td>—</td><td>Low 200 MB／Medium 2 GB／High 10 GB</td><td>GB</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-037</td><td>コンテンツスループット / 24 時間（移行期間）</td><td>—</td><td>Low 2.5 GB／Medium 20 GB／High 50 GB</td><td>GB</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-038</td><td>同期アウトバウンド要求のタイムアウト</td><td>120</td><td>120<span class="tag dt">変更不可</span></td><td>秒</td><td>アクション</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-039</td><td>非同期アウトバウンド要求</td><td>—</td><td>最大 30 日（構成可能）</td><td>日</td><td>アクション</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-040</td><td>インバウンド要求のタイムアウト</td><td>120</td><td>120（応答アクションはこの時間内に応答）</td><td>秒</td><td>トリガー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-041</td><td>メッセージサイズ</td><td>—</td><td>100（ペイロード全体）</td><td>MB</td><td>アクション</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-042</td><td>メッセージサイズ（チャンク有効時）</td><td>—</td><td>1</td><td>GB</td><td>アクション</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-043</td><td>式評価の文字数</td><td>—</td><td>131,072（concat／base64／string）</td><td>文字</td><td>アクション</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-044</td><td>要求 URL の文字数</td><td>—</td><td>16,384</td><td>文字</td><td>アクション</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-045</td><td>既定リトライ（Low）</td><td>—</td><td>最大 2 回、指数的増加（最終約 10 分間隔）</td><td>回</td><td>アクション</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-046</td><td>既定リトライ（Medium／High）</td><td>—</td><td>最大 12 回、指数的増加（最終約 1 時間間隔）</td><td>回</td><td>アクション</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-047</td><td>リトライ設定の上限</td><td>—</td><td>回数 90／最大遅延 1 日／最小遅延 5 秒</td><td>—</td><td>アクション</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-048</td><td>カスタムコネクタ作成数</td><td>—</td><td>50 / ユーザー</td><td>個</td><td>ユーザー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-049</td><td>カスタムコネクタの要求レート</td><td>—</td><td>500 / 分 / 接続</td><td>件</td><td>接続</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-050</td><td>テスト実行時のタイムアウト表示</td><td>—</td><td>10 分超でタイムアウト表示（実処理は継続）</td><td>分</td><td>デザイナー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-051</td><td>フロー削除時の挙動</td><td>—</td><td>進行中・保留中の実行はキャンセル（オフ時は完走）</td><td>—</td><td>フロー</td><td class="src">S-02</td></tr>
+<tr><td class="id">FLW-052</td><td>Process ライセンスのスタック上限</td><td>—</td><td>10 / クラウドフロー（1 枚 +250,000 アクション/日。ソリューション配下が条件）</td><td>枚</td><td>フロー</td><td class="src">S-01, S-33</td></tr>
+<tr><td class="id">FLW-053</td><td>フローグループでの共有</td><td>—</td><td>最大 25 フローで 250,000 アクション/日を共有（スタック不可）</td><td>個</td><td>フローグループ</td><td class="src">S-02, S-33</td></tr>
+
+<!-- ===== RPA ===== -->
+<tr class="grp"><td colspan="7">RPA — Power Automate（デスクトップフロー／RPA）</td></tr>
+<tr><td class="id">RPA-001</td><td>デスクトップフロー実行による PPR 消費</td><td>—</td><td>消費しない</td><td>—</td><td>実行</td><td class="src">S-01</td></tr>
+<tr><td class="id">RPA-002</td><td>同一ユーザーによる並列実行</td><td>—</td><td><span class="tag na">非サポート</span>（別ユーザーアカウントが必要）</td><td>—</td><td>マシン</td><td class="src">S-16</td></tr>
+<tr><td class="id">RPA-003</td><td>Windows Server での並列セッション</td><td>2</td><td>3 セッション以上は RDS（CAL）が必要</td><td>セッション</td><td>マシン</td><td class="src">S-16</td></tr>
+<tr><td class="id">RPA-004</td><td>対応 Windows Server</td><td>—</td><td>2016／2019／2022</td><td>—</td><td>マシン</td><td class="src">S-16</td></tr>
+<tr><td class="id">RPA-005</td><td>マシン実行キューの方式</td><td>—</td><td>FIFO（先入先出）。全マシン満杯時はキュー全体がブロック</td><td>—</td><td>マシングループ</td><td class="src">S-16</td></tr>
+<tr><td class="id">RPA-006</td><td>デスクトップフロー用ゲートウェイ</td><td>—</td><td>非推奨（中国リージョンを除く）。直接接続へ移行</td><td>—</td><td>環境</td><td class="src">S-16</td></tr>
+<tr><td class="id">RPA-007</td><td>必要な通信先エンドポイント</td><td>—</td><td><code>*.servicebus.windows.net</code>（またはリージョン別名前空間の個別許可）</td><td>—</td><td>ネットワーク</td><td class="src">S-02</td></tr>
+<tr><td class="id">RPA-008</td><td>Premium ライセンスの Bot</td><td>—</td><td>有人 Bot 1 / ユーザー</td><td>個</td><td>ユーザー</td><td class="src">S-33</td></tr>
+<tr><td class="id">RPA-009</td><td>Process ライセンスの Bot</td><td>—</td><td>無人 Bot 1 / ライセンス（マシンへ割当）</td><td>個</td><td>マシン</td><td class="src">S-33</td></tr>
+<tr><td class="id">RPA-010</td><td>Hosted Process ライセンスの Bot</td><td>—</td><td>ホステッド Bot 1 / ライセンス（Process の上位互換）</td><td>個</td><td>ホステッドマシン</td><td class="src">S-33</td></tr>
+<tr><td class="id">RPA-011</td><td>トライアルライセンスの期間</td><td>90</td><td>90（Premium 相当＋無人実行可、AI クレジット・ストレージを除く）</td><td>日</td><td>ユーザー</td><td class="src">S-33</td></tr>
+<tr><td class="id">RPA-012</td><td>プロセスマイニングのデータ保存容量</td><td>—</td><td>50 MB / ライセンス（テナント上限 100 GB）</td><td>MB</td><td>ユーザー</td><td class="src">S-33</td></tr>
+<tr><td class="id">RPA-013</td><td>Hosted RPA トライアルの Bot 数</td><td>—</td><td>ホステッド Bot グループ 10 まで作成、環境あたり 2 Bot まで並列</td><td>個</td><td>環境</td><td class="src">S-18</td></tr>
+<tr><td class="id">RPA-014</td><td>マシン登録に必要なライセンス</td><td>—</td><td>Power Automate Premium（Process 割当時も登録は Premium ユーザーが実施）</td><td>—</td><td>マシン</td><td class="src">S-33</td></tr>
+
+<!-- ===== PGS ===== -->
+<tr class="grp"><td colspan="7">PGS — Power Pages</td></tr>
+<tr><td class="id">PGS-001</td><td>閲覧対応ブラウザ</td><td>—</td><td>Chrome／Edge／Firefox：最新 3 メジャー、Safari 13 以降</td><td>—</td><td>クライアント</td><td class="src">S-13</td></tr>
+<tr><td class="id">PGS-002</td><td>デザインスタジオ対応ブラウザ</td><td>—</td><td>Chrome 最新（Windows 7 SP1／8.1／10／11、macOS）、Edge 最新（Windows 10／11）</td><td>—</td><td>クライアント</td><td class="src">S-13</td></tr>
+<tr><td class="id">PGS-003</td><td>プロキシ配下での動作</td><td>—</td><td><span class="tag na">非サポート</span></td><td>—</td><td>クライアント</td><td class="src">S-13</td></tr>
+<tr><td class="id">PGS-004</td><td>既定ドメイン</td><td>—</td><td><code>*.powerappsportals.com</code>（プレビューは <code>*.powerappsmtportals.com</code>）</td><td>—</td><td>サイト</td><td class="src">S-13</td></tr>
+<tr><td class="id">PGS-005</td><td>認証ユーザー容量パック</td><td>—</td><td>100 ユーザー / パック（全 Tier 共通）</td><td>ユーザー</td><td>サイト</td><td class="src">S-18</td></tr>
+<tr><td class="id">PGS-006</td><td>匿名ユーザー容量パック</td><td>—</td><td>500 ユーザー / パック（全 Tier 共通）</td><td>ユーザー</td><td>サイト</td><td class="src">S-18</td></tr>
+<tr><td class="id">PGS-007</td><td>認証ユーザー価格（Tier 別）</td><td>—</td><td>Tier1 $200（1 パック〜）／Tier2 $75（100 パック〜）／Tier3 $50（1,000 パック〜）</td><td>USD/月</td><td>サイト</td><td class="src">S-18</td></tr>
+<tr><td class="id">PGS-008</td><td>匿名ユーザー価格（Tier 別）</td><td>—</td><td>Tier1 $75（1 パック〜）／Tier2 $37.50（20 パック〜）／Tier3 $25（200 パック〜）</td><td>USD/月</td><td>サイト</td><td class="src">S-18</td></tr>
+<tr><td class="id">PGS-009</td><td>認証プランの Dataverse 既定容量</td><td>—</td><td>テナント 5 GB／パックあたり DB 2 GB・File 16 GB</td><td>GB</td><td>テナント</td><td class="src">S-18</td></tr>
+<tr><td class="id">PGS-010</td><td>匿名プランの Dataverse 既定容量</td><td>—</td><td>テナント 5 GB／パックあたり DB 500 MB・File 4 GB</td><td>GB</td><td>テナント</td><td class="src">S-18</td></tr>
+<tr><td class="id">PGS-011</td><td>匿名ユーザーとして計上されないページ</td><td>—</td><td>サインイン／登録／招待／外部認証コールバック。ボット・クローラーも対象外</td><td>—</td><td>サイト</td><td class="src">S-18</td></tr>
+<tr><td class="id">PGS-012</td><td>認証・匿名の重複計上</td><td>—</td><td>同一日（UTC）内に認証した場合は認証ユーザーとしてのみ計上</td><td>—</td><td>サイト</td><td class="src">S-18</td></tr>
+<tr><td class="id">PGS-013</td><td>可用性監視の推奨対象パス</td><td>—</td><td><code>/_services/about</code>（匿名ユーザーに計上されない）</td><td>—</td><td>サイト</td><td class="src">S-18</td></tr>
+<tr><td class="id">PGS-014</td><td>CDN／WAF の追加ライセンス</td><td>—</td><td>不要（ライセンスに含まれる）</td><td>—</td><td>サイト</td><td class="src">S-18</td></tr>
+<tr><td class="id">PGS-015</td><td>サイト作成時の Dataverse 容量要件</td><td>—</td><td>不要（旧 Power Apps portals は追加サイトごとに 1 GB 必要）</td><td>GB</td><td>環境</td><td class="src">S-18</td></tr>
+<tr><td class="id">PGS-016</td><td>Power Apps ライセンスでのサイト利用権</td><td>—</td><td>per app：1 サイト／per user（Premium）：無制限／D365 Enterprise：無制限（アプリコンテキスト内）</td><td>サイト</td><td>ユーザー</td><td class="src">S-18</td></tr>
+<tr><td class="id">PGS-017</td><td>Power Apps Portals ログインの PPR</td><td>—</td><td>200 / 24 時間（有償ログイン）</td><td>件</td><td>ライセンス</td><td class="src">S-01</td></tr>
+<tr><td class="id">PGS-018</td><td>未使用ライセンスの翌月繰越</td><td>—</td><td>繰り越されない（月次レート）</td><td>—</td><td>テナント</td><td class="src">S-18</td></tr>
+
+<!-- ===== CPS ===== -->
+<tr class="grp"><td colspan="7">CPS — Microsoft Copilot Studio</td></tr>
+<tr><td class="id">CPS-001</td><td>エージェントへのメッセージ流量</td><td>—</td><td>8,000 RPM</td><td>req/分</td><td>環境</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-002</td><td>生成AI メッセージ流量（1〜10 パック）</td><td>—</td><td>50 RPM / 1,000 RPH</td><td>req/分,時</td><td>環境</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-003</td><td>生成AI メッセージ流量（11〜50 パック）</td><td>—</td><td>80 RPM / 1,600 RPH</td><td>req/分,時</td><td>環境</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-004</td><td>生成AI メッセージ流量（51〜150 パック）</td><td>—</td><td>100 RPM / 2,000 RPH</td><td>req/分,時</td><td>環境</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-005</td><td>生成AI メッセージ流量（150 パック超）</td><td>—</td><td>10 パックごとに +1 RPM / +20 RPH</td><td>req/分,時</td><td>環境</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-006</td><td>生成AI メッセージ流量（試用・開発者環境）</td><td>—</td><td>10 RPM / 200 RPH</td><td>req/分,時</td><td>環境</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-007</td><td>生成AI メッセージ流量（従量課金・M365 Copilot）</td><td>—</td><td>100 RPM / 2,000 RPH</td><td>req/分,時</td><td>環境</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-008</td><td>ナレッジソース数</td><td>—</td><td>500（全種類合計）</td><td>個</td><td>エージェント</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-009</td><td>エージェントの指示文字数</td><td>—</td><td>8,000</td><td>文字</td><td>エージェント</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-010</td><td>コネクタペイロード</td><td>—</td><td>5 MB（GCC は 450 KB）</td><td>MB</td><td>接続</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-011</td><td>アップロードファイルサイズ</td><td>—</td><td>512</td><td>MB</td><td>ファイル</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-012</td><td>アップロードファイル数</td><td>—</td><td>500</td><td>個</td><td>エージェント</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-013</td><td>スキル数</td><td>—</td><td>100</td><td>個</td><td>エージェント</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-014</td><td>トピック数</td><td>—</td><td>1,000（Dataverse 環境）／250（Dataverse for Teams 環境）</td><td>個</td><td>エージェント</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-015</td><td>トリガーフレーズ数</td><td>—</td><td>200</td><td>個</td><td>トピック</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-016</td><td>Teams アプリのエージェント数</td><td>—</td><td>50</td><td>個</td><td>チーム</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-017</td><td>SharePoint サイト URL 数（生成オーケストレーション）</td><td>—</td><td>25</td><td>個</td><td>エージェント</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-018</td><td>SharePoint ファイルサイズ（M365 Copilot なし）</td><td>—</td><td>7 MB 未満のファイルのみ生成回答に使用可</td><td>MB</td><td>ファイル</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-019</td><td>SharePoint ファイルサイズ（M365 Copilot あり）</td><td>—</td><td>200 MB まで（テナントグラフグラウンディング有効時）</td><td>MB</td><td>ファイル</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-020</td><td>SharePoint リストのクエリ対象行数</td><td>—</td><td>先頭 2,048 行のみ</td><td>行</td><td>リスト</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-021</td><td>SharePoint リスト数と行数</td><td>—</td><td>15 リスト／全体 35,000 行（総計 120,000 行を超えない範囲）</td><td>個・行</td><td>エージェント</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-022</td><td>SharePoint リストの既定ビュー ルックアップ列</td><td>—</td><td>12 以下（超過リストは<span class="tag na">非サポート</span>）</td><td>列</td><td>リスト</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-023</td><td>OneDrive／SharePoint（アップロード型）の構成上限</td><td>—</td><td>1,000 ファイル／50 フォルダー／サブフォルダー 10 階層</td><td>—</td><td>ナレッジソース</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-024</td><td>非構造化ソースの同期頻度</td><td>—</td><td>4 〜 6</td><td>時間</td><td>ナレッジソース</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-025</td><td>Dataverse ナレッジソース数</td><td>—</td><td>2</td><td>個</td><td>エージェント</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-026</td><td>Dataverse ナレッジのテーブル数</td><td>—</td><td>15</td><td>個</td><td>ナレッジソース</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-027</td><td>同義語・用語集の文字数</td><td>—</td><td>名称 100／説明 1,000</td><td>文字</td><td>Dataverse ナレッジ</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-028</td><td>機密ラベル付き文書の索引</td><td>—</td><td>「社外秘」「極秘」およびパスワード保護文書は索引不可</td><td>—</td><td>ナレッジソース</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-029</td><td>非構造化ナレッジソースの ALM</td><td>—</td><td><span class="tag na">非サポート</span></td><td>—</td><td>ソリューション</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-030</td><td>PPR（標準サブスクリプション）</td><td>—</td><td>250,000 / 24 時間</td><td>件</td><td>ライセンス</td><td class="src">S-01, S-12</td></tr>
+<tr><td class="id">CPS-031</td><td>PPR（Teams／Microsoft 365）</td><td>—</td><td>6,000 / 24 時間</td><td>件</td><td>ユーザー</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-032</td><td>Teams 版のセッション制限</td><td>—</td><td>10 / ユーザー / 24 時間（テナント月次は無制限）</td><td>回</td><td>ユーザー</td><td class="src">S-12, S-18</td></tr>
+<tr><td class="id">CPS-033</td><td>Omnichannel（ACS）チャネルデータのサイズ</td><td>—</td><td>28 KB（超過時 <code>MessageSizeExceeded</code>）</td><td>KB</td><td>メッセージ</td><td class="src">S-12</td></tr>
+<tr><td class="id">CPS-034</td><td>課金：クラシック回答</td><td>—</td><td>1</td><td>クレジット</td><td>応答</td><td class="src">S-32</td></tr>
+<tr><td class="id">CPS-035</td><td>課金：生成回答</td><td>—</td><td>2</td><td>クレジット</td><td>応答</td><td class="src">S-32</td></tr>
+<tr><td class="id">CPS-036</td><td>課金：エージェントアクション</td><td>—</td><td>5（CUA を含む）</td><td>クレジット</td><td>アクション</td><td class="src">S-32</td></tr>
+<tr><td class="id">CPS-037</td><td>課金：テナントグラフグラウンディング</td><td>—</td><td>10</td><td>クレジット</td><td>応答</td><td class="src">S-32</td></tr>
+<tr><td class="id">CPS-038</td><td>課金：エージェントフローアクション</td><td>—</td><td>13 / 100 アクション</td><td>クレジット</td><td>アクション</td><td class="src">S-32</td></tr>
+<tr><td class="id">CPS-039</td><td>課金：テキスト・生成AI ツール（基本／標準／プレミアム）</td><td>—</td><td>10 応答あたり 1／15／100（1K トークンあたり 0.1／1.5／10）</td><td>クレジット</td><td>応答</td><td class="src">S-32</td></tr>
+<tr><td class="id">CPS-040</td><td>課金：コンテンツ処理ツール</td><td>—</td><td>8 / ページ</td><td>クレジット</td><td>ページ</td><td class="src">S-32</td></tr>
+<tr><td class="id">CPS-041</td><td>課金：音声（クラシック／GenAI／プレミアム GenAI）</td><td>—</td><td>10／35／75</td><td>クレジット/分</td><td>通話</td><td class="src">S-32</td></tr>
+<tr><td class="id">CPS-042</td><td>超過強制のしきい値</td><td>—</td><td>プリペイド容量の 125 %（到達でカスタムエージェント無効化）</td><td>%</td><td>テナント</td><td class="src">S-32</td></tr>
+<tr><td class="id">CPS-043</td><td>エージェントフローの強制動作</td><td>—</td><td>容量枯渇時に新規実行のみブロック（親エージェントは継続）</td><td>—</td><td>環境</td><td class="src">S-32</td></tr>
+<tr><td class="id">CPS-044</td><td>エージェント単位の月次上限</td><td>—</td><td>管理センターで設定可（通知・ハードストップ）</td><td>クレジット</td><td>エージェント</td><td class="src">S-30</td></tr>
+<tr><td class="id">CPS-045</td><td>消費データの保持・表示期間</td><td>—</td><td>日次は当月＋直近 2 か月、月次は過去 12 か月</td><td>—</td><td>テナント</td><td class="src">S-30</td></tr>
+
+<!-- ===== AIB ===== -->
+<tr class="grp"><td colspan="7">AIB — AI Builder</td></tr>
+<tr><td class="id">AIB-001</td><td>AI Builder アドオン（T1／T2／T3）のクレジット</td><td>—</td><td>1,000,000 / アドオン</td><td>クレジット</td><td>テナント</td><td class="src">S-21</td></tr>
+<tr><td class="id">AIB-002</td><td>Power Apps Premium の同梱クレジット</td><td>500</td><td>テナント上限 1,000,000</td><td>クレジット</td><td>ユーザー</td><td class="src">S-21</td></tr>
+<tr><td class="id">AIB-003</td><td>Power Apps per app の同梱クレジット</td><td>250</td><td>2022年11月より前の購入分は 0</td><td>クレジット</td><td>ユーザー</td><td class="src">S-21</td></tr>
+<tr><td class="id">AIB-004</td><td>Power Automate Premium／Process／RPA アドオンの同梱クレジット</td><td>5,000</td><td>テナント上限 1,000,000</td><td>クレジット</td><td>ライセンス</td><td class="src">S-21, S-33</td></tr>
+<tr><td class="id">AIB-005</td><td>Dynamics 365 F&amp;O の同梱クレジット</td><td>20,000</td><td>テナント上限 20,000</td><td>クレジット</td><td>テナント</td><td class="src">S-21</td></tr>
+<tr><td class="id">AIB-006</td><td>同梱クレジットの終了日</td><td>—</td><td><strong>2026-11-01 に削除</strong>（以降はアドオン由来のみ有効）</td><td>日付</td><td>テナント</td><td class="src">S-21</td></tr>
+<tr><td class="id">AIB-007</td><td>アドオンの新規購入</td><td>—</td><td>新規顧客は購入不可。既存顧客は 2026-11-01 まで</td><td>日付</td><td>テナント</td><td class="src">S-21</td></tr>
+<tr><td class="id">AIB-008</td><td>クレジットの集計周期</td><td>—</td><td>毎月 1 日起点。<strong>翌月繰越なし</strong></td><td>—</td><td>環境</td><td class="src">S-21</td></tr>
+<tr><td class="id">AIB-009</td><td>未割当クレジットの使用</td><td>許可</td><td>テナント設定で不許可に変更可</td><td>—</td><td>テナント</td><td class="src">S-21</td></tr>
+<tr><td class="id">AIB-010</td><td>割当済み環境の枯渇時挙動</td><td>—</td><td>テナントプールへ自動切替されない（overage）</td><td>—</td><td>環境</td><td class="src">S-21</td></tr>
+<tr><td class="id">AIB-011</td><td>超過時のエラーコード</td><td>—</td><td><code>EntitlementNotAvailable</code>／<code>NoCapacity</code>／<code>QuotaExceeded</code></td><td>—</td><td>実行</td><td class="src">S-21</td></tr>
+<tr><td class="id">AIB-012</td><td>クレジットを消費しない操作</td><td>—</td><td>モデル学習、AI Models／プロンプトビルダーでのテスト、プレビューモデル（プロンプトを除く）</td><td>—</td><td>環境</td><td class="src">S-21</td></tr>
+<tr><td class="id">AIB-013</td><td>アプリのプレミアム化条件</td><td>—</td><td>AI Builder アクションを含むフローをアプリに組み込むとアプリがプレミアム扱い（フローはプレミアム化しない）</td><td>—</td><td>アプリ</td><td class="src">S-21</td></tr>
+
+<!-- ===== CON ===== -->
+<tr class="grp"><td colspan="7">CON — コネクタ</td></tr>
+<tr><td class="id">CON-001</td><td>SharePoint：API 呼び出し</td><td>—</td><td>600 / 60 秒</td><td>件</td><td>接続</td><td class="src">S-24</td></tr>
+<tr><td class="id">CON-002</td><td>SharePoint：転送帯域</td><td>—</td><td>1,000 MB / 60,000 ミリ秒</td><td>MB</td><td>接続</td><td class="src">S-24</td></tr>
+<tr><td class="id">CON-003</td><td>Office 365 Outlook：API 呼び出し</td><td>—</td><td>300 / 60 秒</td><td>件</td><td>接続</td><td class="src">S-26</td></tr>
+<tr><td class="id">CON-004</td><td>Office 365 Outlook：メール本文の最大長</td><td>—</td><td>49</td><td>MB</td><td>メール</td><td class="src">S-26</td></tr>
+<tr><td class="id">CON-005</td><td>Office 365 Outlook：送信アクションの総量</td><td>—</td><td>500 MB / 5 分 / 接続</td><td>MB</td><td>接続</td><td class="src">S-26</td></tr>
+<tr><td class="id">CON-006</td><td>Office 365 Outlook：全アクションの総量</td><td>—</td><td>2,000 MB / 5 分 / 接続</td><td>MB</td><td>接続</td><td class="src">S-26</td></tr>
+<tr><td class="id">CON-007</td><td>Office 365 Outlook：同時転送・同時要求</td><td>—</td><td>300 MB／70 要求</td><td>—</td><td>コネクタ</td><td class="src">S-26</td></tr>
+<tr><td class="id">CON-008</td><td>Office 365 Outlook：オプション／承認メールの選択肢数</td><td>—</td><td>100</td><td>個</td><td>メール</td><td class="src">S-26</td></tr>
+<tr><td class="id">CON-009</td><td>SQL Server：API 呼び出し</td><td>—</td><td>100 / 10 秒</td><td>件</td><td>接続</td><td class="src">S-27</td></tr>
+<tr><td class="id">CON-010</td><td>Microsoft Dataverse：API 呼び出し</td><td>—</td><td>6,000 / 300 秒</td><td>件</td><td>接続</td><td class="src">S-28</td></tr>
+<tr><td class="id">CON-011</td><td>Dataverse コネクタ「行の一覧」の既定行数</td><td>5,000</td><td>「選択した環境から行を一覧」は既定 2,000（ページングで拡張）</td><td>行</td><td>アクション</td><td class="src">S-28</td></tr>
+<tr><td class="id">CON-012</td><td>Dataverse コネクタ「行の検索」の既定件数</td><td>50</td><td>—</td><td>件</td><td>アクション</td><td class="src">S-28</td></tr>
+<tr><td class="id">CON-013</td><td>Dataverse コネクタの認証方式</td><td>—</td><td>OAuth（共有不可）／サービスプリンシパル（共有可）／クライアント証明書（共有可）</td><td>—</td><td>接続</td><td class="src">S-28</td></tr>
+<tr><td class="id">CON-014</td><td>SharePoint コネクタの接続共有</td><td>—</td><td>共有不可（アプリ共有時に受領者が新規接続を作成）</td><td>—</td><td>接続</td><td class="src">S-24</td></tr>
+<tr><td class="id">CON-015</td><td>SharePoint の委任不可システム列</td><td>—</td><td>ContentType／FilenameWithExtension／FullPath／Identifier／IsCheckedOut／IsFolder／Link／Name／Path／ModerationComment／ModerationStatus／Thumbnail／VersionNumber ほか</td><td>—</td><td>クエリ</td><td class="src">S-24</td></tr>
+<tr><td class="id">CON-016</td><td>SharePoint の Person 型委任可能項目</td><td>—</td><td>Email／DisplayName のみ</td><td>—</td><td>クエリ</td><td class="src">S-24</td></tr>
+<tr><td class="id">CON-017</td><td>オンプレミスデータゲートウェイの提供地域</td><td>—</td><td>インドリージョンでは利用不可</td><td>—</td><td>環境</td><td class="src">S-34</td></tr>
+
+<!-- ===== GOV ===== -->
+<tr class="grp"><td colspan="7">GOV — ガバナンス・セキュリティ</td></tr>
+<tr><td class="id">GOV-001</td><td>データポリシーのコネクタグループ</td><td>非ビジネス</td><td>ビジネス／非ビジネス（既定）／ブロック</td><td>—</td><td>ポリシー</td><td class="src">S-15</td></tr>
+<tr><td class="id">GOV-002</td><td>新規コネクタの既定グループ</td><td>非ビジネス</td><td>3 グループから選択（ブロックを選んでもブロック不可コネクタは非ビジネス）</td><td>—</td><td>ポリシー</td><td class="src">S-15</td></tr>
+<tr><td class="id">GOV-003</td><td>ポリシーのスコープ</td><td>—</td><td>テナント（全環境／特定環境を追加／特定環境を除外）、環境（単一環境のみ）</td><td>—</td><td>ポリシー</td><td class="src">S-15</td></tr>
+<tr><td class="id">GOV-004</td><td>環境レベルポリシーの上書き</td><td>—</td><td>テナントレベルポリシーを上書き不可</td><td>—</td><td>ポリシー</td><td class="src">S-15</td></tr>
+<tr><td class="id">GOV-005</td><td>ポリシー反映のレイテンシ</td><td>—</td><td>通常 1 時間以内、最大 24 時間</td><td>時間</td><td>テナント</td><td class="src">S-14</td></tr>
+<tr><td class="id">GOV-006</td><td>ポリシー違反時のリソース状態</td><td>—</td><td>suspended／quarantine（コネクタ全体ブロック時は接続が disabled）</td><td>—</td><td>リソース</td><td class="src">S-14</td></tr>
+<tr><td class="id">GOV-007</td><td>コネクタ同士のデータ共有可否</td><td>—</td><td>同一グループ内のみ許可。グループ跨ぎは拒否</td><td>—</td><td>アプリ／フロー</td><td class="src">S-15</td></tr>
+<tr><td class="id">GOV-008</td><td>高度なコネクタポリシー（ACP）の対象</td><td>—</td><td>認定コネクタのみ。仮想コネクタは対象外（将来も非対応）</td><td>—</td><td>ポリシー</td><td class="src">S-14</td></tr>
+<tr><td class="id">GOV-009</td><td>環境グループに参加できる環境</td><td>—</td><td>マネージド環境のみ</td><td>—</td><td>環境</td><td class="src">S-36</td></tr>
+<tr><td class="id">GOV-010</td><td>環境グループの所属数</td><td>—</td><td>1 環境につき 1 グループ（入れ子・重複不可）</td><td>個</td><td>環境</td><td class="src">S-36</td></tr>
+<tr><td class="id">GOV-011</td><td>環境グループのルール適用</td><td>—</td><td>発行時に各環境で該当設定が読み取り専用にロック。環境単位の例外は<span class="tag na">非サポート</span></td><td>—</td><td>環境グループ</td><td class="src">S-36</td></tr>
+<tr><td class="id">GOV-012</td><td>グループ追加時に上書きされる設定</td><td>—</td><td>共有制限／メーカーウェルカムコンテンツ／ソリューションチェッカー／利用状況インサイト／バックアップ保持／生成AI 設定</td><td>—</td><td>環境</td><td class="src">S-36</td></tr>
+<tr><td class="id">GOV-013</td><td>マネージド環境の主要機能</td><td>—</td><td>環境グループ／共有制限／利用状況インサイト／データポリシー／パイプライン／ウェルカムコンテンツ／ソリューションチェッカー／IP ファイアウォール／IP Cookie バインディング／CMK／ロックボックス／拡張バックアップ／Application Insights 連携／既定環境ルーティング／VNet／条件付きアクセス／マスキングルール</td><td>—</td><td>環境</td><td class="src">S-17</td></tr>
+<tr><td class="id">GOV-014</td><td>マネージド環境の権利</td><td>—</td><td>スタンドアロン Power Apps／Power Automate／Copilot Studio／Power Pages／D365 ライセンスに含む。<strong>Developer Plan は対象外</strong></td><td>—</td><td>テナント</td><td class="src">S-17</td></tr>
+<tr><td class="id">GOV-015</td><td>データポリシー作成に必要な権限</td><td>—</td><td>テナント：Power Platform 管理者／環境：環境管理者（Dataverse あり環境はシステム管理者）</td><td>—</td><td>テナント</td><td class="src">S-15</td></tr>
+<tr><td class="id">GOV-016</td><td>CMK 環境間のバックアップ・復元</td><td>—</td><td>同一の顧客管理キーが適用された環境同士のみ</td><td>—</td><td>環境</td><td class="src">S-11</td></tr>
+<tr><td class="id">GOV-017</td><td>VNet 対応環境の復元</td><td>—</td><td>同一エンタープライズポリシーの環境のみ</td><td>—</td><td>環境</td><td class="src">S-11</td></tr>
+<tr><td class="id">GOV-018</td><td>データポリシー作成可能数</td><td>—</td><td>公式の上限記載なし</td><td>—</td><td>テナント</td><td class="src">S-14, S-15</td></tr>
+
+<!-- ===== ALM ===== -->
+<tr class="grp"><td colspan="7">ALM — アプリケーションライフサイクル管理</td></tr>
+<tr><td class="id">ALM-001</td><td>ALM 参加環境の要件</td><td>—</td><td>すべての環境に Dataverse データベースが必要</td><td>—</td><td>環境</td><td class="src">S-25</td></tr>
+<tr><td class="id">ALM-002</td><td>ソリューションに含められるコンポーネント</td><td>—</td><td>テーブル／列／キャンバス・モデル駆動アプリ／フロー／エージェント／グラフ／プラグイン 等</td><td>—</td><td>ソリューション</td><td class="src">S-25</td></tr>
+<tr><td class="id">ALM-003</td><td>パイプラインの格納先</td><td>—</td><td>Dataverse（マネージド環境機能）</td><td>—</td><td>環境</td><td class="src">S-17, S-25</td></tr>
+<tr><td class="id">ALM-004</td><td>BPF テーブルのソリューション同梱</td><td>—</td><td>手動追加が必要（自動では含まれない）</td><td>—</td><td>ソリューション</td><td class="src">S-35</td></tr>
+<tr><td class="id">ALM-005</td><td>復元後のソリューションフロー状態</td><td>—</td><td>既存ソリューションフローは削除・無効化。接続参照は再設定が必要</td><td>—</td><td>環境</td><td class="src">S-11</td></tr>
+<tr><td class="id">ALM-006</td><td>復元後のキャンバスアプリ ID</td><td>—</td><td>変化する（同一 ID は保証されない）</td><td>—</td><td>アプリ</td><td class="src">S-11</td></tr>
+<tr><td class="id">ALM-007</td><td>行サイズ超過時のインポート</td><td>—</td><td>8,060 バイト超過でインポート失敗（列削減以外の回避策なし）</td><td>バイト</td><td>ソリューション</td><td class="src">S-31</td></tr>
+
+<!-- ===== LIC ===== -->
+<tr class="grp"><td colspan="7">LIC — ライセンス・容量</td></tr>
+<tr><td class="id">LIC-001</td><td>PPR：Power Platform 有償ユーザー／D365（Team Member 除く）</td><td>—</td><td>40,000 / 24 時間</td><td>件</td><td>ユーザー</td><td class="src">S-01</td></tr>
+<tr><td class="id">LIC-002</td><td>PPR：per app・従量課金・M365・D365 Team Member</td><td>—</td><td>6,000 / 24 時間</td><td>件</td><td>ユーザー</td><td class="src">S-01</td></tr>
+<tr><td class="id">LIC-003</td><td>PPR：per flow プラン・Copilot Studio</td><td>—</td><td>250,000 / 24 時間</td><td>件</td><td>ライセンス</td><td class="src">S-01</td></tr>
+<tr><td class="id">LIC-004</td><td>PPR：Power Apps Portals ログイン</td><td>—</td><td>200 / 24 時間</td><td>件</td><td>ライセンス</td><td class="src">S-01</td></tr>
+<tr><td class="id">LIC-005</td><td>複数ライセンス保有時の PPR</td><td>—</td><td>合算（D365 の base + attach は base のみ）</td><td>—</td><td>ユーザー</td><td class="src">S-01</td></tr>
+<tr><td class="id">LIC-006</td><td>非ライセンスユーザープール（D365）</td><td>—</td><td>基本 500,000 + USL あたり 5,000（上限 10,000,000）</td><td>件</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">LIC-007</td><td>非ライセンスユーザープール（Power Apps／Power Automate）</td><td>—</td><td>各 25,000（ライセンス数による加算なし）</td><td>件</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">LIC-008</td><td>非ライセンスプールの適用規則</td><td>—</td><td>複数種別がある場合は大きい方を適用</td><td>—</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">LIC-009</td><td>PPR 容量アドオン</td><td>—</td><td>1 個につき +50,000 / 24 時間（移行期間中は割当不可）</td><td>件</td><td>ユーザー／フロー</td><td class="src">S-01</td></tr>
+<tr><td class="id">LIC-010</td><td>PPR の繰越</td><td>—</td><td>繰り越されない（日次・月次とも）</td><td>—</td><td>ユーザー</td><td class="src">S-01</td></tr>
+<tr><td class="id">LIC-011</td><td>フローが使用する制限の基準</td><td>—</td><td>インスタント（オンデマンド）：起動者／自動・スケジュール：所有者</td><td>—</td><td>フロー</td><td class="src">S-01</td></tr>
+<tr><td class="id">LIC-012</td><td>Dataverse 容量アクルーアル：Power Apps per app</td><td>—</td><td>DB +50 MB／File +400 MB／Log +0</td><td>MB</td><td>テナント</td><td class="src">S-18</td></tr>
+<tr><td class="id">LIC-013</td><td>Dataverse 容量アクルーアル：Power Apps per user</td><td>—</td><td>DB +250 MB／File +2 GB／Log +0</td><td>MB/GB</td><td>テナント</td><td class="src">S-18</td></tr>
+<tr><td class="id">LIC-014</td><td>Dataverse 容量アクルーアル：Power Automate per user</td><td>—</td><td>DB +250 MB／File +2 GB／Log +0</td><td>MB/GB</td><td>テナント</td><td class="src">S-18, S-33</td></tr>
+<tr><td class="id">LIC-015</td><td>Dataverse 容量アクルーアル：Power Automate per flow（Process）</td><td>—</td><td>DB +50 MB／File +200 MB／Log +0</td><td>MB</td><td>テナント</td><td class="src">S-18, S-33</td></tr>
+<tr><td class="id">LIC-016</td><td>Process Mining 容量パック</td><td>—</td><td>$5,000 / 100 GB / 月（DB +2 GB、File +1 TB / パック）</td><td>—</td><td>テナント</td><td class="src">S-18</td></tr>
+<tr><td class="id">LIC-017</td><td>Team Member ライセンスの容量権</td><td>—</td><td>ユーザーあたりの DB／File／Log 付与なし</td><td>—</td><td>テナント</td><td class="src">S-07</td></tr>
+<tr><td class="id">LIC-018</td><td>価格：Power Apps Premium</td><td>—</td><td>$20 / ユーザー / 月（新規 2,000 ライセンス以上で $12）</td><td>USD</td><td>ユーザー</td><td class="src">S-18</td></tr>
+<tr><td class="id">LIC-019</td><td>価格：Power Apps per app</td><td>—</td><td>$5 / ユーザー / アプリ / 月（スタック可）</td><td>USD</td><td>ユーザー</td><td class="src">S-18</td></tr>
+<tr><td class="id">LIC-020</td><td>価格：Power Automate Premium</td><td>—</td><td>$15 / ユーザー / 月</td><td>USD</td><td>ユーザー</td><td class="src">S-18</td></tr>
+<tr><td class="id">LIC-021</td><td>価格：Dataverse 容量アドオン</td><td>—</td><td>DB $40 / GB / 月、File $2 / GB / 月、Log $10 / GB / 月</td><td>USD</td><td>テナント</td><td class="src">S-18</td></tr>
+<tr><td class="id">LIC-022</td><td>Power Apps per app の新規販売</td><td>—</td><td><strong>2026-01-02 以降、一部チャネルで新規顧客に提供終了</strong></td><td>日付</td><td>テナント</td><td class="src">S-19</td></tr>
+<tr><td class="id">LIC-023</td><td>Dataverse for Teams：環境数</td><td>—</td><td>5 + 対象 M365 ライセンス 20 ごとに 1</td><td>個</td><td>テナント</td><td class="src">S-20</td></tr>
+<tr><td class="id">LIC-024</td><td>Dataverse for Teams：テナント最大容量</td><td>—</td><td>環境数 × 2 GB（上限 19.5 TB）</td><td>TB</td><td>テナント</td><td class="src">S-20</td></tr>
+<tr><td class="id">LIC-025</td><td>Dataverse for Teams：強制しきい値</td><td>—</td><td>環境 80 %／100 %、テナント 80 %／100 %</td><td>%</td><td>環境・テナント</td><td class="src">S-20</td></tr>
+<tr><td class="id">LIC-026</td><td>Developer Plan の環境</td><td>—</td><td>所有者専用。セキュリティグループ割当不可。マネージド環境権なし</td><td>—</td><td>環境</td><td class="src">S-10, S-17</td></tr>
+<tr><td class="id">LIC-027</td><td>ライセンス割当エクスポートの反映遅延</td><td>—</td><td>最大 7</td><td>日</td><td>テナント</td><td class="src">S-19</td></tr>
+
+<!-- ===== BI ===== -->
+<tr class="grp"><td colspan="7">LIC-BI — Power BI（境界情報）</td></tr>
+<tr><td class="id">LIC-BI-01</td><td>セマンティックモデルのインメモリ既定上限</td><td>1</td><td>大規模ストレージ形式有効時は Fabric 容量サイズ／容量管理者の設定値まで</td><td>GB</td><td>モデル</td><td class="src">S-39</td></tr>
+<tr><td class="id">LIC-BI-02</td><td>10 GB 超のモデル利用条件</td><td>—</td><td>「大規模セマンティックモデルストレージ形式」の有効化が必須</td><td>—</td><td>モデル</td><td class="src">S-39</td></tr>
+<tr><td class="id">LIC-BI-03</td><td>Power BI Desktop からのアップロード上限</td><td>—</td><td>10</td><td>GB</td><td>モデル</td><td class="src">S-39</td></tr>
+<tr><td class="id">LIC-BI-04</td><td>大規模モデルの既定セグメントサイズ</td><td>—</td><td>8,000,000</td><td>行</td><td>モデル</td><td class="src">S-39</td></tr>
+<tr><td class="id">LIC-BI-05</td><td>Pro ワークスペース（予約容量）のモデル上限</td><td>1</td><td>1</td><td>GB</td><td>ワークスペース</td><td class="src">S-39</td></tr>
+
+<!-- ===== OPS ===== -->
+<tr class="grp"><td colspan="7">OPS — 監査・監視・運用</td></tr>
+<tr><td class="id">OPS-001</td><td>監査の設定階層</td><td>—</td><td>環境／テーブル／列（環境レベルが前提）</td><td>—</td><td>環境</td><td class="src">S-37</td></tr>
+<tr><td class="id">OPS-002</td><td>監査ログの格納先</td><td>—</td><td>Dataverse ログ容量</td><td>—</td><td>環境</td><td class="src">S-37, S-07</td></tr>
+<tr><td class="id">OPS-003</td><td>監査ログ保持期間</td><td>Forever</td><td>カスタム最大 24,855 日</td><td>日</td><td>環境</td><td class="src">S-37</td></tr>
+<tr><td class="id">OPS-004</td><td>保持期間変更の遡及</td><td>—</td><td>既存レコードには適用されない（作成時点の保持期間が刻印）</td><td>—</td><td>環境</td><td class="src">S-37</td></tr>
+<tr><td class="id">OPS-005</td><td>監査保持期間設定の利用可否</td><td>—</td><td>CE（オンプレミス）および顧客管理キー環境では<span class="tag na">非サポート</span></td><td>—</td><td>環境</td><td class="src">S-37</td></tr>
+<tr><td class="id">OPS-006</td><td>監査対象外の操作</td><td>—</td><td>テーブル／列の定義変更、認証、取得（Retrieve）、エクスポート</td><td>—</td><td>環境</td><td class="src">S-37</td></tr>
+<tr><td class="id">OPS-007</td><td>監査できないテーブル</td><td>—</td><td>ActivityPointer／Annotation／Calendar／Workflow など約 30 テーブル</td><td>—</td><td>環境</td><td class="src">S-37</td></tr>
+<tr><td class="id">OPS-008</td><td>監査レコードの属性値上限</td><td>—</td><td>約 5 KB（約 5,000 文字）で切り詰め</td><td>KB</td><td>レコード</td><td class="src">S-37</td></tr>
+<tr><td class="id">OPS-009</td><td>監査ログ削除の処理レート</td><td>—</td><td>約 1 億件 / 日（約 400 万件 / 時）</td><td>件</td><td>環境</td><td class="src">S-37</td></tr>
+<tr><td class="id">OPS-010</td><td>監査ログのエクスポート</td><td>—</td><td><span class="tag na">非サポート</span>（Web API／SDK／Synapse Link を使用）</td><td>—</td><td>環境</td><td class="src">S-37</td></tr>
+<tr><td class="id">OPS-011</td><td>PPR レポートのスコープ</td><td>—</td><td>ライセンスユーザー／非ライセンスユーザー／per flow ライセンスフロー</td><td>—</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">OPS-012</td><td>PPR レポートの対象範囲</td><td>—</td><td>プレビュー。<strong>現時点では Power Automate の API 要求のみ</strong></td><td>—</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">OPS-013</td><td>PPR レポートの既知の不具合</td><td>—</td><td>per app／per app 従量課金ユーザーのエンタイトルメントが 0 と表示（実際は 6,000）</td><td>—</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">OPS-014</td><td>強制（enforcement）開始時期</td><td>—</td><td>レポート GA から最低 6 か月後</td><td>か月</td><td>テナント</td><td class="src">S-01</td></tr>
+<tr><td class="id">OPS-015</td><td>容量レポートの Summary タブ閲覧権限</td><td>—</td><td>テナント管理者／Power Platform 管理者／Dynamics 365 管理者のみ</td><td>—</td><td>テナント</td><td class="src">S-07</td></tr>
+<tr><td class="id">OPS-016</td><td>環境別容量トレンドの参照期間</td><td>—</td><td>テーブル別消費は過去 3 か月まで日次で追跡可能</td><td>か月</td><td>環境</td><td class="src">S-07</td></tr>
+<tr><td class="id">OPS-017</td><td>容量を割り当てられるロール</td><td>—</td><td>グローバル管理者／Power Platform 管理者／Dynamics 365 管理者</td><td>—</td><td>テナント</td><td class="src">S-07</td></tr>
+<tr><td class="id">OPS-018</td><td>Dataverse 検索の容量計上</td><td>—</td><td><code>DataverseSearch</code> テーブルとしてデータベース容量レートで計上</td><td>—</td><td>環境</td><td class="src">S-07</td></tr>
+
+</tbody>
+</table>
+</div>
+
+<footer>
+  <p>Microsoft Power Platform パラメータシート（PP-PARAM-2026-01 v1.0）／作成日 2026-09-19。<br>
+  出典 ID の詳細は<a href="03_source_list.html">別冊 出典一覧表</a>、各パラメータの背景説明は<a href="01_technical_spec.html">第I編 技術仕様書</a>を参照。</p>
+</footer>
+
+<script>
+(function(){
+  var q = document.getElementById('q'),
+      grp = document.getElementById('grp'),
+      cnt = document.getElementById('count'),
+      rows = Array.prototype.slice.call(document.querySelectorAll('#ps tbody tr'));
+
+  function apply(){
+    var t = q.value.trim().toLowerCase(),
+        g = grp.value,
+        shown = 0;
+    rows.forEach(function(r){
+      if(r.classList.contains('grp')){
+        r.style.display = (t === '' && g === '') ? '' : 'none';
+        return;
+      }
+      var id = r.cells[0].textContent;
+      var okG = (g === '') || id.indexOf(g) === 0;
+      var okT = (t === '') || r.textContent.toLowerCase().indexOf(t) !== -1;
+      var ok = okG && okT;
+      r.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    cnt.textContent = shown + ' 件表示';
+  }
+  q.addEventListener('input', apply);
+  grp.addEventListener('change', apply);
+  apply();
+})();
+</script>
+
+</div>
+</body>
+</html>

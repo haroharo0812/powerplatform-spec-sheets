@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Power Platform 技術仕様書・パラメータシート 一式</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html" class="current">表紙・構成</a>
+  <a href="01_technical_spec.html">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT SET / MICROSOFT POWER PLATFORM</p>
+  <h1>Microsoft Power Platform<br>技術仕様書・パラメータシート 一式</h1>
+  <table>
+    <tr><th>文書体系</th><td>第I編 技術仕様書（PP-SPEC-2026-01）／第II編 パラメータシート（PP-PARAM-2026-01）／別冊 出典一覧表（PP-SRC-2026-01）</td></tr>
+    <tr><th>版・作成日</th><td>v1.0／2026-09-19</td></tr>
+    <tr><th>調査対象</th><td>Power Apps、Power Automate（クラウドフロー・デスクトップフロー／RPA）、Power Pages、Microsoft Copilot Studio、Microsoft Dataverse、コネクタ、AI Builder、環境・ガバナンス・ALM・ライセンス（Power BI は境界情報のみ）</td></tr>
+    <tr><th>出典</th><td>Microsoft 公式ドキュメント 39 件（すべて一次情報・参照日 2026-09-19）</td></tr>
+  </table>
+</div>
+
+<h2>文書構成</h2>
+<div class="cards">
+  <div class="card">
+    <h3>第I編　技術仕様書</h3>
+    <p>全 16 章。アーキテクチャ、各製品の機能構造、制限の意味と設計上の含意を叙述形式で整理。章末に対応するパラメータ区分を示す。制約事項・未確認事項・時間軸で管理すべき確定事項も収録。</p>
+    <a href="01_technical_spec.html">→ 01_technical_spec.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>第II編　パラメータシート</h3>
+    <p>13 区分・337 パラメータ。「ID／パラメータ／既定値／設定可能範囲・上限／単位／適用スコープ／出典」の 7 列で一覧化。キーワード検索と区分フィルタを内蔵。</p>
+    <a href="02_parameter_sheet.html">→ 02_parameter_sheet.html を開く</a>
+  </div>
+  <div class="card">
+    <h3>別冊　出典一覧表</h3>
+    <p>全 39 出典の書誌情報（原題／発行者／文書更新日／URL／主な参照箇所）。採用方針、更新時の確認手順、本書で扱わなかった領域も明記。</p>
+    <a href="03_source_list.html">→ 03_source_list.html を開く</a>
+  </div>
+</div>
+
+<h2>Office 形式（納品用）</h2>
+<p>同一内容を SIer 標準の文書形式で用意している。HTML 版は閲覧・検索用、Office 版は配布・レビュー・記入用として使い分ける。</p>
+<table class="tbl">
+  <thead><tr><th style="width:330px">ファイル</th><th style="width:110px">形式</th><th>構成</th></tr></thead>
+  <tbody>
+    <tr><td><a href="01_Power_Platform技術仕様書.docx">01_Power_Platform技術仕様書.docx</a></td><td>Word</td><td>表紙／改訂履歴／目次（フィールド）／本文 16 章。A4 縦・ヘッダー（文書名・文書番号）・フッター（機密区分・ページ番号）・表番号・見出し 3 階層。</td></tr>
+    <tr><td><a href="02_Power_Platformパラメータシート.xlsx">02_Power_Platformパラメータシート.xlsx</a></td><td>Excel</td><td>00_表紙／01_改訂履歴／02_凡例・記入要領／10_パラメータ一覧（337 行・オートフィルタ・枠固定・<strong>K〜O 列が本案件の記入欄</strong>）／20_出典一覧（URL リンク付き）。</td></tr>
+    <tr><td><a href="03_Power_Platform出典一覧表.docx">03_Power_Platform出典一覧表.docx</a></td><td>Word</td><td>別冊。表紙／改訂履歴／目次／出典 39 件／採用方針・更新手順。</td></tr>
+  </tbody>
+</table>
+<div class="note"><p>Word 文書の目次は<strong>フィールド</strong>で作成しており、Word で開いたときに自動更新される（手動更新は <code>Ctrl</code>+<code>A</code> → <code>F9</code>）。Excel の「02_凡例・記入要領」シートの区分別件数は <code>COUNTIF</code> による自動集計。</p></div>
+
+<h2>パラメータ区分一覧</h2>
+<table class="tbl">
+  <thead><tr><th style="width:90px">区分</th><th style="width:230px">対象</th><th style="width:70px">件数</th><th>主な収録内容</th></tr></thead>
+  <tbody>
+    <tr><td class="id">ENV</td><td>環境・テナント</td><td class="num">30</td><td>環境種別、既定環境の含有容量、バックアップ保持と復元マトリクス、容量通知しきい値、リージョン制約</td></tr>
+    <tr><td class="id">DV</td><td>Microsoft Dataverse</td><td class="num">50</td><td>行サイズ 8,060 バイト、列型の既定値／上限、サービス保護制限、Web API、セキュリティモデル、BPF</td></tr>
+    <tr><td class="id">APP</td><td>Power Apps</td><td class="num">22</td><td>要求タイムアウト、非委任データ行制限、対応ブラウザ／OS、数値精度、埋め込み制約</td></tr>
+    <tr><td class="id">FLW</td><td>Power Automate（クラウド）</td><td class="num">53</td><td>アクション数 500、実行時間 30 日、同時実行、スループット、PPR、リトライ、Process スタック</td></tr>
+    <tr><td class="id">RPA</td><td>Power Automate（デスクトップ）</td><td class="num">14</td><td>並列実行条件と RDS 要件、Bot とライセンスの対応、プロセスマイニング容量</td></tr>
+    <tr><td class="id">PGS</td><td>Power Pages</td><td class="num">18</td><td>容量パック、Tier 別価格、ユーザー計上ルール、含有 Dataverse 容量</td></tr>
+    <tr><td class="id">CPS</td><td>Microsoft Copilot Studio</td><td class="num">45</td><td>RPM／RPH クォータ、ナレッジソース上限、Copilot Credits の課金レート、125 % 強制</td></tr>
+    <tr><td class="id">AIB</td><td>AI Builder</td><td class="num">13</td><td>ライセンス別クレジット、2026-11-01 の同梱クレジット削除、割当と超過の挙動</td></tr>
+    <tr><td class="id">CON</td><td>コネクタ</td><td class="num">17</td><td>主要 4 コネクタのスロットリング値、認証方式、委任不可列</td></tr>
+    <tr><td class="id">GOV</td><td>ガバナンス・セキュリティ</td><td class="num">18</td><td>データポリシーの 3 グループと優先関係、反映レイテンシ、マネージド環境、環境グループ</td></tr>
+    <tr><td class="id">ALM</td><td>ALM</td><td class="num">7</td><td>ソリューション前提条件、復元後の挙動、行サイズ超過時のインポート失敗</td></tr>
+    <tr><td class="id">LIC</td><td>ライセンス・容量</td><td class="num">32</td><td>PPR 上限、Dataverse 容量アクルーアル、参考価格、Dataverse for Teams、Power BI 境界情報</td></tr>
+    <tr><td class="id">OPS</td><td>監査・監視・運用</td><td class="num">18</td><td>監査保持期間 24,855 日、監査対象外操作、PPR レポートの制約、容量レポート権限</td></tr>
+  </tbody>
+</table>
+
+<h2>本文書一式の使い方</h2>
+<ol>
+  <li><strong>設計フェーズ</strong>：第I編で対象製品の構造と制約の背景を把握し、第II編で設計値を確定する。</li>
+  <li><strong>レビューフェーズ</strong>：第II編のパラメータ ID を設計書の根拠欄に記載し、別冊の URL で一次情報まで遡れる状態にする。</li>
+  <li><strong>運用フェーズ</strong>：別冊 2.2 の手順で四半期ごとに出典の更新日を確認し、差分があれば第II編を改訂する。</li>
+</ol>
+
+<div class="warn">
+<p><strong>設計時にとくに注意すべき 6 点</strong></p>
+<ol style="margin-bottom:0">
+  <li><strong>Power Automate の PPR は移行期間値で緩和されている</strong>。移行期間終了後は公式値（例：Premium 40,000/ユーザー/24 時間）に切り替わるため、公式値を前提に設計する（<code>FLW-028</code>／<code>LIC-001</code>）。</li>
+  <li><strong>同時実行制御は一度 ON にすると OFF に戻せない</strong>（トリガーの削除・再追加が必要）（<code>FLW-020</code>）。</li>
+  <li><strong>Dataverse の行サイズ上限 8,060 バイトは拡張不可</strong>。列を増やし続ける設計はソリューションインポート失敗に直結する（<code>DV-001</code>／<code>ALM-007</code>）。</li>
+  <li><strong>File 列の最大サイズは保存後に変更できない</strong>（<code>DV-007</code>）。</li>
+  <li><strong>AI Builder の同梱クレジットは 2026-11-01 に削除</strong>され、新規顧客はアドオンを購入できない（<code>AIB-006〜007</code>）。</li>
+  <li><strong>Copilot Studio はプリペイド容量の 125 % でエージェントが無効化</strong>される（<code>CPS-042</code>）。</li>
+</ol>
+</div>
+
+<h2>ファイル構成</h2>
+<table class="tbl">
+  <thead><tr><th style="width:280px">ファイル</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td><code>index.html</code></td><td>本ページ（表紙・文書構成・使い方）</td></tr>
+    <tr><td><code>01_technical_spec.html</code></td><td>第I編 技術仕様書（全 16 章）</td></tr>
+    <tr><td><code>02_parameter_sheet.html</code></td><td>第II編 パラメータシート（13 区分・337 行、フィルタ機能付き）</td></tr>
+    <tr><td><code>03_source_list.html</code></td><td>別冊 出典一覧表（39 件）</td></tr>
+    <tr><td><code>assets/style.css</code></td><td>共通スタイル（印刷レイアウト対応）</td></tr>
+    <tr><td><code>01_Power_Platform技術仕様書.docx</code></td><td>Word 版 技術仕様書（納品用）</td></tr>
+    <tr><td><code>02_Power_Platformパラメータシート.xlsx</code></td><td>Excel 版 パラメータシート（納品用・記入欄つき）</td></tr>
+    <tr><td><code>03_Power_Platform出典一覧表.docx</code></td><td>Word 版 別冊 出典一覧表（納品用）</td></tr>
+    <tr><td><code>build/</code></td><td>Office 版の生成スクリプト（再生成用）</td></tr>
+  </tbody>
+</table>
+<p>各ファイルはブラウザの印刷機能で PDF 化できるよう、印刷用スタイル（ヘッダー固定の解除、行分割の抑制）を適用している。</p>
+
+<footer>
+  <p>Microsoft Power Platform 技術仕様書・パラメータシート一式 v1.0／作成日 2026-09-19。<br>
+  記載内容はすべて Microsoft 公式ドキュメント（参照日 2026-09-19）に基づく。数値は変更される可能性があるため、適用前に別冊の URL で最新の記載を確認すること。</p>
+</footer>
+
+</div>
+</body>
+</html>

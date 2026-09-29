@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Power Platform 技術仕様書</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="doc">
+
+<nav class="nav">
+  <a href="index.html">表紙・構成</a>
+  <a href="01_technical_spec.html" class="current">第I編 技術仕様書</a>
+  <a href="02_parameter_sheet.html">第II編 パラメータシート</a>
+  <a href="03_source_list.html">別冊 出典一覧表</a>
+</nav>
+
+<div class="docmeta">
+  <p class="kicker">DOCUMENT I / TECHNICAL SPECIFICATION</p>
+  <h1>Microsoft Power Platform 技術仕様書</h1>
+  <table>
+    <tr><th>文書番号</th><td>PP-SPEC-2026-01</td><th>版</th><td>1.0</td></tr>
+    <tr><th>作成日</th><td>2026-09-19</td><th>調査基準日</th><td>2026-09-19（各出典の最終更新日は別冊に記載）</td></tr>
+    <tr><th>対象製品</th><td colspan="3">Power Apps／Power Automate（クラウドフロー・デスクトップフロー）／Power Pages／Microsoft Copilot Studio／Microsoft Dataverse／コネクタ／AI Builder／Power Platform 管理センター（Power BI は境界のみ記載）</td></tr>
+    <tr><th>関連文書</th><td colspan="3"><a href="02_parameter_sheet.html">第II編 パラメータシート</a>／<a href="03_source_list.html">別冊 出典一覧表</a></td></tr>
+    <tr><th>記載方針</th><td colspan="3">本書の数値・仕様は原則としてマイクロソフト公式ドキュメント（Microsoft Learn）の記載を出典とし、各記述に出典ID（<code>S-nn</code>）を付す。公式に数値の記載がない事項は「公式値の記載なし」と明示し、推測値は記載しない。</td></tr>
+  </table>
+</div>
+
+<div class="toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#ch1">本書の位置づけと適用範囲</a></li>
+    <li><a href="#ch2">プラットフォーム全体構成</a></li>
+    <li><a href="#ch3">テナントと環境</a></li>
+    <li><a href="#ch4">Microsoft Dataverse</a></li>
+    <li><a href="#ch5">Power Apps</a></li>
+    <li><a href="#ch6">Power Automate（クラウドフロー）</a></li>
+    <li><a href="#ch7">Power Automate（デスクトップフロー／RPA）</a></li>
+    <li><a href="#ch8">Power Pages</a></li>
+    <li><a href="#ch9">Microsoft Copilot Studio</a></li>
+    <li><a href="#ch10">AI Builder と生成AI課金</a></li>
+    <li><a href="#ch11">コネクタとデータ接続</a></li>
+    <li><a href="#ch12">ガバナンスとセキュリティ</a></li>
+    <li><a href="#ch13">ALM（ソリューション管理）</a></li>
+    <li><a href="#ch14">ライセンスと容量（要求数・ストレージ）</a></li>
+    <li><a href="#ch15">監査・監視・運用</a></li>
+    <li><a href="#ch16">制約事項・未確認事項</a></li>
+  </ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="ch1">1. 本書の位置づけと適用範囲</h2>
+
+<h3>1.1 目的</h3>
+<p>本書は Microsoft Power Platform を業務システム基盤として設計・構築・運用するにあたり、プラットフォームが提供する機能構造と、設計時に必ず考慮すべき制限値・既定値を、製品横断で体系的に整理した技術仕様書である。個別の設定手順書ではなく、<strong>「何がどこまでできるか」「どの数値が設計上の制約になるか」</strong>を確定させることを目的とする。</p>
+
+<h3>1.2 二部構成＋別冊の関係</h3>
+<table class="tbl">
+  <thead><tr><th style="width:150px">文書</th><th style="width:130px">性格</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><td>第I編 技術仕様書<br>（本書）</td><td>叙述形式</td><td>アーキテクチャ、構成要素、動作原理、制約の意味。パラメータの背景説明。</td></tr>
+    <tr><td>第II編 パラメータシート</td><td>一覧表形式</td><td>設計時に参照する全パラメータを「パラメータID／既定値／設定可能範囲／単位／適用スコープ／出典ID」で一覧化。</td></tr>
+    <tr><td>別冊 出典一覧表</td><td>一覧表形式</td><td>全出典の書誌情報（タイトル／発行者／URL／文書更新日／参照日／参照箇所）。</td></tr>
+  </tbody>
+</table>
+<p>本書の各章末には、対応するパラメータシートの区分（例：<code>DV-*</code>）を示す。</p>
+
+<h3>1.3 用語</h3>
+<table class="tbl">
+  <thead><tr><th style="width:230px">用語</th><th>本書における定義</th></tr></thead>
+  <tbody>
+    <tr><td>テナント</td><td>Microsoft Entra ID テナント。Power Platform の最上位境界。</td></tr>
+    <tr><td>環境（Environment）</td><td>アプリ・フロー・エージェント・データを格納するコンテナ。地理的リージョンに束縛される。</td></tr>
+    <tr><td>Power Platform 要求（PPR）</td><td>Power Apps／Power Automate／Copilot Studio／Dataverse に対する API 呼び出しの計数単位。ライセンスごとに 24 時間あたりの上限が定義される。</td></tr>
+    <tr><td>サービス保護制限</td><td>ユーザー単位・5分スライディングウィンドウで評価される、プラットフォーム防護のための瞬間的な流量制限。エンタイトルメント（PPR）とは別評価。</td></tr>
+    <tr><td>エンタイトルメント制限</td><td>ライセンスに紐づく 24 時間あたりの利用権。管理者が容量アドオンで増やす。</td></tr>
+    <tr><td>マネージド環境</td><td>スタンドアロンライセンス保有を前提に有効化できる、プレミアムなガバナンス機能群を備えた環境状態。</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="ch2">2. プラットフォーム全体構成</h2>
+
+<h3>2.1 レイヤ構造</h3>
+<table class="tbl">
+  <thead><tr><th style="width:160px">レイヤ</th><th style="width:250px">構成要素</th><th>役割</th></tr></thead>
+  <tbody>
+    <tr><td>ID・テナント層</td><td>Microsoft Entra ID</td><td>認証、条件付きアクセス、セキュリティグループ。環境のアクセスはテナント内ユーザーに限定される（S-10）。</td></tr>
+    <tr><td>ガバナンス層</td><td>Power Platform 管理センター、データポリシー（DLP）、マネージド環境、環境グループ、テナント設定</td><td>環境の作成制御、コネクタ分類、共有制限、バックアップ保持など（S-14／S-17／S-36）。</td></tr>
+    <tr><td>環境層</td><td>運用／サンドボックス／試用／開発者／既定／Teams</td><td>リソースの隔離単位。0 または 1 個の Dataverse データベースを持つ（S-10）。</td></tr>
+    <tr><td>データ層</td><td>Microsoft Dataverse（データベース／ファイル／ログ）、Dataverse 検索、エラスティックテーブル</td><td>リレーショナル格納、セキュリティモデル、監査、API（S-07／S-09）。</td></tr>
+    <tr><td>アプリケーション層</td><td>Power Apps（キャンバス／モデル駆動）、Power Automate、Power Pages、Copilot Studio</td><td>UI・自動化・外部公開・会話型エージェント。</td></tr>
+    <tr><td>接続層</td><td>標準／プレミアム／カスタム／仮想／MCP コネクタ、オンプレミスデータゲートウェイ</td><td>REST API のラッパ。接続（資格情報）は環境内に保存される（S-14）。</td></tr>
+  </tbody>
+</table>
+
+<h3>2.2 リソース結合ルール</h3>
+<ul>
+  <li>環境内で作成したアプリは、<strong>同一環境にデプロイされたデータソース（接続・ゲートウェイ・フロー・Dataverse DB）にのみ接続できる</strong>（S-10）。</li>
+  <li>環境はマクロリージョンに束縛され、作成後にリージョンを変更する手段は公式に提供されていない（S-10／S-34）。</li>
+  <li>テナント本拠地がインド／オーストラリア以外の場合、税制上の理由からインド・オーストラリアリージョンには環境データベースを作成できない（オーストラリアは例外申請可）（S-34）。</li>
+</ul>
+
+<div class="note"><p>設計上の含意：リージョン横断の統合（例：日本環境のアプリから EU 環境の Dataverse を直接参照）は不可。統合が必要な場合はコネクタ／API 経由の連携として設計する。</p></div>
+
+<p class="tag">対応パラメータ区分：<code>ENV-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch3">3. テナントと環境</h2>
+
+<h3>3.1 環境種別</h3>
+<table class="tbl">
+  <thead><tr><th style="width:130px">種別</th><th style="width:110px">作成者</th><th style="width:120px">容量消費</th><th style="width:130px">バックアップ</th><th>特性</th></tr></thead>
+  <tbody>
+    <tr><td>運用（Production）</td><td>管理者／Power Apps ライセンス保有者（空き 1 GB 必要）</td><td>する</td><td>システム 7 日（マネージド環境は最大 28 日）</td><td>恒久的な業務利用向け。完全な制御（S-10／S-11）。</td></tr>
+    <tr><td>サンドボックス</td><td>管理者等</td><td>する</td><td>システム／手動 7 日</td><td>コピー・リセットが可能。復元先として使用できる唯一の主用途型（S-10／S-11）。</td></tr>
+    <tr><td>試用（Trial）</td><td>管理者による制限可</td><td>しない</td><td>バックアップ対象外</td><td><strong>30 日で失効</strong>、ユーザーあたり 1 個（S-10）。</td></tr>
+    <tr><td>開発者（Developer）</td><td>Developer Plan 保有者</td><td>しない</td><td>7 日</td><td>所有者専用。セキュリティグループ割当不可。マネージド環境の権利は含まれない（S-10／S-17）。</td></tr>
+    <tr><td>既定（Default）</td><td>自動作成（テナント毎に 1 個）</td><td>含有分を超えた分</td><td>システム 7 日／手動バックアップ不可</td><td>全ライセンスユーザーが Maker。削除不可。<strong>ストレージ上限 1 TB</strong>（S-10）。</td></tr>
+    <tr><td>Dataverse for Teams</td><td>Teams から自動作成</td><td>別プール</td><td>7 日（自己復元のみ）</td><td>チームと 1:1。2 GB/環境。API 直接アクセス不可（S-10／S-20）。</td></tr>
+  </tbody>
+</table>
+
+<h3>3.2 既定環境の含有容量</h3>
+<p>既定環境には Dataverse データベース 3 GB／ファイル 3 GB／ログ 1 GB が含まれ、この含有分は新規環境作成時の容量判定から除外される（S-07／S-10）。</p>
+
+<h3>3.3 バックアップと復元</h3>
+<ul>
+  <li>システムバックアップは Azure SQL Database の自動バックアップにより<strong>継続的</strong>に取得される。手動バックアップは「タイムスタンプとラベル」の記録であり、フルバックアップを別途取得するものではない（S-11）。</li>
+  <li>保持期間の既定は 7 日。<strong>運用マネージド環境のみ</strong> 7／14／21／28 日から選択可能（管理センターまたは <code>Set-AdminPowerAppEnvironmentBackupRetentionPeriod</code>）。設定変更の反映には最大 24 時間（S-11）。</li>
+  <li>復元先は sandbox／developer／Teams に限定され、<strong>運用環境へ直接復元できない</strong>。運用環境へ戻す場合は一旦サンドボックスへ種別変更する（その間、7 日より古いバックアップを失う可能性がある）（S-11）。</li>
+  <li>復元にはリージョン一致、マネージド環境同士、同一の顧客管理キー適用、同一エンタープライズポリシー適用が必要（S-11）。</li>
+  <li>復元・新規作成・コピーの各操作には最低 1 GB の空き容量が必要（S-07／S-11）。</li>
+  <li>削除済み環境の復旧は削除後 7 日以内（Dynamics 365 アプリを含む運用環境は最大 28 日）（S-11）。</li>
+</ul>
+
+<div class="warn"><p><strong>注意：</strong>復元後、ソリューション内のフローは無効化された状態で復元され、接続参照は新規接続の作成が必要。「全員と共有」されたキャンバスアプリの共有設定は引き継がれず、キャンバスアプリの App ID も変化する（S-11）。</p></div>
+
+<h3>3.4 容量超過時の挙動</h3>
+<p>容量はデータベース／ファイル／ログの 3 種で管理され、<strong>クロス容量借用</strong>はデータベース → ログ → ファイルの一方向のみ許容される（ファイルの余剰でデータベース不足は補填できない）。残容量 15 % 未満・5 % 未満・超過の 3 段階で通知が発報され、環境割当に対しては 85 % でソフト通知が行われる（S-07）。</p>
+
+<p class="tag">対応パラメータ区分：<code>ENV-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch4">4. Microsoft Dataverse</h2>
+
+<h3>4.1 位置づけ</h3>
+<p>Dataverse は Power Platform の標準データストアであり、リレーショナルデータ（データベース容量）、添付・ファイル／画像列（ファイル容量）、監査ログとエラスティックテーブル（ログ容量）の 3 系統に格納が分かれる（S-07）。ALM（ソリューション）機能を使うには、対象環境に Dataverse データベースが必要である（S-25）。</p>
+
+<h3>4.2 データモデル上の物理制約</h3>
+<ul>
+  <li><strong>行サイズ上限 8,060 バイト</strong>（SQL Server の行長制限に由来、拡張不可）。列型ごとに消費バイトが異なるため、「1 テーブルあたりの最大列数」という固定値は存在せず、列型の組み合わせで決まる。例：選択肢 4 バイト、日時 8 バイト、ルックアップは 2〜3 列 16 バイト以上、複数行テキストは最大 24 バイト（S-31）。</li>
+  <li>カスタムテーブルの上限は 1 環境あたり 3,000（2023-02-24 GA、1,500 から拡張。仮想テーブルはカウント対象外）（S-38 ※アーカイブ済みリリース計画が出典）。</li>
+</ul>
+
+<h3>4.3 主要な列データ型と上限</h3>
+<table class="tbl">
+  <thead><tr><th style="width:170px">列型</th><th style="width:130px">既定値</th><th style="width:170px">最大値</th><th>備考</th></tr></thead>
+  <tbody>
+    <tr><td>Text（1行テキスト）</td><td>100 文字</td><td>4,000 文字</td><td>上限を縮小しても既存データは切り詰められない（S-09）。</td></tr>
+    <tr><td>Text Area</td><td>100 文字</td><td>4,000 文字</td><td>複数行表示だが格納は StringType（S-09）。</td></tr>
+    <tr><td>Multiline Text</td><td>150 文字</td><td>1,048,576 文字</td><td>MemoType。大容量テキスト用（S-09）。</td></tr>
+    <tr><td>File</td><td>32 MB</td><td>131,072 KB（131 MB）</td><td><strong>保存後に最大サイズを変更できない</strong>。BPF・ビジネスルール・グラフ・ロールアップ・計算列で使用不可。必須検証も機能しない（S-09）。</td></tr>
+    <tr><td>Image</td><td>10,240 KB</td><td>30,720 KB（最小 1 KB）</td><td>アップロード可能な画像は 30 MB 未満、jpg/jpeg/gif/bmp/png。保存時に jpg 変換、サムネイルは最大 144×144 px に正方形クロップ。テーブルあたり主要画像は 1 列（S-09）。</td></tr>
+    <tr><td>Whole Number/Big</td><td>—</td><td>Big は 9,223,372,036,854,775,807</td><td>Big／BigInt はキャンバスアプリ・モデル駆動アプリで非サポート（S-09）。</td></tr>
+    <tr><td>Currency</td><td>—</td><td>精度 0〜4 を指定可</td><td>追加で Currency ルックアップ列・Exchange Rate 列・<code>_Base</code> 列が生成される（S-09）。</td></tr>
+  </tbody>
+</table>
+<div class="note"><p>アプリ側の数値精度は<strong>15 桁まで</strong>正確に扱える。16 桁以上はブラウザの数値処理特性により丸められる（S-09）。</p></div>
+
+<h3>4.4 API：2 系統の制限</h3>
+<table class="tbl">
+  <thead><tr><th style="width:190px">観点</th><th>サービス保護制限</th><th>エンタイトルメント制限（PPR）</th></tr></thead>
+  <tbody>
+    <tr><td>評価窓</td><td>5 分スライディングウィンドウ</td><td>24 時間</td></tr>
+    <tr><td>超過時</td><td>即座に HTTP 429 / OrganizationServiceFault</td><td>（Power Automate では実施。Dataverse は報告 GA 後に強制開始予定）</td></tr>
+    <tr><td>対象</td><td>Dataverse Web サービスへの全外部要求</td><td>内部・外部を問わず全計算操作</td></tr>
+    <tr><td>責任者</td><td>開発者（リトライ実装）</td><td>管理者（容量アドオン購入）</td></tr>
+  </tbody>
+</table>
+<p>出典：S-08。</p>
+
+<h4>4.4.1 サービス保護制限の具体値（Web サーバあたり）</h4>
+<table class="tbl">
+  <thead><tr><th style="width:230px">測度</th><th style="width:230px">上限</th><th>エラーコード</th></tr></thead>
+  <tbody>
+    <tr><td>要求数</td><td>6,000 件 / 300 秒</td><td><code>-2147015902</code> / <code>0x80072322</code></td></tr>
+    <tr><td>合計実行時間</td><td>1,200 秒（20 分）/ 300 秒</td><td><code>-2147015903</code> / <code>0x80072321</code></td></tr>
+    <tr><td>同時要求数</td><td>52（環境により上回る場合あり）</td><td><code>-2147015898</code> / <code>0x80072326</code></td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>制限は<strong>ユーザー単位かつ Web サーバ単位</strong>で独立評価される。環境の Web サーバ台数は購入ライセンス数などにより変動し、試用環境は 1 台のみ（S-03）。</li>
+  <li>プラグイン・カスタムワークフローアクティビティからの操作はサンドボックス内で実行されるため要求数にカウントされないが、<strong>計算時間は起点要求に加算</strong>される（S-03）。</li>
+  <li>429 応答には <code>Retry-After</code> ヘッダーが付与される。監視用ヘッダーとして <code>x-ms-ratelimit-burst-remaining-xrm-requests</code>／<code>x-ms-ratelimit-time-remaining-xrm-requests</code> が返る（デバッグ用途限定）（S-03）。</li>
+  <li>バッチ（ExecuteMultiple）は 1 要求あたり通常最大 1,000 操作。ただしバッチ化はエンタイトルメント回避手段にならない（S-03）。</li>
+  <li>Dataverse 検索は別 API（<code>api/search</code>）であり、<strong>ユーザーあたり 1 要求/秒</strong>のスロットルが適用される（S-03）。</li>
+</ul>
+
+<h3>4.5 Web API（OData v4.0）</h3>
+<ul>
+  <li><code>$top</code> 未指定時の既定返却件数は標準テーブル 5,000 行、エラスティックテーブル 500 行（S-22）。</li>
+  <li>GET の URL 長上限は 32 KB（32,768 文字）。<code>$batch</code>（POST）内の GET では 64 KB（65,536 文字）まで（S-22）。</li>
+  <li>未サポートのクエリオプション：<code>$skip</code>／<code>$search</code>／<code>$format</code>。OData 4.01 の機能も未提供（S-22）。</li>
+  <li>リレーションシップのない結合、N:N の入れ子 <code>$expand</code> は不可（FetchXml でのみ可能な操作がある）（S-22）。</li>
+</ul>
+
+<h3>4.6 セキュリティモデル</h3>
+<table class="tbl">
+  <thead><tr><th style="width:190px">構成要素</th><th>仕様</th></tr></thead>
+  <tbody>
+    <tr><td>ビジネスユニット（BU）</td><td>セキュリティ境界。各データベースにルート BU が 1 つ存在し変更不可。子 BU で分割する。各レコードは Owning Business Unit 列を持つ（S-29）。</td></tr>
+    <tr><td>マトリクス型データアクセス<br>（モダンビジネスユニット）</td><td><code>EnableOwnershipAcrossBusinessUnits</code>／「ビジネスユニット間のレコード所有権」を有効化すると、ユーザーが複数 BU のセキュリティロールを保持し、BU を跨いでレコードを所有できる。<code>RecomputeOwnershipAcrossBusinessUnits</code> の再計算中は最大 5 分間システムがロックされる（S-29）。</td></tr>
+    <tr><td>セキュリティロール</td><td>特権の集合。ユーザー／チーム／BU に関連付ける。<strong>権限は常に加算（最も緩い設定が有効）</strong>で、後から individual レコードを隠すことはできない（S-29）。</td></tr>
+    <tr><td>アクセスレベル</td><td>ユーザー・チーム所有テーブルの各特権（作成／読取／書込／削除／追加／追加先／割当／共有）に対し「組織／BU と子 BU／BU／ユーザー／なし」を設定。組織所有テーブルは可否の 2 値のみ（S-29）。</td></tr>
+    <tr><td>チーム</td><td>所有チーム（レコード所有可）とアクセスチーム（共有ベース、ロール割当・所有不可、性能上有利）。BU 作成時に既定チームが自動生成され、メンバーは自動管理（S-29）。</td></tr>
+    <tr><td>グループチーム</td><td>Microsoft Entra セキュリティグループに対応。BU 単位のロール割当を自動化する推奨パターン（S-29）。</td></tr>
+    <tr><td>レコード共有</td><td>例外処理用。性能面で不利でトラブルシュートが難しいため常用は非推奨。Dataverse for Teams では<strong>共有非サポート</strong>（S-29／S-20）。</td></tr>
+    <tr><td>列レベルセキュリティ</td><td>全カスタム列と大半のシステム列で有効化可。列セキュリティプロファイルで Create／Update／Read を制御。<strong>レコードへのアクセス権があることが前提</strong>（S-29）。</td></tr>
+  </tbody>
+</table>
+<p>セキュリティロールと列セキュリティプロファイルはソリューションで移送できるが、<strong>BU・チーム・ユーザー割当は環境ごとに手動構成</strong>が必要（S-29）。</p>
+
+<h3>4.7 拡張（プラグイン）</h3>
+<p>プラグインは .NET Framework アセンブリとして登録し、<code>IPlugin.Execute</code> で実装する。同期／非同期登録が可能で、同期プラグインは操作完了を待たせるため短時間で完了させる必要がある。公式文書は「プラグインが作業を完了できる時間は短く、ハード制限である」と記述しているが、<strong>本調査で参照した範囲では具体的な秒数は明示されていない</strong>（S-23。→ 第16章）。プラグイン／カスタムワークフローアクティビティからの内部呼び出しにはサービス保護制限が適用されない（S-03）。</p>
+
+<h3>4.8 ビジネスプロセスフロー（BPF）</h3>
+<ul>
+  <li>1 テーブルあたりアクティブ化できる BPF は<strong>最大 10</strong>（S-35）。</li>
+  <li>1 プロセスあたり<strong>最大 30 ステージ</strong>（S-35）。</li>
+  <li>複数テーブルにまたがるプロセスは<strong>最大 5 テーブル</strong>（S-35）。</li>
+  <li>オフライン実行は単一テーブルの BPF のみ。カスタムフォームは作成できない（S-35）。</li>
+</ul>
+
+<p class="tag">対応パラメータ区分：<code>DV-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch5">5. Power Apps</h2>
+
+<h3>5.1 アプリ種別</h3>
+<table class="tbl">
+  <thead><tr><th style="width:160px">種別</th><th>特性</th></tr></thead>
+  <tbody>
+    <tr><td>キャンバスアプリ</td><td>画面を自由レイアウトし、Power Fx で記述。任意のコネクタに接続可能。委任（delegation）の考慮が必須。</td></tr>
+    <tr><td>モデル駆動アプリ</td><td>Dataverse のデータモデルとメタデータ（フォーム／ビュー／BPF）から UI を生成。スマートフォンのブラウザからの実行は非サポート（Power Apps モバイルアプリを使用）（S-04）。</td></tr>
+    <tr><td>カスタムページ</td><td>モデル駆動アプリ内にキャンバス形式のページを埋め込む方式。</td></tr>
+  </tbody>
+</table>
+
+<h3>5.2 動作要件</h3>
+<table class="tbl">
+  <thead><tr><th style="width:200px">対象</th><th>サポート範囲</th></tr></thead>
+  <tbody>
+    <tr><td>ブラウザ</td><td>Chrome／Edge／Firefox は最新 3 メジャーリリース、Safari は 13 以降。Firefox と Safari はアプリ／コンポーネントデザイナー非対応（S-04）。</td></tr>
+    <tr><td>OS（ブラウザ実行）</td><td>Windows 10 以降、macOS 10.13 以降、iOS 13 以降、Android 10 以降（S-04）。</td></tr>
+    <tr><td>モバイルアプリ</td><td>iOS は最新版推奨・1 つ前が最低要件、Android は最新版推奨・3 つ前まで、Windows は 10 build 17763.0 以降。新 OS リリース後は 60 日以内の更新が必要（S-04）。</td></tr>
+    <tr><td>プロキシ</td><td><strong>非サポート</strong>。Zscaler／Blue Coat 等のヘッダー除去、Defender for Cloud Apps／McAfee 等の URL 書き換えにより動作不定となる（S-04）。</td></tr>
+  </tbody>
+</table>
+
+<h3>5.3 要求制限</h3>
+<p>単一の送信要求あたりタイムアウト 180 秒、再試行 4 回（エラー条件により変動）（S-04）。</p>
+
+<h3>5.4 委任（delegation）と行数制限</h3>
+<ul>
+  <li>委任できないクエリは、データソースから<strong>既定 500 行</strong>のみ取得してローカル処理される。アプリ設定「データ行の制限」で <strong>1〜2,000</strong> に変更可能（S-06）。</li>
+  <li>式の一部でも委任不可要素を含むと<strong>クエリ全体が委任されない</strong>（S-06）。</li>
+  <li>委任可能な主な関数：Filter／Search／First／LookUp／Sort／SortByColumns、および Filter 内の And・Or・Not（Not は SharePoint では不可）、In、比較演算子、+ −、TrimEnds、IsBlank、StartsWith／EndsWith。Sum／Average／Min／Max／CountRows／Count はバックエンド依存（S-06／S-24）。</li>
+  <li>委任できない代表例：If、* / Mod、Text／Value のキャスト、Concatenate（&）、ExactIn、文字列関数（Lower／Upper／Left／Mid／Len 等）、FirstN／Last／LastN、Choices、Concat、Collect／ClearCollect、GroupBy／Ungroup、シグナル（Location 等）、Rand（S-06）。</li>
+  <li><code>With</code>／<code>UpdateContext</code>／<code>Set</code> は内部的にコレクションを生成するため<strong>委任対象外</strong>となるが、警告は表示されない（S-06）。</li>
+  <li>ルックアップ展開は最大 2 レベル（オフラインは 1 レベル）。単一クエリで結合できるエンティティは最大 20（S-06）。</li>
+  <li>比較式ではエンティティのプロパティを<strong>左辺</strong>に置く必要がある（S-06）。</li>
+</ul>
+<div class="note"><p>設計指針：大規模データを扱うアプリでは「データ行の制限」を<strong>1</strong> に設定してテストすると、委任されていない式が 1 件しか返さないため検出しやすい（S-06）。</p></div>
+
+<h3>5.5 データ型とメモリ</h3>
+<ul>
+  <li>テキスト／ハイパーリンク／画像／メディアの各型は Unicode 文字列または URI であり、<strong>長さ・バイナリサイズの既定上限は設定されていない</strong>。実質的な上限は端末の利用可能メモリで決まり、デスクトップブラウザは概ね 100 MB 超、スマートフォンは概ね 30〜70 MB（S-05）。</li>
+  <li>Float：±1.79769×10<sup>308</sup>、正確に表現できる整数は ±9,007,199,254,740,991（2<sup>53</sup>−1）。64 ビット整数はキャンバスアプリで表現できない（S-05）。</li>
+  <li>Decimal：±79,228,162,514,264,337,593,543,950,335、有効桁 28 桁。ただし<strong>現時点の Power Apps は Float のみサポート</strong>（S-05）。</li>
+  <li>日時は内部的に UTC ミリ秒（1970-01-01 起点）で保持される（S-05）。</li>
+</ul>
+
+<h3>5.6 埋め込みの制約</h3>
+<p>キャンバスアプリのネイティブクライアントへの入れ子埋め込みは非サポート。SharePoint ページに埋め込んだアプリを Teams デスクトップ／モバイルで開く構成、Power BI Desktop 内での実行、Unified Service Desk での実行はいずれも非サポートである。モデル駆動アプリを他アプリの IFrame に埋め込むことも非サポート（S-04）。</p>
+
+<p class="tag">対応パラメータ区分：<code>APP-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch6">6. Power Automate（クラウドフロー）</h2>
+
+<h3>6.1 パフォーマンスプロファイル</h3>
+<p>クラウドフローの制限値は、所有者のライセンス（または割り当てた容量ライセンス）から決まる 4 段階の<strong>パフォーマンスプロファイル</strong>で変動する（S-02）。</p>
+<table class="tbl">
+  <thead><tr><th style="width:190px">プロファイル</th><th>該当プラン</th></tr></thead>
+  <tbody>
+    <tr><td>Low</td><td>Free、Microsoft 365 プラン、Power Apps Plan 1／Per App、Power Automate Plan 1、全トライアル、Dynamics 365 Team Member、Power Apps for Developer</td></tr>
+    <tr><td>Medium</td><td>Power Apps トリガーフロー・手動フロー・子フロー、Power Apps Plan 2／per user、Power Automate Plan 2／Premium、Dynamics 365 Enterprise／Professional、非ライセンスユーザー・アプリケーションユーザー</td></tr>
+    <tr><td>High</td><td>Power Automate Process ライセンス、per flow プラン</td></tr>
+    <tr><td>Unlimited Extended</td><td>従量課金フロー、サービスプリンシパルで実行される Dynamics in-context フロー</td></tr>
+  </tbody>
+</table>
+<p>所有者が複数プランを保持する場合は上位プランのプロファイルが適用される。<strong>元の所有者が組織を離れた場合、フローは Low に戻る</strong>（S-02）。</p>
+
+<h3>6.2 フロー定義の上限</h3>
+<table class="tbl">
+  <thead><tr><th style="width:320px">項目</th><th style="width:150px">上限</th><th>備考</th></tr></thead>
+  <tbody>
+    <tr><td>ワークフローあたりアクション数</td><td>500</td><td>500 未満でも編集時に性能問題が出うる。子フローで分割する（S-02）。</td></tr>
+    <tr><td>アクションの入れ子深さ</td><td>8</td><td>（S-02）</td></tr>
+    <tr><td>Switch のケース数</td><td>25</td><td>（S-02）</td></tr>
+    <tr><td>変数数</td><td>250</td><td>（S-02）</td></tr>
+    <tr><td>アクション／トリガー名の長さ</td><td>80 文字</td><td>（S-02）</td></tr>
+    <tr><td>式の文字数</td><td>8,192</td><td>（S-02）</td></tr>
+    <tr><td>description の長さ</td><td>256 文字</td><td>（S-02）</td></tr>
+    <tr><td>trackedProperties サイズ</td><td>16,000 文字</td><td>（S-02）</td></tr>
+    <tr><td>1 ユーザーが所有するフロー数</td><td>600</td><td>超える場合はソリューション配下で管理（S-02）。</td></tr>
+  </tbody>
+</table>
+
+<h3>6.3 実行時間・保持・自動無効化</h3>
+<table class="tbl">
+  <thead><tr><th style="width:320px">項目</th><th style="width:200px">値</th><th>備考</th></tr></thead>
+  <tbody>
+    <tr><td>実行時間</td><td>30 日</td><td>承認など保留ステップを含めた開始時刻起点。30 日でタイムアウト（S-02）。</td></tr>
+    <tr><td>実行履歴の保持</td><td>30 日</td><td>開始時刻起点（S-02）。</td></tr>
+    <tr><td>最小／最大の繰り返し間隔</td><td>60 秒／500 日</td><td>（S-02）</td></tr>
+    <tr><td>最小 postpone 間隔</td><td>Low：5 秒／その他：1 秒</td><td>（S-02）</td></tr>
+    <tr><td>エラー継続による無効化</td><td>14 日</td><td>（S-02）</td></tr>
+    <tr><td>トリガー無活動による無効化</td><td>90 日</td><td>プレミアムライセンス保有者所有または容量ライセンス割当フローは対象外。30 日前に通知（S-02）。</td></tr>
+    <tr><td>恒常スロットルによる無効化</td><td>14 日</td><td>Process ライセンス割当で回避（S-02）。</td></tr>
+  </tbody>
+</table>
+
+<h3>6.4 同時実行・ループ・分割</h3>
+<table class="tbl">
+  <thead><tr><th style="width:280px">項目</th><th style="width:300px">値</th><th>備考</th></tr></thead>
+  <tbody>
+    <tr><td>同時実行数</td><td>同時実行制御 OFF：無制限／ON：1〜100（既定 25）</td><td><strong>同時実行制御は一度 ON にするとトリガーを削除・再追加しない限り OFF に戻せない</strong>（S-02）。</td></tr>
+    <tr><td>待機中の実行</td><td>ON 時：10 + 並列度（1〜100）</td><td>上限到達時の追加トリガーは再試行されるが成功しない場合がある（S-02）。</td></tr>
+    <tr><td>Apply to each の配列項目数</td><td>Low：5,000／その他：100,000</td><td>（S-02）</td></tr>
+    <tr><td>Apply to each の並列度</td><td>既定 1、1〜50</td><td>（S-02）</td></tr>
+    <tr><td>Split On の項目数</td><td>Low：5,000／その他：100,000／トリガー同時実行 ON 時：100</td><td>（S-02）</td></tr>
+    <tr><td>Until の反復回数</td><td>既定 60、最大 5,000</td><td>（S-02）</td></tr>
+    <tr><td>ページ分割項目数</td><td>Low：5,000／その他：100,000</td><td>（S-02）</td></tr>
+  </tbody>
+</table>
+
+<h3>6.5 スループット制限（フロー定義バージョン単位・スライディングウィンドウ）</h3>
+<table class="tbl">
+  <thead><tr><th style="width:290px">項目</th><th style="width:330px">値</th><th>備考</th></tr></thead>
+  <tbody>
+    <tr><td>PPR / 5 分</td><td>100,000</td><td>ライセンス非依存（S-01／S-02）。</td></tr>
+    <tr><td>PPR / 24 時間（移行期間値）</td><td>Low 10,000／Medium 200,000／High 500,000／Unlimited Extended 10,000,000</td><td>移行期間終了後は公式値（下表）が適用される（S-01／S-02）。</td></tr>
+    <tr><td>同時アウトバウンド呼び出し</td><td>Low 500／その他 2,500</td><td>（S-02）</td></tr>
+    <tr><td>同時インバウンド呼び出し</td><td>約 1,000</td><td>ランタイムエンドポイント（S-02）。</td></tr>
+    <tr><td>Read 呼び出し / 5 分</td><td>Low 6,000／その他 60,000</td><td>実行履歴の入出力取得（S-02）。</td></tr>
+    <tr><td>Invoke 呼び出し / 5 分</td><td>Low 4,500／その他 45,000</td><td>（S-02）</td></tr>
+    <tr><td>コンテンツスループット / 5 分</td><td>Low 120 MB／その他 1.2 GB</td><td>移行期間でも変更なし（S-02）。</td></tr>
+    <tr><td>コンテンツスループット / 24 時間</td><td>公式：Low 200 MB／Medium 2 GB／High 10 GB<br>移行期間：Low 2.5 GB／Medium 20 GB／High 50 GB</td><td>（S-02）</td></tr>
+  </tbody>
+</table>
+<div class="warn"><p>制限は<strong>フロー定義のバージョン単位</strong>で評価されるため、フローを更新すると計測がリセットされる。14 日間継続して制限を超過したフローは自動的に無効化される（S-02）。</p></div>
+
+<h3>6.6 ライセンス別の 24 時間 PPR</h3>
+<table class="tbl">
+  <thead><tr><th style="width:330px">ライセンス</th><th style="width:220px">公式上限 / 24 時間</th><th>移行期間上限 / 24 時間</th></tr></thead>
+  <tbody>
+    <tr><td>Power Automate Premium</td><td>40,000 / ユーザー</td><td>200,000 / クラウドフロー</td></tr>
+    <tr><td>Power Automate Process / Hosted Process</td><td>250,000 / ライセンス</td><td>500,000 / ライセンス</td></tr>
+    <tr><td>per user プラン（レガシ）</td><td>40,000 / ユーザー</td><td>200,000 / クラウドフロー</td></tr>
+    <tr><td>per flow プラン（レガシ）</td><td>250,000 / ライセンス</td><td>500,000 / ライセンス</td></tr>
+    <tr><td>Power Automate Free／Office 365</td><td>6,000 / ユーザー</td><td>10,000 / クラウドフロー</td></tr>
+    <tr><td>Power Apps Premium／Dynamics 365 Enterprise・Professional</td><td>40,000 / ユーザー</td><td>200,000 / クラウドフロー</td></tr>
+    <tr><td>Dynamics 365 Team Member</td><td>6,000 / ユーザー</td><td>10,000 / クラウドフロー</td></tr>
+  </tbody>
+</table>
+<p>出典：S-01。移行期間中は加えて<strong>ユーザーあたり 1,000,000 アクション/日</strong>の上限が併用され、手動フローは一律 Medium（100,000 要求/フロー/24時間）として扱われる。移行期間中はライセンスのスタッキング（積み上げ）が行われず、上位プランが適用される（S-01）。</p>
+
+<h3>6.7 単一 HTTP 呼び出しの制限</h3>
+<table class="tbl">
+  <thead><tr><th style="width:300px">項目</th><th style="width:220px">値</th><th>備考</th></tr></thead>
+  <tbody>
+    <tr><td>同期アウトバウンド要求のタイムアウト</td><td>120 秒</td><td>長時間処理は非同期ポーリングまたは Until ループで実装（S-02）。</td></tr>
+    <tr><td>非同期アウトバウンド要求</td><td>最大 30 日（構成可能）</td><td>（S-02）</td></tr>
+    <tr><td>インバウンド要求のタイムアウト</td><td>120 秒</td><td>応答アクション（HTTP Response 等）はこの時間内に応答する。応答後のアクションは継続実行される（S-02）。</td></tr>
+    <tr><td>メッセージサイズ</td><td>100 MB</td><td>ファイル単体でなくペイロード全体（S-02）。</td></tr>
+    <tr><td>メッセージサイズ（チャンク有効時）</td><td>1 GB</td><td>チャンク対応アクションのみ（S-02）。</td></tr>
+    <tr><td>式評価の文字数</td><td>131,072 文字</td><td><code>concat()</code>／<code>base64()</code>／<code>string()</code> に適用（S-02）。</td></tr>
+    <tr><td>要求 URL の文字数</td><td>16,384 文字</td><td>（S-02）</td></tr>
+    <tr><td>再試行（既定）</td><td>Low：最大 2 回（約 10 分まで指数増加）／Medium・High：最大 12 回（約 1 時間まで）</td><td>（S-02）</td></tr>
+    <tr><td>再試行（設定上限）</td><td>回数 90／最大遅延 1 日／最小遅延 5 秒</td><td>（S-02）</td></tr>
+  </tbody>
+</table>
+
+<h3>6.8 カスタムコネクタ</h3>
+<p>1 ユーザーあたり 50 個まで作成でき、1 接続あたり 500 要求/分。カスタムコネクタを使うフローの実行にはプレミアムまたはトライアルライセンスが必要（S-02）。</p>
+
+<p class="tag">対応パラメータ区分：<code>FLW-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch7">7. Power Automate（デスクトップフロー／RPA）</h2>
+
+<h3>7.1 実行モデル</h3>
+<ul>
+  <li>デスクトップフローの実行は<strong>Power Platform 要求（PPR）を消費しない</strong>（S-01）。</li>
+  <li>マシンへの接続は直接接続方式が標準。デスクトップフロー用のゲートウェイは中国リージョンを除き非推奨（deprecated）（S-16）。</li>
+  <li>Windows Server 2016／2019／2022 では複数ユーザーの同時サインインを利用して複数のデスクトップフローを同時実行できる。<strong>同一ユーザーによる並列実行は非サポート</strong>で、3 セッション以上の並列には RDS（リモートデスクトップサービス）ライセンスが必要（S-16）。</li>
+  <li>マシン実行キューは FIFO。全マシンが最大同時セッション数に達している場合、キューは空きが出るまでブロックされる（S-16）。</li>
+  <li>デスクトップフロー実行に必要な通信先として <code>*.servicebus.windows.net</code>（またはリージョン別の名前空間エンドポイント）の許可が必要（S-02）。</li>
+</ul>
+
+<h3>7.2 ライセンスと Bot の対応</h3>
+<table class="tbl">
+  <thead><tr><th style="width:230px">ライセンス</th><th style="width:150px">割当先</th><th>Bot／エンタイトルメント</th></tr></thead>
+  <tbody>
+    <tr><td>Power Automate Premium（ユーザー）</td><td>ユーザー</td><td>有人 Bot 1／日次 40,000 アクション／AI Builder 5,000 クレジット/月／Dataverse DB 250 MB・ファイル 2 GB／プロセスマイニング 50 MB（テナント上限 100 GB）（S-33）</td></tr>
+    <tr><td>Power Automate Process（容量）</td><td>クラウドフロー または マシン</td><td>無人 Bot 1／日次 250,000 アクション／<strong>単一クラウドフローに最大 10 ライセンスまでスタック可能（各 +250,000）</strong>／フローグループに割り当てると最大 25 フローで 250,000 を共有（スタック不可）（S-33）</td></tr>
+    <tr><td>Power Automate Hosted Process（容量）</td><td>ホステッドマシン／ホステッドマシングループ／クラウドフロー／マシン</td><td>ホステッド Bot 1。Process の上位互換（ただし上位互換の適用はロールアウト中）（S-33）</td></tr>
+    <tr><td>Power Automate トライアル</td><td>ユーザー（90 日）</td><td>Premium 相当（AI Builder クレジットとストレージを除く）＋無人実行が可能（S-33）</td></tr>
+    <tr><td>Power Automate Free</td><td>ユーザー</td><td>標準コネクタのみ。クラウドフロー作成・実行（共有なし）とローカルでの有人デスクトップフロー（S-33）</td></tr>
+  </tbody>
+</table>
+<p>Process ライセンスをマシンに割り当てる場合でも、そのマシンの登録は Power Automate Premium ユーザーが行う必要がある。クラウドフローからデスクトップフローを起動する際、使用する接続のユーザーにはデスクトップフロー権限を持つユーザーライセンスが必要（S-33）。</p>
+
+<p class="tag">対応パラメータ区分：<code>RPA-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch8">8. Power Pages</h2>
+
+<h3>8.1 構成</h3>
+<p>Power Pages は Dataverse をデータストアとする外部公開向け Web サイト基盤であり、サイトは環境に属する。CDN と WAF（Web アプリケーションファイアウォール）はライセンスに含まれ、追加購入は不要（S-18）。</p>
+
+<h3>8.2 動作要件</h3>
+<ul>
+  <li>閲覧ブラウザ：Chrome／Edge／Firefox は最新 3 メジャーリリース、Safari 13 以降。OS は Windows 10 以降、macOS 10.13 以降、iOS 13 以降、Android 10 以降（S-13）。</li>
+  <li>デザインスタジオ：Chrome 最新版（Windows 7 SP1／8.1／10／11、macOS）または Edge 最新版（Windows 10／11）（S-13）。</li>
+  <li>プロキシ配下での実行は非サポート（S-13）。</li>
+  <li>既定ドメインは <code>*.powerappsportals.com</code>。メーカースタジオのライブプレビューには <code>*.powerappsmtportals.com</code> の疎通が必要（S-13）。</li>
+</ul>
+
+<h3>8.3 ライセンス計上モデル</h3>
+<table class="tbl">
+  <thead><tr><th style="width:230px">区分</th><th style="width:160px">パック単位</th><th>計上ルール</th></tr></thead>
+  <tbody>
+    <tr><td>認証ユーザー／サイト／月</td><td>100 ユーザー / パック</td><td>月内にそのサイトへ認証アクセスしたユニークユーザー数。Power Apps Premium／Dynamics 365 Enterprise ライセンス保有者は計上対象外（同一テナントで Entra ID の標準プロバイダーを使用する場合）（S-18）。</td></tr>
+    <tr><td>匿名ユーザー／サイト／月</td><td>500 ユーザー / パック</td><td>ブラウザ Cookie の匿名 ID によるユニーク判定。<strong>サインイン・登録・招待・外部認証コールバックの各ページは計上対象外</strong>。ボット・クローラーも対象外。同日中に認証した場合は認証ユーザーとしてのみ計上（S-18）。</td></tr>
+  </tbody>
+</table>
+<p>可用性監視を行う場合、<code>/_services/about</code> を対象にすると匿名ユーザーとして計上されない（S-18）。</p>
+
+<h3>8.4 Power Pages に含まれる Dataverse 容量</h3>
+<table class="tbl">
+  <thead><tr><th style="width:250px">容量種別</th><th style="width:230px">テナント既定</th><th style="width:220px">パックあたり DB</th><th>パックあたり File</th></tr></thead>
+  <tbody>
+    <tr><td>認証ユーザープラン</td><td>5 GB</td><td>2 GB</td><td>16 GB</td></tr>
+    <tr><td>匿名ユーザープラン</td><td>5 GB</td><td>500 MB</td><td>4 GB</td></tr>
+  </tbody>
+</table>
+<p>出典：S-18。なお、レガシの Power Apps portals ログイン（有償）には <strong>200 要求/24 時間</strong>の PPR が割り当てられる（S-01）。</p>
+
+<p class="tag">対応パラメータ区分：<code>PGS-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch9">9. Microsoft Copilot Studio</h2>
+
+<h3>9.1 クォータ（流量制限）</h3>
+<table class="tbl">
+  <thead><tr><th style="width:330px">対象</th><th style="width:230px">クォータ</th><th>条件</th></tr></thead>
+  <tbody>
+    <tr><td>エージェントへのメッセージ</td><td>8,000 RPM / Dataverse 環境</td><td>ユーザーおよび統合（Bot Framework スキル等）からの全メッセージ（S-12）。</td></tr>
+    <tr><td rowspan="6">生成AI系メッセージ<br>（生成オーケストレーション、エージェントアクション、AI ツール、エージェントフロー、生成回答）</td><td>50 RPM / 1,000 RPH</td><td>プリペイドメッセージパック 1〜10</td></tr>
+    <tr><td>80 RPM / 1,600 RPH</td><td>11〜50 パック</td></tr>
+    <tr><td>100 RPM / 2,000 RPH</td><td>51〜150 パック</td></tr>
+    <tr><td>+1 RPM / +20 RPH</td><td>150 パック超は 10 パックごとに加算</td></tr>
+    <tr><td>10 RPM / 200 RPH</td><td>試用・開発者環境</td></tr>
+    <tr><td>100 RPM / 2,000 RPH</td><td>従量課金環境、Microsoft 365 Copilot ユーザー</td></tr>
+  </tbody>
+</table>
+<p>クォータ到達時、利用者にはメッセージ送信失敗が表示される（S-12）。</p>
+
+<h3>9.2 作成上の上限（Web アプリ）</h3>
+<table class="tbl">
+  <thead><tr><th style="width:330px">項目</th><th style="width:230px">上限</th><th>備考</th></tr></thead>
+  <tbody>
+    <tr><td>ナレッジソース／エージェント</td><td>500（全種類合計）</td><td>（S-12）</td></tr>
+    <tr><td>Copilot エージェントの指示</td><td>8,000 文字</td><td>（S-12）</td></tr>
+    <tr><td>コネクタペイロード</td><td>5 MB（GCC は 450 KB）</td><td>（S-12）</td></tr>
+    <tr><td>ファイルアップロード（サイズ／数）</td><td>512 MB／500 ファイル</td><td>Microsoft 365 Copilot ライセンス＋テナントグラフグラウンディング有効時は SharePoint で 200 MB まで検索品質が向上（S-12）。</td></tr>
+    <tr><td>スキル</td><td>100／エージェント</td><td>（S-12）</td></tr>
+    <tr><td>トピック</td><td>1,000／エージェント（Dataverse 環境）</td><td>Dataverse for Teams 環境では 250（S-12）。</td></tr>
+    <tr><td>トリガーフレーズ</td><td>200／トピック</td><td>（S-12）</td></tr>
+    <tr><td>エージェント（Teams アプリ）</td><td>50／チーム</td><td>（S-12）</td></tr>
+  </tbody>
+</table>
+
+<h3>9.3 ナレッジソース別の上限</h3>
+<table class="tbl">
+  <thead><tr><th style="width:180px">ソース</th><th>上限・仕様</th></tr></thead>
+  <tbody>
+    <tr><td>SharePoint（統合型）</td><td>生成オーケストレーション使用時は<strong>サイト URL 最大 25</strong>。モダンページのみ対応（SPFx コンポーネントを含むページは不可）、クラシック ASPX は回答生成に使われない。対応ファイル：DOC/DOCX、PPT/PPTX、PDF。Microsoft 365 Copilot ライセンスがない場合、生成回答に使えるのは<strong>7 MB 未満のファイル</strong>のみ（S-12）。</td></tr>
+    <tr><td>SharePoint リスト</td><td>クエリは<strong>先頭 2,048 行</strong>のみ返す。リストは最大 15、全 15 リスト合計 35,000 行かつ総計 120,000 行以内。1 セッションで選択できるリストは 15 まで。既定ビューに 12 を超えるルックアップ列があるリストは非サポート。添付ファイル列は索引・推論対象外（S-12）。</td></tr>
+    <tr><td>OneDrive／SharePoint（アップロード型）</td><td>1 ソースあたり 1,000 ファイル・50 フォルダー・サブフォルダー 10 階層。ファイル 512 MB。同期頻度 4〜6 時間。対応：doc/docx/xls/xlsx/ppt/pptx/pdf。機密ラベル「社外秘」「極秘」やパスワード保護文書は索引不可（S-12）。</td></tr>
+    <tr><td>Dataverse</td><td>1 エージェントあたり<strong>2 ソース</strong>、1 ナレッジソースあたり<strong>15 テーブル</strong>。標準テーブル／活動テーブルが対象。同義語名 100 文字・説明 1,000 文字、用語集名 100 文字・説明 1,000 文字（S-12）。</td></tr>
+    <tr><td>Salesforce／Confluence／ServiceNow／Zendesk</td><td>記事数・サイズの上限なし。同期頻度 4〜6 時間（S-12）。</td></tr>
+  </tbody>
+</table>
+<div class="warn"><p>非構造化データのナレッジソースは<strong>ALM（ソリューション移送）非対応</strong>。エージェントをインポートしてもナレッジソースの自動処理は行われない（S-12）。</p></div>
+
+<h3>9.4 サブスクリプションと要求数</h3>
+<ul>
+  <li>Copilot Studio 標準サブスクリプション：PPR <strong>250,000 / 24 時間</strong>（S-01／S-12）。</li>
+  <li>Microsoft 365 サブスクリプションに含まれる Teams 版：チャットセッションはテナント月次無制限だが、<strong>ユーザーあたり 24 時間で 10 セッション</strong>のサービス制限が適用される。PPR は 6,000 / 24 時間（S-12）。</li>
+  <li>Omnichannel（ACS チャネル）経由でのチャネルデータのメッセージサイズ上限は 28 KB。超過すると <code>MessageSizeExceeded</code> で変数が引き継がれない（S-12）。</li>
+</ul>
+
+<h3>9.5 課金レート（Copilot Credits）</h3>
+<table class="tbl">
+  <thead><tr><th style="width:400px">機能</th><th style="width:190px">課金レート</th><th>M365 Copilot ライセンスユーザー</th></tr></thead>
+  <tbody>
+    <tr><td>クラシック回答</td><td>1 クレジット</td><td>課金なし</td></tr>
+    <tr><td>生成回答</td><td>2 クレジット</td><td>課金なし</td></tr>
+    <tr><td>エージェントアクション（CUA を含む）</td><td>5 クレジット</td><td>課金なし（CUA は M365 Copilot USL 対象外）</td></tr>
+    <tr><td>テナントグラフグラウンディング</td><td>10 クレジット</td><td>課金なし</td></tr>
+    <tr><td>エージェントフローアクション（100 アクションあたり）</td><td>13 クレジット</td><td>「エージェントがフローを呼び出したとき」トリガーのみ課金なし</td></tr>
+    <tr><td>テキスト・生成AI ツール（基本）</td><td>10 応答あたり 1 クレジット（1K トークンあたり 0.1）</td><td>課金なし</td></tr>
+    <tr><td>テキスト・生成AI ツール（標準）</td><td>10 応答あたり 15 クレジット（1K トークンあたり 1.5）</td><td>課金なし</td></tr>
+    <tr><td>テキスト・生成AI ツール（プレミアム）</td><td>10 応答あたり 100 クレジット（1K トークンあたり 10）</td><td>課金なし</td></tr>
+    <tr><td>コンテンツ処理ツール（1 ページ）</td><td>8 クレジット</td><td>課金なし</td></tr>
+    <tr><td>音声（クラシック／GenAI／プレミアム GenAI）</td><td>1 分あたり 10／35／75 クレジット</td><td>コアのエージェント動作を包含</td></tr>
+  </tbody>
+</table>
+<p>推論（reasoning）モデル利用時は「機能レート＋テキスト・生成AI ツール（プレミアム）の 1,000 トークンあたり 10 クレジット」の合算課金となる（S-32）。</p>
+
+<div class="warn"><p><strong>超過強制（enforcement）：</strong>テナントがプリペイド容量の <strong>125 %</strong> に達すると、カスタムエージェントが無効化される（進行中の会話は中断されないが、以降の呼び出しは拒否される）。エージェントフローについては容量枯渇時点で<strong>新規実行のみブロック</strong>され、親エージェントの非フロー応答は継続する。管理センターでエージェント単位の月次上限と通知／ハードストップを設定できる（S-32／S-30）。</p></div>
+
+<p class="tag">対応パラメータ区分：<code>CPS-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch10">10. AI Builder と生成AI課金</h2>
+
+<h3>10.1 クレジットの供給源</h3>
+<table class="tbl">
+  <thead><tr><th style="width:330px">ライセンス</th><th style="width:170px">AI Builder クレジット</th><th>条件</th></tr></thead>
+  <tbody>
+    <tr><td>AI Builder アドオン（T1／T2／T3）</td><td>1,000,000</td><td>制限なし</td></tr>
+    <tr><td>Power Apps Premium</td><td>500</td><td>テナント上限 1,000,000</td></tr>
+    <tr><td>Power Apps per app</td><td>250</td><td>2022年11月より前に購入した per app には含まれない</td></tr>
+    <tr><td>Power Automate Premium／Process／Hosted RPA／Unattended RPA</td><td>各 5,000</td><td>テナント上限 1,000,000</td></tr>
+    <tr><td>Dynamics 365 F&amp;O</td><td>20,000</td><td>テナント上限 20,000</td></tr>
+    <tr><td>Power Apps for Cloud for Sustainability USL Plus</td><td>25,000</td><td>—</td></tr>
+  </tbody>
+</table>
+
+<div class="warn"><p><strong>期限に関する確定事項（S-21）：</strong></p>
+<ul style="margin-bottom:0">
+  <li>ライセンスに同梱（seeded）された AI Builder クレジットは <strong>2026年11月1日に削除</strong>される。以降は AI Builder アドオン由来のクレジットのみが有効。</li>
+  <li><strong>新規顧客は AI Builder 容量アドオンを購入できない</strong>（Copilot Credits の購入が必要）。既存顧客の更新・追加購入は 2026年11月1日まで。</li>
+</ul></div>
+
+<h3>10.2 消費と割当</h3>
+<ul>
+  <li>クレジットは既定でテナント（未割当プール）に置かれ、環境へ割り当てることで予約できる。<strong>環境にクレジットを割り当てると、その環境は割当分のみを消費し、枯渇時にテナントプールへ自動切替されない</strong>（S-21）。</li>
+  <li>テナント設定「未割当の AI Builder クレジットの使用を許可する」を解除すると、割当済み環境のみで AI Builder が利用可能になる（S-21）。</li>
+  <li>消費は毎月 1 日起点で集計され、<strong>未使用分は翌月に繰り越されない</strong>。超過（overage）は課金されないが、機能がブロックされる（<code>EntitlementNotAvailable</code>／<code>QuotaExceeded</code>）。Copilot Credits があればそちらへ切り替わる（S-21）。</li>
+  <li>モデルの学習、AI Models／プロンプトビルダーでのテストは<strong>クレジットを消費しない</strong>（ただしプロンプトはプレビュー中でも常に消費）（S-21）。</li>
+  <li>アプリ内のフローに AI Builder アクションを追加すると<strong>そのアプリはプレミアムアプリ扱い</strong>になる（フロー自体はプレミアムフローにならない）（S-21）。</li>
+</ul>
+
+<p class="tag">対応パラメータ区分：<code>AIB-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch11">11. コネクタとデータ接続</h2>
+
+<h3>11.1 コネクタの種別</h3>
+<table class="tbl">
+  <thead><tr><th style="width:190px">種別</th><th>説明とデータポリシー上の扱い</th></tr></thead>
+  <tbody>
+    <tr><td>認定コネクタ</td><td>Microsoft が検証・認定した REST API ラッパ。データポリシーで分類・ブロック可能（一部はブロック不可）（S-14）。</td></tr>
+    <tr><td>カスタムコネクタ</td><td>利用者が定義。データポリシーでは専用ステップで対象選択する。1 ユーザー 50 個、500 要求/分/接続（S-02／S-15）。</td></tr>
+    <tr><td>仮想コネクタ</td><td>REST API を持たず、機能の ON/OFF を表現するための擬似コネクタ（主に Copilot Studio 用）。<strong>高度なコネクタポリシー（ACP）は仮想コネクタを未サポートで、今後も対応しない</strong>（S-14）。</td></tr>
+    <tr><td>MCP コネクタ</td><td>Model Context Protocol 対応エンドポイント（ツール）を公開するコネクタ。ACP で MCP サーバー単位の制御が可能（S-14）。</td></tr>
+  </tbody>
+</table>
+
+<h3>11.2 接続（Connection）</h3>
+<p>メーカーがコネクタを初めて使用する際に認証を行い、<strong>保存された資格情報が「接続」として環境内に格納</strong>される。データポリシーでコネクタ全体がブロックされると、対応する接続は「無効（disabled）」状態に設定される（S-14）。</p>
+
+<h3>11.3 代表的コネクタのスロットリング</h3>
+<table class="tbl">
+  <thead><tr><th style="width:250px">コネクタ</th><th style="width:250px">API 呼び出し／接続</th><th>その他の制限</th></tr></thead>
+  <tbody>
+    <tr><td>SharePoint</td><td>600 回 / 60 秒</td><td>帯域：60,000 ミリ秒あたり 1,000 MB（S-24）</td></tr>
+    <tr><td>Office 365 Outlook</td><td>300 回 / 60 秒</td><td>メール本文 49 MB、「メールの送信」は接続あたり 5 分で計 500 MB、全アクション計 2,000 MB / 5 分、同時転送 300 MB、同時処理要求 70、オプション／承認メールの選択肢 100（S-26）</td></tr>
+    <tr><td>SQL Server</td><td>100 回 / 10 秒</td><td>（S-27）</td></tr>
+    <tr><td>Microsoft Dataverse</td><td>6,000 回 / 300 秒</td><td>「行の一覧」既定 <code>$top</code> は 5,000（「選択した環境から行を一覧」は既定 2,000、ページング有効化で増加）（S-28）</td></tr>
+  </tbody>
+</table>
+<div class="note"><p>個々のコネクタの制限は Power Automate 側の制限より先に到達することが多い。設計時は<strong>必ず対象コネクタのリファレンスで「General Limits」「Throttling Limits」を確認</strong>する（S-02）。</p></div>
+
+<h3>11.4 オンプレミスデータゲートウェイ</h3>
+<p>書き込み操作（挿入・更新）はゲートウェイ経由で可能だが、ペイロードサイズに制限がある。<strong>インドリージョンではオンプレミスデータゲートウェイを利用できない</strong>（S-02／S-34）。</p>
+
+<p class="tag">対応パラメータ区分：<code>CON-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch12">12. ガバナンスとセキュリティ</h2>
+
+<h3>12.1 データポリシー（DLP）</h3>
+<table class="tbl">
+  <thead><tr><th style="width:200px">グループ</th><th>意味</th></tr></thead>
+  <tbody>
+    <tr><td>ビジネス</td><td>機微データ用。他グループのコネクタとデータ共有不可。</td></tr>
+    <tr><td>非ビジネス（既定）</td><td>非機微データ用。未分類のコネクタは既定でここに入る。</td></tr>
+    <tr><td>ブロック</td><td>当該ポリシー適用範囲で使用不可。<strong>ブロック不可コネクタは非ビジネスに置かれる</strong>。</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>ポリシー作成手順：①名前 → ②コネクタ分類 → ③スコープ定義 → ④環境選択 → ⑤レビュー（S-15）。</li>
+  <li>スコープはテナントレベル（全環境／特定環境を追加／特定環境を除外）と環境レベル（単一環境）。<strong>環境レベルのポリシーはテナントレベルのポリシーを上書きできない</strong>。環境管理者はテナント管理者が作成したポリシーを編集・削除できない（S-15）。</li>
+  <li>新規コネクタの既定グループは「Set default group」で設定する。ブロックを既定にしても、<strong>ブロック不可コネクタは設計上ブロックされず非ビジネスに分類</strong>される（S-15）。</li>
+  <li>ポリシーは「設計時」と「実行時」の双方に作用する。違反するアプリ・フロー・エージェントは<strong>停止（suspended／quarantine）状態</strong>となり、コネクタ全体がブロックされた場合は接続が無効化される（S-14）。</li>
+  <li>反映レイテンシは通常 1 時間以内、最悪ケースで<strong>24 時間</strong>（S-14）。</li>
+</ul>
+
+<h3>12.2 マネージド環境</h3>
+<p>マネージド環境は、スタンドアロンの Power Apps／Power Automate／Copilot Studio／Power Pages／Dynamics 365 ライセンスにエンタイトルメントとして含まれる。<strong>Developer Plan では、ユーザーが自身の資産を実行する際のマネージド環境権は含まれない</strong>（S-17）。主な機能は次のとおり（S-17）。</p>
+<ul>
+  <li>環境グループ／共有制限／週次利用状況インサイト／データポリシー</li>
+  <li>Power Platform のパイプライン／メーカー向けウェルカムコンテンツ／ソリューションチェッカー（強制）</li>
+  <li>IP ファイアウォール／IP Cookie バインディング／顧客管理キー（CMK）／ロックボックス</li>
+  <li>拡張バックアップ（最大 28 日）／デスクトップフローのデータポリシー</li>
+  <li>Azure Application Insights へのデータエクスポート／カタログ管理／既定環境ルーティング</li>
+  <li>Power Platform の仮想ネットワーク（VNet）サポート／個別アプリへの条件付きアクセス／環境内で許可するアプリの制御／マスキングルール</li>
+</ul>
+
+<h3>12.3 環境グループ</h3>
+<ul>
+  <li><strong>マネージド環境のみ</strong>が所属できる。1 環境は 1 グループのみに所属し、グループの入れ子・重複は不可（S-36）。</li>
+  <li>グループで「ルール」を発行すると、対象設定は各環境で<strong>読み取り専用にロック</strong>され、環境管理者は変更できない。環境単位の例外は現時点で非サポート（S-36）。</li>
+  <li>環境をグループから外すと、最後に適用された構成を保持したままロックが解除される（S-36）。</li>
+  <li>既知の制限：共有制限、メーカーウェルカムコンテンツ、ソリューションチェッカー、利用状況インサイト、バックアップ保持、生成AI 設定については、<strong>グループ追加時に環境側の既存設定が上書き／リセット</strong>される（S-36）。</li>
+  <li>既定環境ルーティングと組み合わせると、新規メーカーの個人開発者環境を自動的に指定グループ配下に作成できる（S-36）。</li>
+</ul>
+
+<h3>12.4 その他のセキュリティ機能</h3>
+<p>顧客管理キー（CMK）適用環境どうしのみバックアップ／復元が可能、VNet 対応環境は同一エンタープライズポリシーが必要、といった制約が環境ライフサイクル操作に影響する（S-11）。監査保持期間の設定は、<strong>顧客管理キーで暗号化された環境では利用できない</strong>（S-37）。</p>
+
+<p class="tag">対応パラメータ区分：<code>GOV-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch13">13. ALM（ソリューション管理）</h2>
+
+<h3>13.1 基本構造</h3>
+<ul>
+  <li>ソリューションは ALM の実装機構であり、テーブル・列・キャンバス／モデル駆動アプリ・フロー・エージェント・グラフ・プラグインなどの<strong>コンポーネント</strong>を環境間でエクスポート／インポートする（S-25）。</li>
+  <li>ALM に参加する<strong>すべての環境に Dataverse データベースが必要</strong>（S-25）。</li>
+  <li>ソリューションとパイプラインの実体は Dataverse に格納される。ソースコード管理（Git 等）を信頼できる唯一の情報源とし、Azure DevOps 等の CI/CD と組み合わせることが推奨される（S-25）。</li>
+</ul>
+
+<h3>13.2 運用上の留意点</h3>
+<ul>
+  <li>BPF を含むソリューションでは、<strong>BPF テーブルを手動でソリューションへ追加</strong>しないとパッケージに含まれない（S-35）。</li>
+  <li>復元後のターゲット環境では、ソリューション内のフローは削除・再作成され無効化状態になる。ソリューション外のフローは残る。接続参照は再設定、カスタムコネクタは削除・再インストールの確認が必要（S-11）。</li>
+  <li>Copilot Studio の非構造化ナレッジソースは ALM 非対応（S-12）。</li>
+  <li>ソリューションインポート時に列が増えて行サイズ 8,060 バイトを超えると、<code>Maximum row size exceeds</code> エラーでインポートが失敗する。回避策は列の削減のみ（S-31）。</li>
+</ul>
+
+<p class="tag">対応パラメータ区分：<code>ALM-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch14">14. ライセンスと容量（要求数・ストレージ）</h2>
+
+<h3>14.1 Power Platform 要求（PPR）の定義</h3>
+<table class="tbl">
+  <thead><tr><th style="width:200px">製品</th><th>要求としてカウントされる操作</th></tr></thead>
+  <tbody>
+    <tr><td>Power Apps</td><td>コネクタおよび Dataverse への全 API 要求</td></tr>
+    <tr><td>Power Automate</td><td>コネクタへの全 API 要求、プロセスアドバイザー解析、HTTP アクション、変数初期化や Compose などの組み込みアクションを含む全アクション。<strong>成功・失敗いずれもカウントされ、再試行とページングもカウントされる</strong></td></tr>
+    <tr><td>Copilot Studio</td><td>エージェントから起動された Power Automate フローへの API 要求</td></tr>
+    <tr><td>Dataverse</td><td>CRUD・割当・共有の全操作（プラグイン、クラシックワークフロー、カスタムコントロール由来を含む）。サインイン／サインアウト／システムメタデータ操作など少数の内部操作は除外</td></tr>
+  </tbody>
+</table>
+<p>出典：S-01。</p>
+
+<h3>14.2 ライセンス別 PPR（24 時間）</h3>
+<table class="tbl">
+  <thead><tr><th style="width:520px">区分</th><th>1 有償ライセンスあたり要求数 / 24 時間</th></tr></thead>
+  <tbody>
+    <tr><td>Power Platform 有償ユーザー（per app・per flow・Copilot Studio を除く）および Dynamics 365（Team Member を除く）</td><td>40,000</td></tr>
+    <tr><td>Power Apps 従量課金、Power Apps per app、Power Platform アクセス付き Microsoft 365 アプリ、Dynamics 365 Team Member</td><td>6,000</td></tr>
+    <tr><td>Power Automate per flow プラン、Copilot Studio 基本オファー／アドオンパック</td><td>250,000</td></tr>
+    <tr><td>有償 Power Apps Portals ログイン</td><td>200</td></tr>
+  </tbody>
+</table>
+<ul>
+  <li>複数ライセンス保有時は<strong>合算</strong>される（例：D365 Customer Service Enterprise + Power Apps per user = 80,000）。ただし Dynamics 365 の base + attach モデルでは<strong>base ライセンスの枠のみ</strong>（S-01）。</li>
+  <li>非ライセンス ID（アプリケーションユーザー、非対話ユーザー、管理ユーザー、SYSTEM）はテナント単位のプールを共有する。D365 Enterprise／Professional では基本 500,000 + USL あたり 5,000（上限 10,000,000）、Power Apps／Power Automate は各 25,000（積み上げなし）。複数種別がある場合は<strong>大きい方のプールが適用</strong>される（S-01）。</li>
+  <li>容量アドオン 1 個につき 24 時間あたり +50,000。<strong>移行期間中はユーザーやフローへの割当ができない</strong>（S-01）。</li>
+  <li>要求数は<strong>繰り越されない</strong>（日次・月次とも）（S-01）。</li>
+  <li>インスタントフロー（オンデマンド）は<strong>起動したアカウント</strong>の制限、自動・スケジュールフローは<strong>所有者</strong>の制限を使用する（S-01）。</li>
+</ul>
+
+<h3>14.3 Dataverse 容量のアクルーアル（ライセンスあたり加算）</h3>
+<table class="tbl">
+  <thead><tr><th style="width:260px">ライセンス</th><th style="width:160px">データベース</th><th style="width:160px">ファイル</th><th>ログ</th></tr></thead>
+  <tbody>
+    <tr><td>Power Apps per app</td><td>+50 MB</td><td>+400 MB</td><td>+0</td></tr>
+    <tr><td>Power Apps per user（Premium）</td><td>+250 MB</td><td>+2 GB</td><td>+0</td></tr>
+    <tr><td>Power Automate per user（Premium）</td><td>+250 MB</td><td>+2 GB</td><td>+0</td></tr>
+    <tr><td>Power Automate per flow（Process）</td><td>+50 MB</td><td>+200 MB</td><td>+0</td></tr>
+    <tr><td>Process Mining 容量パック</td><td>+2 GB / パック</td><td>+1 TB / パック</td><td>—</td></tr>
+  </tbody>
+</table>
+<p>出典：S-18／S-33。Team Member ライセンスにはユーザーあたりの容量権が含まれない（S-07）。</p>
+
+<h3>14.4 参考価格（米ドル建て・定価）</h3>
+<table class="tbl">
+  <thead><tr><th style="width:360px">SKU</th><th>価格</th></tr></thead>
+  <tbody>
+    <tr><td>Power Apps Premium</td><td>$20 / ユーザー / 月（新規 2,000 ライセンス以上で $12）</td></tr>
+    <tr><td>Power Apps per app</td><td>$5 / ユーザー / アプリ / 月（スタック可）</td></tr>
+    <tr><td>Power Automate Premium</td><td>$15 / ユーザー / 月</td></tr>
+    <tr><td>Power Automate Process Mining</td><td>$5,000 / 100 GB / 月</td></tr>
+    <tr><td>Power Pages 認証ユーザー（100 ユーザー / パック）</td><td>Tier1 $200 ／ Tier2（100 パック〜）$75 ／ Tier3（1,000 パック〜）$50</td></tr>
+    <tr><td>Power Pages 匿名ユーザー（500 ユーザー / パック）</td><td>Tier1 $75 ／ Tier2（20 パック〜）$37.50 ／ Tier3（200 パック〜）$25</td></tr>
+    <tr><td>Dataverse データベース容量</td><td>$40 / GB / 月</td></tr>
+    <tr><td>Dataverse ファイル容量</td><td>$2 / GB / 月</td></tr>
+    <tr><td>Dataverse ログ容量</td><td>$10 / GB / 月</td></tr>
+  </tbody>
+</table>
+<p>出典：S-18。日本円価格は本調査の参照範囲に含まれないため記載しない。</p>
+
+<div class="warn"><p><strong>販売終了に関する確定事項：</strong>Power Apps per app SKU は <strong>2026年1月2日</strong>以降、一部の購買チャネルで新規顧客に提供されない。既存顧客・CSP での提供可否はチャネルにより異なる（S-19）。</p></div>
+
+<h3>14.5 Dataverse for Teams の容量</h3>
+<table class="tbl">
+  <thead><tr><th style="width:360px">単位</th><th>サービス制限</th></tr></thead>
+  <tbody>
+    <tr><td>Dataverse for Teams 環境数</td><td>5 環境 + 対象 Microsoft 365 ライセンス 20 につき 1 環境（200,000 席超は Microsoft 担当へ照会）</td></tr>
+    <tr><td>環境あたり容量</td><td>2 GB（データベース＋ファイル合算、一部はシステム予約）。拡張不可</td></tr>
+    <tr><td>テナントあたり最大</td><td>環境数 × 2 GB（上限 19.5 TB）</td></tr>
+    <tr><td>格納行数の目安</td><td>約 1,000,000 行（2 GB のリレーショナル格納として運用）</td></tr>
+  </tbody>
+</table>
+<p>環境容量 80 % でメーカーに通知、100 % で新規アプリ・エージェント・フロー・テーブルの作成／インストールが不可（既存は動作継続）。テナント上限 100 % で新規 Dataverse for Teams 環境の作成も不可となる（S-18／S-20）。</p>
+
+<h3>14.6 Power BI（境界情報）</h3>
+<p>Power BI は Power Platform の構成製品だが、容量・ライセンスは Fabric／Power BI 側の体系に従う。本調査で確認した範囲では、セマンティックモデル（データセット）のインメモリサイズ既定上限は <strong>1 GB</strong>、「大規模セマンティックモデルストレージ形式」を有効化すると Fabric 容量サイズまたは容量管理者が設定した最大サイズまで拡張できる（10 GB を超えるには本設定が必須）。Power BI Desktop からのアップロードサイズは 10 GB のまま（S-39）。それ以外の Power BI パラメータは本書の対象外とする。</p>
+
+<p class="tag">対応パラメータ区分：<code>LIC-*</code>／<code>BI-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch15">15. 監査・監視・運用</h2>
+
+<h3>15.1 Dataverse 監査</h3>
+<ul>
+  <li>監査は<strong>環境・テーブル・列</strong>の 3 階層で設定する。環境レベルを有効にしないと、テーブル／列の設定は機能しない（S-37）。</li>
+  <li>監査ログは<strong>ログ容量</strong>に格納される（データベース容量ではない）。そのため監査履歴タブへの反映に遅延が生じる場合がある（S-37）。</li>
+  <li>保持期間の既定は <strong>Forever（無期限）</strong>。カスタム設定時の最大は <strong>24,855 日</strong>。<strong>保持期間の変更は既存レコードに遡及しない</strong>（各ログは作成時点の保持期間が刻印される）（S-37）。</li>
+  <li>監査対象外：テーブル／列の定義変更、認証、取得（Retrieve）操作、エクスポート操作。取得・エクスポートの記録には Dataverse／モデル駆動アプリのアクティビティログ（Microsoft Purview）を使用する（S-37）。</li>
+  <li>監査できないテーブルが存在する（ActivityPointer、Annotation、Calendar、Workflow など）（S-37）。</li>
+  <li>大きな属性値（Email.description、Annotation 等）は<strong>約 5 KB（約 5,000 文字）</strong>で切り詰められる（S-37）。</li>
+  <li>監査ログの削除は非同期バックグラウンドジョブで、処理レートは<strong>約 1 億件/日（約 400 万件/時）</strong>（S-37）。</li>
+  <li>監査ログのエクスポート機能は提供されない。Web API／SDK もしくは Azure Synapse Link for Dataverse を使用する（S-37）。</li>
+</ul>
+
+<h3>15.2 容量・要求数のレポート</h3>
+<ul>
+  <li>Power Platform 要求の利用状況レポートは管理センターの [ライセンス] → [容量アドオン] → [レポートのダウンロード] から取得する（ライセンスユーザー／非ライセンスユーザー／per flow ライセンスフローの 3 スコープ）（S-01）。</li>
+  <li>本レポートは<strong>プレビュー段階であり、現時点では Power Automate の API 要求のみが対象</strong>。Dataverse／Copilot Studio／Power Apps の要求は含まれない（S-01）。</li>
+  <li>プレビューレポートの既知の制限：per app ライセンス／per app 従量課金メーターのユーザーはエンタイトルメントが 0 と表示される（実際は 6,000）（S-01）。</li>
+  <li>アドオンレポートは生成後 30 日で期限切れとなる（S-07）。</li>
+  <li>強制（enforcement）は、レポートの一般提供開始から<strong>最低 6 か月後</strong>まで開始されない（S-01）。</li>
+</ul>
+
+<h3>15.3 Dataverse ストレージアドバイザー（プレビュー）</h3>
+<p>テーブル単位の消費を分析し、長期保持ポリシーへの移行や一括削除の推奨を管理センター上に提示する。推奨に従った場合、対象レコードは長期保持へ移動され、監査・コンプライアンス用途で参照可能な状態を維持しつつアクティブストレージを解放する（S-07）。</p>
+
+<p class="tag">対応パラメータ区分：<code>OPS-*</code></p>
+
+<!-- ============================================================ -->
+<h2 id="ch16">16. 制約事項・未確認事項</h2>
+
+<h3>16.1 本書の限界</h3>
+<ol>
+  <li>本書は<strong>公式ドキュメントの記載のみ</strong>に基づく。実機検証は行っていない。</li>
+  <li>Power Platform の制限値は予告なく変更される。Dataverse のサービス保護制限について公式文書は「これらの制限は変更される可能性があり、環境によって異なる場合がある。数値は既定値であり目安である」と明記している（S-03）。実装前に別冊の出典 URL で最新値を再確認すること。</li>
+  <li>価格は米ドル建ての定価であり、契約形態・チャネル・為替により実際の費用は異なる。</li>
+</ol>
+
+<h3>16.2 公式値が確認できなかった事項（記載を保留した項目）</h3>
+<table class="tbl">
+  <thead><tr><th style="width:280px">項目</th><th>状況</th></tr></thead>
+  <tbody>
+    <tr><td>プラグインの最大実行時間（秒数）</td><td>参照した公式ページ（S-23）には「短い時間のハード制限がある」との記述のみで、具体的な秒数の記載を確認できなかった。数値を用いる場合は開発者ガイドの該当ページで再確認が必要。</td></tr>
+    <tr><td>キャンバスアプリの最大サイズ・コントロール数・画面数・データソース数</td><td>公式の限界値ページ（S-04）に該当する数値の記載がない。設計指針としては性能ガイダンス側の推奨に従う。</td></tr>
+    <tr><td>モデル駆動アプリのフォーム／ビュー／コマンド数の上限</td><td>本調査の参照範囲で数値記載のある公式ページを確認できなかった。</td></tr>
+    <tr><td>テナントあたりの環境数上限</td><td>個数としての上限は公式に記載されておらず、実質的には<strong>利用可能な容量（1 環境あたり最低 1 GB）</strong>で規定される（S-07）。</td></tr>
+    <tr><td>DLP（データポリシー）の作成可能数上限</td><td>参照した公式ページ（S-14／S-15）に上限値の記載がない。</td></tr>
+    <tr><td>デスクトップフローの 1 マシンあたり最大同時実行数</td><td>公式ページ（S-16）は「サポートされる最大数まで自動スケールする」と記述し、具体的な数値を示していない。Windows Server の同時サインイン数と RDS ライセンスが実効上の制約となる。</td></tr>
+    <tr><td>Dataverse カスタムテーブル上限 3,000</td><td>出典（S-38）は<strong>アーカイブ済みのリリース計画</strong>であり、現行ドキュメントでの再掲を確認できていない。設計時は最新情報の再確認を推奨。</td></tr>
+    <tr><td>日本円建ての各 SKU 価格</td><td>本調査の参照範囲外。</td></tr>
+  </tbody>
+</table>
+
+<h3>16.3 時間軸として管理すべき確定事項</h3>
+<table class="tbl">
+  <thead><tr><th style="width:160px">時期</th><th style="width:330px">事象</th><th>影響</th></tr></thead>
+  <tbody>
+    <tr><td>2026-01-02</td><td>Power Apps per app SKU の新規販売終了（一部チャネル）</td><td>新規導入時のライセンス構成を Premium／従量課金で再設計する必要がある（S-19）。</td></tr>
+    <tr><td>2026-11-01</td><td>ライセンス同梱の AI Builder クレジットを削除</td><td>AI Builder 利用シナリオは AI Builder アドオンまたは Copilot Credits への移行が必要（S-21）。</td></tr>
+    <tr><td>2026-11-01</td><td>既存顧客の AI Builder 容量アドオン購入期限</td><td>以降は Copilot Credits のみ（新規顧客は既に購入不可）（S-21）。</td></tr>
+    <tr><td>移行期間終了後</td><td>Power Automate の PPR が公式上限へ切り替わる（レポート GA + 6 か月以降）</td><td>移行期間値（例：Medium 200,000/フロー）を前提に設計したフローが、公式値（40,000/ユーザー）で停止するリスク（S-01）。</td></tr>
+  </tbody>
+</table>
+
+<footer>
+  <p>Microsoft Power Platform 技術仕様書（PP-SPEC-2026-01 v1.0）／作成日 2026-09-19。<br>
+  数値・仕様の出典は<a href="03_source_list.html">別冊 出典一覧表</a>を参照。パラメータの一覧は<a href="02_parameter_sheet.html">第II編 パラメータシート</a>を参照。</p>
+</footer>
+
+</div>
+</body>
+</html>
