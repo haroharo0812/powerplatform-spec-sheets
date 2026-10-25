@@ -1,0 +1,1079 @@
+{
+ "system": "Power Platform 調査結果ビューア",
+ "doc": "システム仕様書",
+ "out": "../システム仕様書.pdf",
+ "subtitle": "埋め込みの調査結果データを表示・検索し、Microsoft Learn の出典ページと突き合わせる WinForms アプリの仕様",
+ "cover": [
+  [
+   "版数",
+   "第 1.0 版"
+  ],
+  [
+   "発行日",
+   "2026-10-25"
+  ],
+  [
+   "対象",
+   "Power Platform 調査結果ビューア 1.0.0 (PpSpecViewer.exe)"
+  ],
+  [
+   "動作環境",
+   "Windows 10/11・.NET 10・Microsoft Edge WebView2 ランタイム"
+  ]
+ ],
+ "chapters": [
+  {
+   "title": "システム概要",
+   "sections": [
+    {
+     "title": "目的と対象業務",
+     "blocks": [
+      {
+       "p": "Power Platform の調査結果 (技術仕様書 PP-SPEC-2026-01・パラメータシート PP-PARAM-2026-01・出典一覧 PP-SRC-2026-01、版数 1.0、参照日 2026-09-19) を 1 つの画面で確認・検索・絞り込みし、出典の Microsoft Learn ページが調査後に更新されたかを確かめる。"
+      }
+     ]
+    },
+    {
+     "title": "利用者・範囲・前提",
+     "blocks": [
+      {
+       "items": [
+        [
+         "利用者",
+         "Power Platform の設計・構築担当者。認証・権限の区別は無い。"
+        ],
+        [
+         "範囲",
+         "埋め込みデータの表示・絞り込み・横断検索・CSV 出力、関連文書を開く、Learn からの取得と突き合わせ (GUI と CLI)。"
+        ],
+        [
+         "対象外",
+         "調査結果 (HTML・Word・Excel) の作成・編集 (親フォルダーの build/ が行う)。取得した最新値でのデータの自動更新。データベースは使わない。"
+        ],
+        [
+         "前提",
+         "データは build/export_data.py が HTML 版から生成した spec-data.json であり、件数・ID の整合はテストで検証する。"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "システム構成",
+   "sections": [
+    {
+     "title": "構成図",
+     "blocks": [
+      {
+       "diagram": "<svg xmlns='http://www.w3.org/2000/svg' width='660' height='300' viewBox='0 -6 660 306' font-family='Yu Gothic UI' font-size='12'>\n<defs><marker id='a' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0,0 L8,4 L0,8 z' fill='#444'/></marker></defs>\n<rect x='10' y='20' width='160' height='90' rx='6' fill='#f6f3ec' stroke='#9a7b3f'/>\n<text x='90' y='42' text-anchor='middle' font-weight='bold'>HTML 版 (納品物)</text>\n<text x='90' y='62' text-anchor='middle'>01〜03_*.html</text>\n<text x='90' y='82' text-anchor='middle'>build/export_data.py</text>\n<text x='90' y='100' text-anchor='middle'>→ spec-data.json</text>\n<rect x='210' y='20' width='200' height='180' rx='6' fill='#eef6f1' stroke='#4f8a6e'/>\n<text x='310' y='42' text-anchor='middle' font-weight='bold'>PpSpecViewer.Core</text>\n<text x='310' y='66' text-anchor='middle'>SpecDataLoader / Models</text>\n<text x='310' y='86' text-anchor='middle'>ParameterQuery / CrossSearch</text>\n<text x='310' y='106' text-anchor='middle'>TextMatcher / HtmlComposer</text>\n<text x='310' y='126' text-anchor='middle'>CsvExporter</text>\n<text x='310' y='150' text-anchor='middle'>Learn/: Fetcher・PageParser・</text>\n<text x='310' y='168' text-anchor='middle'>TextDiff・ValueVerifier・</text>\n<text x='310' y='186' text-anchor='middle'>UpdateService・UpdateStore</text>\n<rect x='450' y='20' width='200' height='130' rx='6' fill='#eef3f9' stroke='#5b7aa5'/>\n<text x='550' y='42' text-anchor='middle' font-weight='bold'>PpSpecViewer.App (exe)</text>\n<text x='550' y='66' text-anchor='middle'>MainForm (6 タブ)</text>\n<text x='550' y='86' text-anchor='middle'>Views / Controls</text>\n<text x='550' y='106' text-anchor='middle'>埋め込み spec-data.json・app.ico</text>\n<text x='550' y='126' text-anchor='middle'>WebView2 (章本文)</text>\n<rect x='10' y='150' width='160' height='60' rx='6' fill='#fff' stroke='#888'/>\n<text x='90' y='175' text-anchor='middle'>Microsoft Learn</text>\n<text x='90' y='195' text-anchor='middle'>(出典 39 ページ・HTTPS)</text>\n<rect x='450' y='190' width='200' height='70' rx='6' fill='#fdf6e3' stroke='#b08a2e'/>\n<text x='550' y='212' text-anchor='middle'>%LOCALAPPDATA%\\PpSpecViewer</text>\n<text x='550' y='232' text-anchor='middle'>learn\\index.json・articles\\</text>\n<text x='550' y='250' text-anchor='middle'>WebView2\\</text>\n<polyline points='90,20 90,8 550,8 550,18' fill='none' stroke='#444' marker-end='url(#a)'/><text x='320' y='6' text-anchor='middle' font-size='10'>埋め込みリソース</text>\n<line x1='170' y1='180' x2='208' y2='170' stroke='#444' marker-end='url(#a)'/>\n<line x1='448' y1='90' x2='412' y2='95' stroke='#444' marker-end='url(#a)'/>\n<line x1='410' y1='190' x2='448' y2='220' stroke='#444' marker-end='url(#a)'/>\n</svg>",
+       "cap": "システム構成",
+       "desc": "HTML 版から生成したデータを EXE に埋め込み、App が Core を通じて表示・検索する。Learn から取得した結果は %LOCALAPPDATA% の JSON に保存し、SQL Server は使わない (単体実行ファイルのまま動かすため)。"
+      }
+     ]
+    },
+    {
+     "title": "技術スタック",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "区分",
+         "内容",
+         "版"
+        ],
+        "rows": [
+         [
+          "言語",
+          "C# (Nullable 有効)",
+          "—"
+         ],
+         [
+          "UI",
+          "Windows Forms (net10.0-windows)",
+          ".NET 10"
+         ],
+         [
+          "ブラウザー部品",
+          "Microsoft.Web.WebView2",
+          "1.0.4258.31"
+         ],
+         [
+          "Core",
+          "net10.0 クラスライブラリ (外部パッケージなし)",
+          "—"
+         ],
+         [
+          "テスト",
+          "xUnit (PpSpecViewer.Tests)",
+          "—"
+         ],
+         [
+          "発行",
+          "dotnet publish -r win-x64 --self-contained -p:PublishSingleFile=true",
+          "—"
+         ],
+         [
+          "製品版数",
+          "Product/AssemblyTitle「Power Platform 調査結果ビューア」、AssemblyName PpSpecViewer",
+          "1.0.0"
+         ],
+         [
+          "データ生成",
+          "build/export_data.py (Python + beautifulsoup4)",
+          "—"
+         ]
+        ],
+        "widths": [
+         "30mm",
+         "",
+         "30mm"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "フォルダー構成",
+     "blocks": [
+      {
+       "code": "viewer/\n  PpSpecViewer.slnx\n  src/PpSpecViewer.Core/        データモデル・絞り込み・横断検索・HTML 組み立て・CSV\n  src/PpSpecViewer.Core/Learn/  Learn からの取得・解析・差分・値の照合・保存\n  src/PpSpecViewer.App/         画面 (Views/ Controls/ Infrastructure/ Resources/)\n  tests/PpSpecViewer.Tests/     xUnit 106 件\n  build/capture_ui.ps1          画面確認用 (起動→全タブ撮影→検索→遷移確認)\n  build/create_shortcut.ps1     ショートカット作成／削除\n  build/shots/                  既存の画面画像\n  publish/                      発行済み単一ファイル EXE\n  start.cmd / publish.cmd / create_shortcut.cmd\n../build/export_data.py         HTML 版 → spec-data.json\n../build/make_icon.py           app.ico (16〜256px の 9 サイズ)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "機能仕様",
+   "sections": [
+    {
+     "title": "機能一覧",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "機能 ID",
+         "機能",
+         "実装"
+        ],
+        "rows": [
+         [
+          "F-01",
+          "埋め込みデータの読み込み",
+          "SpecStore.Load / SpecDataLoader"
+         ],
+         [
+          "F-02",
+          "ダッシュボード集計・関連文書を開く",
+          "DashboardView / SpecStore.FindDeliverableFolder"
+         ],
+         [
+          "F-03",
+          "章本文の表示と語句の強調",
+          "SpecView / HtmlComposer"
+         ],
+         [
+          "F-04",
+          "パラメータの絞り込み",
+          "ParameterQuery / TextMatcher"
+         ],
+         [
+          "F-05",
+          "出典の逆引き",
+          "SourceView (SpecSource.UsedBy)"
+         ],
+         [
+          "F-06",
+          "横断検索",
+          "CrossSearch"
+         ],
+         [
+          "F-07",
+          "CSV 出力",
+          "CsvExporter"
+         ],
+         [
+          "F-08",
+          "Learn ページの取得",
+          "LearnFetcher"
+         ],
+         [
+          "F-09",
+          "ページの解析 (メタ情報・本文抽出)",
+          "LearnPageParser"
+         ],
+         [
+          "F-10",
+          "更新有無の判定と本文差分",
+          "UpdateService.IsNewer / TextDiff"
+         ],
+         [
+          "F-11",
+          "記録値の照合",
+          "ValueVerifier / UpdateService"
+         ],
+         [
+          "F-12",
+          "取得結果の保存・読み込み",
+          "UpdateStore"
+         ],
+         [
+          "F-13",
+          "CLI での更新確認",
+          "Program.RunUpdateCheck"
+         ]
+        ],
+        "widths": [
+         "18mm",
+         "62mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "機能ごとの処理概要",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ID",
+         "入力",
+         "処理",
+         "出力・例外"
+        ],
+        "rows": [
+         [
+          "F-01",
+          "埋め込みリソース PpSpecViewer.App.Resources.spec-data.json",
+          "JSON をモデル (SpecData) へ逆シリアル化する。",
+          "SpecData。失敗時はメッセージを出して終了コード 1。"
+         ],
+         [
+          "F-02",
+          "SpecData・実行ファイルの位置",
+          "件数・区分別件数・重点事項を表示。実行ファイルから上へ辿り 01_technical_spec.html があるフォルダーを納品物フォルダーとする。",
+          "画面表示。ファイルが無いボタンは無効。"
+         ],
+         [
+          "F-03",
+          "章・強調語",
+          "章 HTML に閲覧用 CSS を加えた文書を組み立て、タグを壊さずテキストだけを mark で囲む。NavigateToString で表示し、節の id へ scrollIntoView。",
+          "表示。WebView2 不可ならテキスト表示。"
+         ],
+         [
+          "F-04",
+          "区分・キーワード・出典・制限のみ",
+          "各条件の AND。キーワードは全角/半角・大小文字を正規化して全語を含むか判定。",
+          "行の一覧。"
+         ],
+         [
+          "F-06",
+          "検索語・対象",
+          "章本文 (Text)・パラメータ・出典を検索し、一致語の出現回数 (Score) の降順に並べ、最初の一致の前後を抜粋する。",
+          "SearchHit の一覧。"
+         ],
+         [
+          "F-07",
+          "表示中の行",
+          "見出しと行を CSV にし、UTF-8 BOM 付きで保存する。",
+          "CSV ファイル。"
+         ],
+         [
+          "F-08",
+          "出典 URL",
+          "HttpClient (gzip/deflate/brotli、リダイレクト追従、タイムアウト 60 秒、明示の User-Agent・Accept・Accept-Language) で GET する。",
+          "HTML と HTTP 状態。失敗は結果に記録。"
+         ],
+         [
+          "F-09",
+          "ページ HTML",
+          "meta (ms.date・updated_at・original_content_git_url 等) を辞書化。main 内の最初の h1 以降を本文とし、目次・操作ボタン等の画面部品行と末尾の定型ブロック (フィードバック欄等) を落とす。日付は yyyy-MM-dd に寄せ、本文の SHA-256 を求める。",
+          "LearnArticle。"
+         ],
+         [
+          "F-10",
+          "記録済み更新日・記事",
+          "記録「YYYY-MM-DD (YYYY-MM-DD)」から内容更新日と公開反映日を取り出し、ms.date または updated_at のどちらかが新しければ「更新あり」。前回取得分 (prev) があれば行単位の差分を数える (大きすぎる場合は件数だけ)。",
+          "状態・差分行数・差分サンプル。"
+         ],
+         [
+          "F-11",
+          "パラメータの記録値・最新本文",
+          "既定値・範囲から 3 桁以上または区切り記号を含む数値を取り出し、本文に含まれるかを調べる。パラメータ単位で、根拠の出典のいずれかに含まれれば一致とする。",
+          "ParameterValueCheck、要確認件数。"
+         ],
+         [
+          "F-12",
+          "取得結果",
+          "内容が変わっていれば前回分を .prev.json に残して最新を保存し、本文を .txt に、一覧を index.json に保存する。",
+          "JSON・TXT ファイル。"
+         ],
+         [
+          "F-13",
+          "--check-updates [--limit N]",
+          "AttachConsole(-1) で親コンソールに接続し、F-08〜F-12 を実行して要約を出力する。",
+          "終了コード 0 / 2 / 1。"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         "30mm",
+         "",
+         "36mm"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "画面仕様",
+   "sections": [
+    {
+     "title": "画面一覧",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "画面 ID",
+         "タブ",
+         "クラス／ファイル",
+         "役割"
+        ],
+        "rows": [
+         [
+          "S-00",
+          "メイン画面",
+          "MainForm.cs",
+          "タブ・メニュー・状態表示・画面間の遷移・取得結果の反映"
+         ],
+         [
+          "S-01",
+          "① ダッシュボード",
+          "Views/DashboardView.cs",
+          "収録件数カード・区分別パラメータ件数の棒グラフ・重点確認事項 6 件・関連文書を開くボタン"
+         ],
+         [
+          "S-02",
+          "② 技術仕様書",
+          "Views/SpecView.cs",
+          "16 章・67 節の章立てと本文 (WebView2 で HTML 版と同じ体裁)・語句の強調"
+         ],
+         [
+          "S-03",
+          "③ パラメータ一覧",
+          "Views/ParameterView.cs",
+          "337 件を区分・キーワード・出典・非サポート／変更不可で絞り込み・詳細・CSV"
+         ],
+         [
+          "S-04",
+          "④ 出典一覧",
+          "Views/SourceView.cs",
+          "39 件・URL を開く・その出典を根拠とするパラメータの逆引き・CSV"
+         ],
+         [
+          "S-05",
+          "⑤ 横断検索",
+          "Views/SearchView.cs",
+          "技術仕様書・パラメータ・出典をまとめて AND 検索し該当タブへ移動"
+         ],
+         [
+          "S-06",
+          "⑥ 最新情報の取得",
+          "Views/UpdateView.cs",
+          "Microsoft Learn から出典ページの最新版を取得し、更新有無・本文差分・記録値の照合を表示"
+         ],
+         [
+          "S-07",
+          "バージョン情報",
+          "MainForm.ShowAbout",
+          "情報表示"
+         ]
+        ],
+        "widths": [
+         "16mm",
+         "32mm",
+         "42mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "共通部品は Controls/UiFactory.cs (ボタン・検索欄・グリッド列・カード)、Controls/GroupBarChart.cs (区分別棒グラフ)、Controls/KeyPointCard.cs (重点事項カード)、Infrastructure/Theme.cs (配色・フォント)。"
+      }
+     ]
+    },
+    {
+     "title": "画面遷移",
+     "blocks": [
+      {
+       "p": "MainForm.WireEvents で各 View のイベント (GroupSelected・ParameterSelected・SourceSelected・FilterParametersRequested・ChapterSelected・UpdateCheckRequested・ResultsChanged) をタブ切り替えと対象の選択に結び付ける。詳細は機能説明書 2.2 を参照。"
+      }
+     ]
+    },
+    {
+     "title": "入力項目の規則",
+     "blocks": [
+      {
+       "items": [
+        [
+         "キーワード・検索語",
+         "空白区切りの AND。全角英数・半角カナ・大文字小文字の違いは無視。"
+        ],
+        [
+         "区分・出典",
+         "選択式。先頭は「すべて」。"
+        ],
+        [
+         "編集",
+         "一覧は読み取り専用。データの追加・変更はできない。"
+        ],
+        [
+         "取得",
+         "実行前に件数と保存先を示して確認する。"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "データ仕様",
+   "sections": [
+    {
+     "title": "埋め込みデータ (spec-data.json)",
+     "blocks": [
+      {
+       "p": "データベースは使わない。調査結果は spec-data.json (EXE に埋め込み) に、取得結果は JSON ファイルに持つ。"
+      },
+      {
+       "table": {
+        "head": [
+         "要素",
+         "件数",
+         "項目"
+        ],
+        "rows": [
+         [
+          "meta",
+          "1",
+          "title・specDocNo・paramDocNo・sourceDocNo・version・createdOn・referencedOn・chapterCount・parameterCount・sourceCount・groupCount"
+         ],
+         [
+          "groups",
+          "13",
+          "code・name・count・summary"
+         ],
+         [
+          "keyPoints",
+          "6",
+          "ids (関連パラメータ ID)・text"
+         ],
+         [
+          "chapters",
+          "16",
+          "no・title・anchor・sections (level・title・anchor、計 67 節)・html・text"
+         ],
+         [
+          "parameters",
+          "337",
+          "no・id・group・groupName・name・default・range・unit・scope・sourceText・sources (出典 ID の配列)"
+         ],
+         [
+          "sources",
+          "39",
+          "id・title・description・publisher・updated (文書更新日 (公開反映日))・url・references・usedBy (パラメータ ID の配列)"
+         ],
+         [
+          "css",
+          "1",
+          "HTML 版のスタイル (章本文の表示に使う)"
+         ]
+        ],
+        "widths": [
+         "25mm",
+         "14mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "実行時に SpecSource へ LatestUpdatedLabel・UpdateStatusLabel (⑥の結果) を付け加えて表示する。"
+      }
+     ]
+    },
+    {
+     "title": "取得結果の保存形式",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "内容"
+        ],
+        "rows": [
+         [
+          "learn\\index.json",
+          "前回の確認結果の一覧 (照合の基準にした調査版=参照日、出典ごとの SourceUpdateResult)"
+         ],
+         [
+          "learn\\articles\\S-xx.json",
+          "LearnArticle: SourceId・Url・Title・MsDate・UpdatedAt・OriginalGitUrl・Service・Text・TextHash (SHA-256)・LineCount・FetchedAt"
+         ],
+         [
+          "learn\\articles\\S-xx.prev.json",
+          "ひとつ前の取得分 (内容が変わったときだけ残す)"
+         ],
+         [
+          "learn\\articles\\S-xx.txt",
+          "本文テキスト"
+         ]
+        ],
+        "widths": [
+         "55mm",
+         ""
+        ]
+       }
+      },
+      {
+       "h3": "SourceUpdateResult"
+      },
+      {
+       "table": {
+        "head": [
+         "プロパティ",
+         "説明"
+        ],
+        "rows": [
+         [
+          "SourceId / Title / Url",
+          "出典"
+         ],
+         [
+          "Status",
+          "NotChecked (未取得)・Unchanged (変更なし)・Updated (更新あり)・Failed (取得失敗)"
+         ],
+         [
+          "RecordedUpdated",
+          "調査時に記録した文書更新日"
+         ],
+         [
+          "LatestMsDate / LatestUpdatedAt",
+          "最新の ms.date・updated_at"
+         ],
+         [
+          "FetchedAt / Error",
+          "取得日時・エラー"
+         ],
+         [
+          "ChangedLines / HasPreviousSnapshot",
+          "前回取得との差分行数・前回分の有無"
+         ],
+         [
+          "AffectedParameterIds",
+          "この出典を根拠にするパラメータ"
+         ],
+         [
+          "ValueChecks",
+          "ParameterValueCheck (ParameterId・ParameterName・CheckedValues・MissingValues)"
+         ],
+         [
+          "ValueMismatchCount",
+          "見つからない数値があったパラメータ数"
+         ]
+        ],
+        "widths": [
+         "55mm",
+         ""
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "外部インターフェース",
+   "sections": [
+    {
+     "title": "外部接続",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "相手",
+         "方式",
+         "用途"
+        ],
+        "rows": [
+         [
+          "Microsoft Learn (出典 39 URL)",
+          "HTTPS GET (同時 3 本、タイムアウト 60 秒)",
+          "⑥ 最新情報の取得・--check-updates"
+         ],
+         [
+          "既定のブラウザー・関連アプリ",
+          "ShellExecute",
+          "URL・HTML・Word・Excel・フォルダーを開く"
+         ]
+        ],
+        "widths": [
+         "50mm",
+         "55mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "コマンドライン引数",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "引数",
+         "説明"
+        ],
+        "rows": [
+         [
+          "(なし)",
+          "画面を起動"
+         ],
+         [
+          "--check-updates",
+          "画面を開かずに全出典を取得・照合"
+         ],
+         [
+          "--limit N",
+          "--check-updates と併用し先頭 N 件だけ"
+         ]
+        ],
+        "widths": [
+         "45mm",
+         ""
+        ]
+       }
+      },
+      {
+       "p": "終了コード: 0 正常／2 取得失敗あり／1 エラー (画面起動時のデータ読み込み失敗も 1)。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "処理仕様",
+   "sections": [
+    {
+     "title": "判定規則",
+     "blocks": [
+      {
+       "ul": [
+        "更新あり: 最新の ms.date が記録の内容更新日より後、または最新の updated_at が記録の公開反映日より後。どちらかが空なら比較しない。",
+        "値の照合の対象: 3 桁以上、または区切り記号を含む数値 (「1」「7」のような小さい数は対象外)。",
+        "パラメータの一致: 根拠の出典のいずれか 1 つの最新本文に記録値がすべて含まれる。",
+        "本文差分: 前回取得分との行単位の比較。大きすぎる場合は件数だけを数える。",
+        "横断検索の順位: 一致語の出現回数の多い順。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "非機能",
+   "sections": [
+    {
+     "title": "性能・可用性",
+     "blocks": [
+      {
+       "ul": [
+        "データは埋め込みのためファイル配置に依存せず起動できる (関連文書のボタンだけは納品物フォルダーが要る)。",
+        "取得は非同期・同時 3 本で、中止できる。",
+        "WebView2 が無い環境でもテキスト表示で動作する。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "セキュリティ",
+     "blocks": [
+      {
+       "ul": [
+        "認証・秘密情報は扱わない。",
+        "外部接続は⑥ (確認あり) と CLI の --check-updates、ブラウザー起動のときだけ。",
+        "WebView2 は右クリックメニュー・開発者ツールを無効にし、新しいウィンドウ要求は既定のブラウザーで開く。表示する HTML は埋め込みデータから組み立てる。",
+        "取得した値でデータを書き換えない。"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "エラー処理・ログ",
+     "blocks": [
+      {
+       "ul": [
+        "起動時のデータ読み込み失敗はメッセージを出して終了する。",
+        "個々の取得失敗は状態「取得失敗」とエラー文に記録し、全体の処理は続ける。",
+        "ログファイルは出力しない。CLI は結果をコンソールに出す。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "設定",
+   "sections": [
+    {
+     "title": "設定項目",
+     "blocks": [
+      {
+       "p": "設定ファイルは無い。次の値はコード内の定数・既定値である。"
+      },
+      {
+       "table": {
+        "head": [
+         "項目",
+         "値"
+        ],
+        "rows": [
+         [
+          "取得結果の保存先",
+          "%LOCALAPPDATA%\\PpSpecViewer\\learn"
+         ],
+         [
+          "WebView2 のユーザーデータ",
+          "%LOCALAPPDATA%\\PpSpecViewer\\WebView2"
+         ],
+         [
+          "取得の同時実行数",
+          "3 (UpdateService.MaxConcurrency)"
+         ],
+         [
+          "HTTP タイムアウト",
+          "60 秒"
+         ],
+         [
+          "納品物フォルダーの判定",
+          "01_technical_spec.html の存在"
+         ],
+         [
+          "関連文書",
+          "index.html・01_technical_spec.html・02_parameter_sheet.html・03_source_list.html・01_Power_Platform技術仕様書.docx・02_Power_Platformパラメータシート.xlsx・03_Power_Platform出典一覧表.docx"
+         ]
+        ],
+        "widths": [
+         "50mm",
+         ""
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ビルド・配置・運用",
+   "sections": [
+    {
+     "title": "手順",
+     "blocks": [
+      {
+       "code": "python ..\\build\\export_data.py     HTML 版を直したら spec-data.json を再生成\ndotnet test                        件数・整合性を確認\nstart.cmd                          起動 (publish が無ければビルド)\npublish.cmd                        データ再生成→単一ファイル EXE を publish\\ へ\ncreate_shortcut.cmd [/remove]      デスクトップのショートカット作成／削除"
+      },
+      {
+       "ul": [
+        "インストーラーは無い。publish\\PpSpecViewer.exe (ランタイム同梱) をそのまま使う。",
+        "アイコンは ../build/make_icon.py が生成する Resources/app.ico を ApplicationIcon と埋め込みリソースの両方に使う。",
+        "定期確認は --check-updates をタスク スケジューラ等から実行できる。",
+        "バックアップの対象は %LOCALAPPDATA%\\PpSpecViewer\\learn (取得結果) のみ。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "テスト",
+   "sections": [
+    {
+     "title": "テストの構成",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "件数",
+         "内容"
+        ],
+        "rows": [
+         [
+          "DataIntegrityTests.cs",
+          "13",
+          "収録件数 (章 16・パラメータ 337・出典 39・区分 13)、ID の一意性と接頭辞、出典の存在、逆引きと区分別件数の整合"
+         ],
+         [
+          "SpecDataLoaderTests.cs",
+          "10",
+          "データの読み込み"
+         ],
+         [
+          "ParameterQueryTests.cs",
+          "22",
+          "絞り込み条件"
+         ],
+         [
+          "SearchAndFormatTests.cs",
+          "22",
+          "横断検索・正規化・抜粋・HTML 組み立て・CSV"
+         ],
+         [
+          "LearnUpdateTests.cs",
+          "36",
+          "Learn ページの解析・更新判定・値の照合・本文差分・保存と読み戻し (取得役を差し替え、ネットワーク接続なし)"
+         ],
+         [
+          "UiSmokeTests.cs",
+          "3",
+          "画面の組み立て・全タブの切り替え・章/パラメータ/出典への移動・横断検索"
+         ],
+         [
+          "合計",
+          "106",
+          "2026-10-25 に dotnet test を実行し 106 件すべて合格"
+         ]
+        ],
+        "widths": [
+         "45mm",
+         "14mm",
+         ""
+        ]
+       }
+      },
+      {
+       "code": "dotnet test PpSpecViewer.slnx -c Release"
+      },
+      {
+       "p": "画面の目視確認用に build/capture_ui.ps1 (起動→全タブ撮影→横断検索の実行→遷移確認) がある。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "制約事項・既知の課題",
+   "sections": [
+    {
+     "title": "制約事項",
+     "blocks": [
+      {
+       "ul": [
+        "データは EXE に埋め込むため、HTML 版を直したら export_data.py と再ビルド (publish) が要る。",
+        "値の照合は表記ゆれ (4 million と 400 万など) でも要確認になる。目印として扱い、確定は人が行う。",
+        "本文差分は 2 回目以降の取得で出る。",
+        "README の一部に「70 件」とあるが、現在のテストは 106 件である。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ソースファイル一覧",
+   "appendix": true,
+   "sections": [
+    {
+     "title": "Core",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "行数",
+         "役割"
+        ],
+        "rows": [
+         [
+          "Models.cs",
+          "137",
+          "SpecData・SpecMeta・GroupInfo・KeyPoint・Chapter・SpecParameter・SpecSource"
+         ],
+         [
+          "SpecDataLoader.cs",
+          "64",
+          "JSON の読み込み"
+         ],
+         [
+          "ParameterQuery.cs",
+          "91",
+          "パラメータの絞り込み条件"
+         ],
+         [
+          "TextMatcher.cs",
+          "117",
+          "正規化・AND 判定・抜粋"
+         ],
+         [
+          "CrossSearch.cs",
+          "168",
+          "横断検索"
+         ],
+         [
+          "HtmlComposer.cs",
+          "150",
+          "章 HTML の組み立てと強調"
+         ],
+         [
+          "CsvExporter.cs",
+          "84",
+          "CSV 出力"
+         ],
+         [
+          "Learn/LearnFetcher.cs",
+          "77",
+          "HTTPS 取得 (ILearnClient)"
+         ],
+         [
+          "Learn/LearnModels.cs",
+          "128",
+          "取得結果のモデル"
+         ],
+         [
+          "Learn/LearnPageParser.cs",
+          "234",
+          "メタ情報・本文の抽出"
+         ],
+         [
+          "Learn/TextDiff.cs",
+          "152",
+          "行差分"
+         ],
+         [
+          "Learn/ValueVerifier.cs",
+          "98",
+          "記録値の照合"
+         ],
+         [
+          "Learn/UpdateService.cs",
+          "236",
+          "取得・判定・照合の全体制御"
+         ],
+         [
+          "Learn/UpdateStore.cs",
+          "121",
+          "JSON 保存"
+         ]
+        ],
+        "widths": [
+         "50mm",
+         "14mm",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "App",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "行数",
+         "役割"
+        ],
+        "rows": [
+         [
+          "Program.cs",
+          "117",
+          "エントリーポイント・--check-updates"
+         ],
+         [
+          "MainForm.cs",
+          "290",
+          "メイン画面・遷移"
+         ],
+         [
+          "Views/DashboardView.cs",
+          "253",
+          "①"
+         ],
+         [
+          "Views/SpecView.cs",
+          "288",
+          "② (WebView2)"
+         ],
+         [
+          "Views/ParameterView.cs",
+          "393",
+          "③"
+         ],
+         [
+          "Views/SourceView.cs",
+          "318",
+          "④"
+         ],
+         [
+          "Views/SearchView.cs",
+          "176",
+          "⑤"
+         ],
+         [
+          "Views/UpdateView.cs",
+          "497",
+          "⑥"
+         ],
+         [
+          "Controls/UiFactory.cs",
+          "220",
+          "共通部品"
+         ],
+         [
+          "Controls/GroupBarChart.cs",
+          "119",
+          "棒グラフ"
+         ],
+         [
+          "Controls/KeyPointCard.cs",
+          "82",
+          "重点事項カード"
+         ],
+         [
+          "Infrastructure/SpecStore.cs",
+          "78",
+          "埋め込みデータ・アイコン・納品物の場所"
+         ],
+         [
+          "Infrastructure/Theme.cs",
+          "23",
+          "配色・フォント"
+         ],
+         [
+          "Resources/spec-data.json, app.ico",
+          "—",
+          "埋め込みリソース"
+         ]
+        ],
+        "widths": [
+         "50mm",
+         "14mm",
+         ""
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
